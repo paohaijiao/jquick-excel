@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
+        "classpath:paohaijiao/dtd/Jquick-excel.dtd">
+<excels namespace="com.github.paohaijiao.biz.sheet.Sheet0096BudgetActualMonthlyService">
+
+    <!-- 导出：预算执行 Sheet -->
+    <excel name="exportBudget" returnClass="void">
+        <![CDATA[
+            EXPORT WITH SHEET="预算执行", HEADER=true,
+                MAPPING={"a":"费用项目","b":"预算金额","c":"实际支出","d":"偏差金额","e":"偏差率"},
+                FORMAT={"b":"#,##0.00","c":"#,##0.00","d":"#,##0.00","e":"0.00%"},
+                FORMULAS={
+                    D2:'B2-C2',E2:'D2/B2',D3:'B3-C3',E3:'D3/B3',
+                    D4:'B4-C4',E4:'D4/B4',D5:'B5-C5',E5:'D5/B5',
+                    B6:'SUM(B2:B5)',C6:'SUM(C2:C5)',D6:'B6-C6',E6:'D6/B6'
+                },
+                STYLE={ROW 6:{bold:true,fillPattern:solid_foreground,fillForegroundColor:lightYellow,alignment:right,verticalAlignment:center}}
+        ]]>
+    </excel>
+
+    <!-- 导出：部门汇总 Sheet -->
+    <excel name="exportDeptSummary" returnClass="void">
+        <![CDATA[
+            EXPORT WITH SHEET="部门汇总", HEADER=true,
+                MAPPING={"a":"部门","b":"预算金额","c":"实际支出","d":"执行率"},
+                FORMAT={"b":"#,##0.00","c":"#,##0.00","d":"0.00%"},
+                FORMULAS={
+                    D2:'C2/B2',D3:'C3/B3',D4:'C4/B4',
+                    B5:'SUM(B2:B4)',C5:'SUM(C2:C4)',D5:'C5/B5'
+                },
+                STYLE={ROW 5:{bold:true,fillPattern:solid_foreground,fillForegroundColor:lightYellow,alignment:right,verticalAlignment:center}}
+        ]]>
+    </excel>
+
+    <!-- 导入解析：预算执行 -->
+    <excel name="importBudget" returnClass="java.util.List">
+        <![CDATA[
+            IMPORT WITH SHEET="预算执行", HEADER=true,
+                MAPPING={"费用项目":"item","预算金额":"budget","实际支出":"actual","偏差金额":"variance","偏差率":"varianceRate"}
+        ]]>
+    </excel>
+
+    <!-- 导入解析：部门汇总 -->
+    <excel name="importDeptSummary" returnClass="java.util.List">
+        <![CDATA[
+            IMPORT WITH SHEET="部门汇总", HEADER=true,
+                MAPPING={"部门":"dept","预算金额":"budget","实际支出":"actual","执行率":"executeRate"}
+        ]]>
+    </excel>
+
+</excels>

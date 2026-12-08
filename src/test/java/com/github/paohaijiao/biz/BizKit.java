@@ -15,12 +15,21 @@
  */
 package com.github.paohaijiao.biz;
 
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.util.CellRangeAddress;
+import org.apache.poi.xssf.usermodel.XSSFCell;
+import org.apache.poi.xssf.usermodel.XSSFCellStyle;
+import org.apache.poi.xssf.usermodel.XSSFRow;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
+import java.util.List;
 
 public final class BizKit {
 
@@ -73,5 +82,59 @@ public final class BizKit {
             }
         }
         return dst;
+    }
+
+    /**
+     * 把多份 xlsx 中的 Sheet 合并到一个工作簿。
+     *
+     * <p>框架单次导出只创建一个 Sheet。多 Sheet 报表先由各 XML 模板分别导出，
+     * 再通过本方法在框架外做 POI 后处理，保留各 Sheet 的公式、样式与合并区域。
+     *
+     * @param sources 各 Sheet 单独导出的 xlsx 字节
+     * @param os      合并后的输出流
+     */
+    public static void mergeSheets(List<byte[]> sources, OutputStream os) throws Exception {
+        try (XSSFWorkbook target = new XSSFWorkbook()) {
+            for (byte[] bytes : sources) {
+                try (XSSFWorkbook src = new XSSFWorkbook(new ByteArrayInputStream(bytes))) {
+                    for (int i = 0; i < src.getNumberOfSheets(); i++) {
+                        XSSFSheet srcSheet = src.getSheetAt(i);
+                        XSSFSheet dstSheet = target.createSheet(src.getSheetName(i));
+                        for (Row row : srcSheet) {
+                            XSSFRow dstRow = dstSheet.createRow(row.getRowNum());
+                            for (Cell cell : row) {
+                                XSSFCell dstCell = dstRow.createCell(cell.getColumnIndex());
+                                switch (cell.getCellType()) {
+                                    case FORMULA:
+                                        dstCell.setCellFormula(cell.getCellFormula());
+                                        break;
+                                    case NUMERIC:
+                                        dstCell.setCellValue(cell.getNumericCellValue());
+                                        break;
+                                    case STRING:
+                                        dstCell.setCellValue(cell.getStringCellValue());
+                                        break;
+                                    case BOOLEAN:
+                                        dstCell.setCellValue(cell.getBooleanCellValue());
+                                        break;
+                                    default:
+                                        break;
+                                }
+                                XSSFCellStyle style = target.createCellStyle();
+                                style.cloneStyleFrom(cell.getCellStyle());
+                                dstCell.setCellStyle(style);
+                            }
+                        }
+                        for (CellRangeAddress region : srcSheet.getMergedRegions()) {
+                            dstSheet.addMergedRegion(region);
+                        }
+                        for (int c = 0; c < srcSheet.getRow(0).getPhysicalNumberOfCells(); c++) {
+                            dstSheet.setColumnWidth(c, srcSheet.getColumnWidth(c));
+                        }
+                    }
+                }
+            }
+            target.write(os);
+        }
     }
 }

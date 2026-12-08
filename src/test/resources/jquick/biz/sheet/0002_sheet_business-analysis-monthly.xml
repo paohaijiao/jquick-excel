@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
+        "classpath:paohaijiao/dtd/Jquick-excel.dtd">
+<excels namespace="com.github.paohaijiao.biz.sheet.Sheet0002BusinessAnalysisMonthlyService">
+
+    <!-- 导出：销售收入 Sheet -->
+    <excel name="exportRevenue" returnClass="void">
+        <![CDATA[
+            EXPORT WITH SHEET="销售收入", HEADER=true,
+                MAPPING={"a":"月份","b":"产品","c":"销售收入","d":"成本","e":"毛利"},
+                FORMAT={"c":"#,##0.00","d":"#,##0.00","e":"#,##0.00"},
+                FORMULAS={
+                    E2:'C2-D2',E3:'C3-D3',E4:'C4-D4',E5:'C5-D5',
+                    C6:'SUM(C2:C5)',D6:'SUM(D2:D5)',E6:'C6-D6'
+                },
+                STYLE={ROW 6:{bold:true,fillPattern:solid_foreground,fillForegroundColor:lightYellow,alignment:right,verticalAlignment:center}}
+        ]]>
+    </excel>
+
+    <!-- 导出：费用明细 Sheet -->
+    <excel name="exportCost" returnClass="void">
+        <![CDATA[
+            EXPORT WITH SHEET="费用明细", HEADER=true,
+                MAPPING={"a":"部门","b":"差旅费","c":"办公费","d":"人工费","e":"合计"},
+                FORMAT={"b":"#,##0.00","c":"#,##0.00","d":"#,##0.00","e":"#,##0.00"},
+                FORMULAS={
+                    E2:'B2+C2+D2',E3:'B3+C3+D3',E4:'B4+C4+D4',E5:'B5+C5+D5',
+                    B6:'SUM(B2:B5)',C6:'SUM(C2:C5)',D6:'SUM(D2:D5)',E6:'B6+C6+D6'
+                },
+                STYLE={ROW 6:{bold:true,fillPattern:solid_foreground,fillForegroundColor:lightYellow,alignment:right,verticalAlignment:center}}
+        ]]>
+    </excel>
+
+    <!-- 导入解析：销售收入 -->
+    <excel name="importRevenue" returnClass="java.util.List">
+        <![CDATA[
+            IMPORT WITH SHEET="销售收入", HEADER=true,
+                MAPPING={"月份":"month","产品":"product","销售收入":"revenue","成本":"cost","毛利":"profit"}
+        ]]>
+    </excel>
+
+    <!-- 导入解析：费用明细 -->
+    <excel name="importCost" returnClass="java.util.List">
+        <![CDATA[
+            IMPORT WITH SHEET="费用明细", HEADER=true,
+                MAPPING={"部门":"dept","差旅费":"travel","办公费":"office","人工费":"labor","合计":"total"}
+        ]]>
+    </excel>
+
+</excels>
