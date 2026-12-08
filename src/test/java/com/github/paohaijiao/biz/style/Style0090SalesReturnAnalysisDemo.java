@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 90：销售退货分析表（其他拓展类，🟢 纯 XML）。
- *
- * <p>业务：逐产品登记销售数量与退货数量，算「退货金额 = 退货数量 × 单价」
- * 「退货率 = 退货数量 / 销售数量」，末尾一行汇总销量、退货量与退货金额；退货率最高的产品标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0090_style_sales-return-analysis.xml}：
- * FORMULAS 求逐行退货金额 / 退货率、SUM 求各列合计、C8/B8 求整体退货率，
- * STYLE 给合计行高亮、给退货率最高的产品标红；Java 只构造退货数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0090SalesReturnAnalysisDemo {
 
     private static final String XML = "jquick/biz/style/0090_style_sales-return-analysis.xml";
 
-    /** 导出：纯 XML 完成逐行退货金额、退货率、合计与最高退货率标红。 */
     @Test
     public void exportSalesReturnAnalysis() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -117,12 +104,11 @@ public class Style0090SalesReturnAnalysisDemo {
             Assert.assertTrue("最高退货率应加粗", rateStyle.getFont().getBold());
             Assert.assertEquals("最高退货率应标红", (int) IndexedColors.RED.getIndex(), (int) rateStyle.getFont().getColor());
 
-            System.out.println("【场景90】销售退货分析表导出: " + out.getAbsolutePath()
+            System.out.println("销售退货分析表导出: " + out.getAbsolutePath()
                     + "，合计退货金额 " + evaluator.evaluate(e8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的销售退货分析表（先重算公式）。 */
     @Test
     public void importSalesReturnAnalysis() throws Exception {
         File src = BizKit.outFile("style", "0090_style_sales-return-analysis.xlsx");
@@ -136,7 +122,7 @@ public class Style0090SalesReturnAnalysisDemo {
             Style0090SalesReturnAnalysisService service = factory.createApi(Style0090SalesReturnAnalysisService.class);
             List<JQuickRow> rows = service.importSalesReturnAnalysis("field", "value");
 
-            System.out.println("【场景90】销售退货分析表导入解析: " + rows.size() + " 行");
+            System.out.println("销售退货分析表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    产品名称=" + r.get("productName") + ", 销售数量=" + r.get("salesQuantity")
                         + ", 退货数量=" + r.get("returnQuantity") + ", 单价=" + r.get("unitPrice")
@@ -148,7 +134,6 @@ public class Style0090SalesReturnAnalysisDemo {
         }
     }
 
-    /** 构造一条退货明细（a=产品，b=销售数量，c=退货数量，d=单价，e/f 留空，g=处理方式）。 */
     private static JQuickRow product(String productName, double salesQuantity, double returnQuantity,
                                      double unitPrice, String handleType) {
         JQuickRow row = new JQuickRow();

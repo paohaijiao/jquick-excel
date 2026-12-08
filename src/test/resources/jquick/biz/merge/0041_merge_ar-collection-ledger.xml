@@ -1,23 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 41：应收账款催收台账（审计对账类，🟡 少量 Java 预处理） ====================
-  业务：按客户归集各账期的应收与回款，逐行算「未收余额 = 应收金额 - 已收金额」，
-        每个客户后跟一行余额小计，末尾一行给出全部客户的合计；客户名称列纵向合并成一个区块，
-        逾期超过 90 天的明细标红。
-
-  🟡 标记含义：Java 只负责「按客户分组、插入小计 / 合计占位行、确定合并范围」，
-        逐行减法与小计 / 合计由 FORMULAS 计算，样式与 MERGE 合并范围由模板声明。
-
-  Java 侧给出的分组布局：
-      第1行   表头
-      第2..4行 华越集团（3 个账期）
-      第5行   华越集团 小计
-      第6..7行 恒信商贸（2 个账期）
-      第8行   恒信商贸 小计
-      第9行   合计
--->
 <excels namespace="com.github.paohaijiao.biz.merge.Merge0041ArCollectionLedgerService">
 
     <!-- 导出：应收账款催收台账 -->

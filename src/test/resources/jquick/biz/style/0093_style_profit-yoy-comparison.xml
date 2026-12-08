@@ -1,21 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 93：利润同比对比分析表（数据对比差异类，🟢 纯 XML） ====================
-  业务：按利润表项目登记本期与上期金额，逐行算「同比增长额 = 本期 - 上期」
-        「同比增长率 = 同比增长额 / 上期金额」，末尾一行汇总两期金额并给出整体增长；
-        增长率最低的费用项目标红。
-
-  🟢 标记含义：逐行差额 / 增长率与合计全部写在 XML 中 ——
-        FORMULAS 用 B-C 求增长额、(B-C)/C 求增长率、SUM 求两期合计、B7-C7 与 D7/C7 求整体口径，
-        STYLE 给合计行高亮、给增长率最低项标红，Java 只负责构造数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 个利润表项目（第 5 项财务费用增长率为负，Excel 第 6 行）
-      第7行     两期合计与整体增长
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0093ProfitYoyComparisonService">
 
     <!-- 导出：利润同比对比分析表 -->

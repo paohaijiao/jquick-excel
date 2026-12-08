@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 97：客户退货原因分析表（质检缺陷类，🟢 纯 XML）。
- *
- * <p>业务：逐退货原因登记退货数量与金额，算「数量占比 = 该项退货数量 / 退货数量合计」，
- * 末尾一行汇总退货数量、金额与占比；占比最高的原因标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/formulas/0097_formulas_return-reason-analysis.xml}：
- * FORMULAS 求逐行数量占比、SUM 求各列合计，占比公式直接引用合计单元格，
- * STYLE 给合计行高亮、给占比最高的原因标红；Java 只构造数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0097ReturnReasonAnalysisDemo {
 
     private static final String XML = "jquick/biz/formulas/0097_formulas_return-reason-analysis.xml";
 
-    /** 导出：纯 XML 完成逐行数量占比、各列汇总与占比最高原因标红。 */
     @Test
     public void exportReturnReasonAnalysis() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -110,12 +97,11 @@ public class Formulas0097ReturnReasonAnalysisDemo {
             Assert.assertTrue("最高占比应加粗", ratioStyle.getFont().getBold());
             Assert.assertEquals("最高占比应标红", (int) IndexedColors.RED.getIndex(), (int) ratioStyle.getFont().getColor());
 
-            System.out.println("【场景97】客户退货原因分析表导出: " + out.getAbsolutePath()
+            System.out.println("客户退货原因分析表导出: " + out.getAbsolutePath()
                     + "，退货数量合计 " + evaluator.evaluate(b7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的客户退货原因分析表（先重算公式）。 */
     @Test
     public void importReturnReasonAnalysis() throws Exception {
         File src = BizKit.outFile("formulas", "0097_formulas_return-reason-analysis.xlsx");
@@ -129,7 +115,7 @@ public class Formulas0097ReturnReasonAnalysisDemo {
             Formulas0097ReturnReasonAnalysisService service = factory.createApi(Formulas0097ReturnReasonAnalysisService.class);
             List<JQuickRow> rows = service.importReturnReasonAnalysis("field", "value");
 
-            System.out.println("【场景97】客户退货原因分析表导入解析: " + rows.size() + " 行");
+            System.out.println("客户退货原因分析表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    退货原因=" + r.get("returnReason") + ", 退货数量=" + r.get("returnQuantity")
                         + ", 退货金额=" + r.get("returnAmount") + ", 数量占比=" + r.get("quantityRatio")
@@ -140,7 +126,6 @@ public class Formulas0097ReturnReasonAnalysisDemo {
         }
     }
 
-    /** 构造一类退货原因（a=原因，b=数量，c=金额，d 留空，e=责任部门）。 */
     private static JQuickRow reason(String returnReason, double returnQuantity, double returnAmount,
                                     String responsibleDepartment) {
         JQuickRow row = new JQuickRow();

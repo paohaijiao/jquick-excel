@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 81：部门季度绩效考核汇总表（绩效考核类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0081_formulas_department-performance-review.xml} 一一对应。
- * 加权综合得分、平均分与最低分标红全部由 XML 模板完成，Java 只构造考核数据。
- */
 public interface Formulas0081DepartmentPerformanceReviewService {
 
-    /** 导出：部门季度绩效考核汇总表。 */
     void exportDepartmentPerformanceReview(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的部门季度绩效考核汇总表。 */
     List<JQuickRow> importDepartmentPerformanceReview(@Param("field") String field, @Param("value") String value);
 }

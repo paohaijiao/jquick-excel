@@ -20,18 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 105：产品季度销量对比（🟢 纯 XML + COLUMN 柱形图）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/graph/0105_graph_product-quarterly-sales.xml} 中的
- * {@code <excel name=...>} 一一对应。行末全年合计与末行季度汇总由模板 FORMULAS 计算，
- * 柱形图由模板 GRAPH 声明，Java 仅负责构造模拟数据。
- */
 public interface Graph0105ProductQuarterlySalesService {
 
-    /** 导出：产品季度销量对比（分季明细 + 全年合计 + 柱形图）。 */
     void exportProductQuarterlySales(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的产品季度销量对比，按表头映射回字段。 */
     List<JQuickRow> importProductQuarterlySales(@Param("field") String field, @Param("value") String value);
 }

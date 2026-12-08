@@ -39,22 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 71：供应商档案名册（档案名册类，🟢 纯 XML）。
- *
- * <p>业务：登记合格供应商档案（编码 / 名称 / 类别 / 合作年限 / 联系人 / 电话 / 年供货额 / 评级），
- * 末尾一行汇总年供货额。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/formulas/0071_formulas_supplier-profile-roster.xml}：
- * FORMULAS 求年供货额合计，STYLE 给合计行高亮；Java 只构造供应商档案数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0071SupplierProfileRosterDemo {
 
     private static final String XML = "jquick/biz/formulas/0071_formulas_supplier-profile-roster.xml";
 
-    /** 导出：纯 XML 完成年供货额汇总与合计行高亮。 */
     @Test
     public void exportSupplierProfileRoster() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -95,12 +83,11 @@ public class Formulas0071SupplierProfileRosterDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(7).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景71】供应商档案名册导出: " + out.getAbsolutePath()
+            System.out.println("供应商档案名册导出: " + out.getAbsolutePath()
                     + "，年供货额合计 " + evaluator.evaluate(g8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的供应商档案名册（先重算公式）。 */
     @Test
     public void importSupplierProfileRoster() throws Exception {
         File src = BizKit.outFile("formulas", "0071_formulas_supplier-profile-roster.xlsx");
@@ -114,7 +101,7 @@ public class Formulas0071SupplierProfileRosterDemo {
             Formulas0071SupplierProfileRosterService service = factory.createApi(Formulas0071SupplierProfileRosterService.class);
             List<JQuickRow> rows = service.importSupplierProfileRoster("field", "value");
 
-            System.out.println("【场景71】供应商档案名册导入解析: " + rows.size() + " 行");
+            System.out.println("供应商档案名册导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    供应商编码=" + r.get("supplierNo") + ", 名称=" + r.get("supplierName")
                         + ", 类别=" + r.get("category") + ", 合作年限=" + r.get("cooperationYears")
@@ -126,7 +113,6 @@ public class Formulas0071SupplierProfileRosterDemo {
         }
     }
 
-    /** 构造一家供应商档案（a=编码，b=名称，c=类别，d=合作年限，e=联系人，f=电话，g=年供货额，h=评级）。 */
     private static JQuickRow supplier(String supplierNo, String supplierName, String category, int cooperationYears,
                                       String contact, String phone, double annualAmount, String rating) {
         JQuickRow row = new JQuickRow();

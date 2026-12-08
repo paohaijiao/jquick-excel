@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 49：存货跌价准备计提表（台账汇总类，🟢 纯 XML）。
- *
- * <p>业务：期末逐项测算存货跌价，逐行算「账面成本 = 数量 × 单位成本」与
- * 「跌价准备 = 账面成本 - 可变现净值」，末尾一行汇总，跌价金额最高的存货标红。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/formulas/0049_formulas_inventory-depreciation.xml}：
- * FORMULAS 做逐行乘法与减法、合计 SUM，STYLE 给合计行高亮、给跌价金额最高的存货标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0049InventoryDepreciationDemo {
 
     private static final String XML = "jquick/biz/formulas/0049_formulas_inventory-depreciation.xml";
 
-    /** 导出：纯 XML 完成账面成本、跌价准备、合计汇总与跌价金额最高项标红。 */
     @Test
     public void exportInventoryDepreciation() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -113,12 +101,11 @@ public class Formulas0049InventoryDepreciationDemo {
             Assert.assertEquals("跌价金额最高项应标红", (int) IndexedColors.RED.getIndex(),
                     (int) ((XSSFCellStyle) g4.getCellStyle()).getFont().getColor());
 
-            System.out.println("【场景49】存货跌价准备计提表导出: " + out.getAbsolutePath()
+            System.out.println("存货跌价准备计提表导出: " + out.getAbsolutePath()
                     + "，跌价准备合计 " + evaluator.evaluate(g7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的存货跌价准备计提表（先重算公式）。 */
     @Test
     public void importInventoryDepreciation() throws Exception {
         File src = BizKit.outFile("formulas", "0049_formulas_inventory-depreciation.xlsx");
@@ -132,7 +119,7 @@ public class Formulas0049InventoryDepreciationDemo {
             Formulas0049InventoryDepreciationService service = factory.createApi(Formulas0049InventoryDepreciationService.class);
             List<JQuickRow> rows = service.importInventoryDepreciation("field", "value");
 
-            System.out.println("【场景49】存货跌价准备计提表导入解析: " + rows.size() + " 行");
+            System.out.println("存货跌价准备计提表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    编码=" + r.get("itemCode") + ", 名称=" + r.get("itemName")
                         + ", 数量=" + r.get("quantity") + ", 单位成本=" + r.get("unitCost")
@@ -143,7 +130,6 @@ public class Formulas0049InventoryDepreciationDemo {
         }
     }
 
-    /** 构造一项存货（a=编码，b=名称，c=数量，d=单位成本，f=可变现净值，e/g 留空由 FORMULAS 计算）。 */
     private static JQuickRow item(String itemCode, String itemName, int quantity, double unitCost, double netRealizableValue) {
         JQuickRow row = new JQuickRow();
         row.put("a", itemCode);

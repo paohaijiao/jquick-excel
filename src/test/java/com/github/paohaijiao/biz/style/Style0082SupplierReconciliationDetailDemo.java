@@ -42,22 +42,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 82：供应商往来对账明细表（审计对账类，🟢 纯 XML）。
- *
- * <p>业务：逐供应商比对「我方应付」与「对方应收」，算「差异 = 我方应付 - 对方应收」，
- * 末尾一行汇总两边金额与总差异；有差异的供应商标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0082_style_supplier-reconciliation-detail.xml}：
- * FORMULAS 求逐行差异与合计，STYLE 给合计行高亮、给差异行标红；Java 只构造对账数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0082SupplierReconciliationDetailDemo {
 
     private static final String XML = "jquick/biz/style/0082_style_supplier-reconciliation-detail.xml";
 
-    /** 导出：纯 XML 完成逐行差异、合计与差异标红。 */
     @Test
     public void exportSupplierReconciliationDetail() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -113,12 +101,11 @@ public class Style0082SupplierReconciliationDetailDemo {
             Assert.assertTrue("差异行应加粗", diffStyle.getFont().getBold());
             Assert.assertEquals("差异行应标红", (int) IndexedColors.RED.getIndex(), (int) diffStyle.getFont().getColor());
 
-            System.out.println("【场景82】供应商往来对账明细表导出: " + out.getAbsolutePath()
+            System.out.println("供应商往来对账明细表导出: " + out.getAbsolutePath()
                     + "，总差异 " + evaluator.evaluate(e7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的供应商往来对账明细表（先重算公式）。 */
     @Test
     public void importSupplierReconciliationDetail() throws Exception {
         File src = BizKit.outFile("style", "0082_style_supplier-reconciliation-detail.xlsx");
@@ -132,7 +119,7 @@ public class Style0082SupplierReconciliationDetailDemo {
             Style0082SupplierReconciliationDetailService service = factory.createApi(Style0082SupplierReconciliationDetailService.class);
             List<JQuickRow> rows = service.importSupplierReconciliationDetail("field", "value");
 
-            System.out.println("【场景82】供应商往来对账明细表导入解析: " + rows.size() + " 行");
+            System.out.println("供应商往来对账明细表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    供应商=" + r.get("supplier") + ", 对账单号=" + r.get("statementNo")
                         + ", 我方应付=" + r.get("ourPayable") + ", 对方应收=" + r.get("theirReceivable")
@@ -144,7 +131,6 @@ public class Style0082SupplierReconciliationDetailDemo {
         }
     }
 
-    /** 构造一条对账明细（a=供应商，b=对账单号，c=我方应付，d=对方应收，e 留空，f=结论，g=日期）。 */
     private static JQuickRow supplier(String supplier, String statementNo, double ourPayable,
                                       double theirReceivable, String conclusion, Date reconciliationDate) {
         JQuickRow row = new JQuickRow();
@@ -158,7 +144,6 @@ public class Style0082SupplierReconciliationDetailDemo {
         return row;
     }
 
-    /** 构造日期（月份按自然月 1-12 传入）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

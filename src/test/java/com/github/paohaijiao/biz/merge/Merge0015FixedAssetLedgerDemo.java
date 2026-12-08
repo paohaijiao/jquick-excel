@@ -40,24 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 86：固定资产折旧台账（台账汇总类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按「资产类别 → 资产名称」两级归集固定资产，逐行算「原值 = 数量 × 单价」
- * 「净值 = 原值 - 已提折旧」；每个资产类别后跟一行小计，末尾一行给出全部类别合计；
- * 资产类别列纵向合并成一个区块。
- *
- * <p>🟡 标记含义：Java 只负责「按资产类别分组、插入小计 / 合计占位行、确定合并范围」，
- * 逐行原值 / 净值与小计 / 合计由 {@code jquick/biz/merge/0015_merge_fixed-asset-ledger.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0015FixedAssetLedgerDemo {
 
     private static final String XML = "jquick/biz/merge/0015_merge_fixed-asset-ledger.xml";
 
-    /** 导出：Java 分组 + 插小计行，资产类别列纵向合并，原值 / 净值由 XML FORMULAS 完成。 */
     @Test
     public void exportFixedAssetLedger() throws Exception {
         // 1. 构造扁平资产明细（Java 不做任何金额计算）
@@ -107,12 +93,11 @@ public class Merge0015FixedAssetLedgerDemo {
             Assert.assertTrue("电子设备 A2:A4 应合并", regions.contains(new CellRangeAddress(1, 3, 0, 0)));
             Assert.assertTrue("办公家具 A6:A7 应合并", regions.contains(new CellRangeAddress(5, 6, 0, 0)));
 
-            System.out.println("【场景86】固定资产折旧台账导出: " + out.getAbsolutePath()
+            System.out.println("固定资产折旧台账导出: " + out.getAbsolutePath()
                     + "，合计原值 " + evaluator.evaluate(e9).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的固定资产折旧台账（先重算公式）。 */
     @Test
     public void importFixedAssetLedger() throws Exception {
         File src = BizKit.outFile("merge", "0015_merge_fixed-asset-ledger.xlsx");
@@ -126,7 +111,7 @@ public class Merge0015FixedAssetLedgerDemo {
             Merge0015FixedAssetLedgerService service = factory.createApi(Merge0015FixedAssetLedgerService.class);
             List<JQuickRow> rows = service.importFixedAssetLedger("field", "value");
 
-            System.out.println("【场景86】固定资产折旧台账导入解析: " + rows.size() + " 行");
+            System.out.println("固定资产折旧台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    资产类别=" + r.get("assetCategory") + ", 资产名称=" + r.get("assetName")
                         + ", 数量=" + r.get("quantity") + ", 单价=" + r.get("unitPrice")
@@ -138,7 +123,6 @@ public class Merge0015FixedAssetLedgerDemo {
         }
     }
 
-    /** 按资产类别分组，类别切换处插入小计行，末尾追加合计行（不做金额计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -165,7 +149,6 @@ public class Merge0015FixedAssetLedgerDemo {
         return out;
     }
 
-    /** 小计占位行：只写资产类别与小计文字，金额留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String category) {
         JQuickRow row = new JQuickRow();
         row.put("a", category);
@@ -178,7 +161,6 @@ public class Merge0015FixedAssetLedgerDemo {
         return row;
     }
 
-    /** 构造一项资产（a=类别，b=名称，c=数量，d=单价，e/g 留空，f=已提折旧）。 */
     private static JQuickRow line(String category, String assetName, double quantity,
                                   double unitPrice, double accumulatedDepreciation) {
         JQuickRow row = new JQuickRow();

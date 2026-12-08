@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 17：员工绩效考核评分表（绩效考核类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0017_formulas_performance-appraisal.xml} 一一对应。
- * 加权综合得分、各维度平均分以及「待改进」标红全部由 XML 模板完成。
- */
 public interface Formulas0017PerformanceAppraisalService {
 
-    /** 导出：员工绩效考核评分表（加权得分 + 平均分 + 待改进标红）。 */
     void exportPerformanceAppraisal(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的员工绩效考核评分表。 */
     List<JQuickRow> importPerformanceAppraisal(@Param("field") String field, @Param("value") String value);
 }

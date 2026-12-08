@@ -39,23 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 4：现金流量表导出（🟢 纯 XML 无代码）。
- *
- * <p>业务：按经营 / 投资 / 筹资三类活动记录现金流入、流出，逐行算「净额 = 流入 - 流出」，末尾合计。
- * 统计逻辑全部写在 {@code jquick/biz/formulas/0004_formulas_cash-flow-statement.xml}：
- * <ul>
- *   <li>FORMAT：流入 / 流出 / 净额 {@code #,##0.00}；</li>
- *   <li>FORMULAS：逐行净额 {@code C2-D2} 自定义表达式，合计行 {@code SUM} 后相减；</li>
- *   <li>STYLE：合计行加粗 + 浅黄高亮。</li>
- * </ul>
- * Java 仅构造模拟数据。产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0004CashFlowStatementDemo {
 
     private static final String XML = "jquick/biz/formulas/0004_formulas_cash-flow-statement.xml";
 
-    /** 导出：3 条活动现金流 + 1 行合计，回读校验净额公式与合计。 */
     @Test
     public void exportCashFlow() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -94,11 +81,10 @@ public class Formulas0004CashFlowStatementDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(4).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景4】现金流量表导出: " + out.getAbsolutePath());
+            System.out.println("现金流量表导出: " + out.getAbsolutePath());
         }
     }
 
-    /** 导入解析：读取导出的现金流量表（先重算公式）。 */
     @Test
     public void importCashFlow() throws Exception {
         File src = BizKit.outFile("formulas", "0004_formulas_cash-flow-statement.xlsx");
@@ -112,7 +98,7 @@ public class Formulas0004CashFlowStatementDemo {
             Formulas0004CashFlowStatementService service = factory.createApi(Formulas0004CashFlowStatementService.class);
             List<JQuickRow> rows = service.importCashFlow("field", "value");
 
-            System.out.println("【场景4】现金流量表导入解析: " + rows.size() + " 行");
+            System.out.println("现金流量表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    项目=" + r.get("item") + ", 类别=" + r.get("category")
                         + ", 流入=" + r.get("inflow") + ", 流出=" + r.get("outflow") + ", 净额=" + r.get("net"));
@@ -121,7 +107,6 @@ public class Formulas0004CashFlowStatementDemo {
         }
     }
 
-    /** 构造一条现金流明细（a=项目，b=类别，c=流入，d=流出；e=净额由 FORMULAS 计算，占位保列）。 */
     private static JQuickRow detail(String item, String category, double inflow, double outflow) {
         JQuickRow row = new JQuickRow();
         row.put("a", item);

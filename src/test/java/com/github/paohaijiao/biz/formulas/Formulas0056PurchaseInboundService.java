@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 56：采购入库单（单据套打类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0056_formulas_purchase-inbound.xml} 一一对应。
- * 入库金额、合计与样式全部由 XML 模板完成，Java 只构造入库明细数据。
- */
 public interface Formulas0056PurchaseInboundService {
 
-    /** 导出：采购入库单。 */
     void exportPurchaseInbound(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的采购入库单。 */
     List<JQuickRow> importPurchaseInbound(@Param("field") String field, @Param("value") String value);
 }

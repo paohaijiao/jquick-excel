@@ -40,21 +40,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * 场景 101：员工主数据码值转换表（🟢 纯 XML + TRANSFORM 字典）。
- *
- * <p>业务：员工主数据里性别 / 部门 / 状态以内部码值存储，导出时按字典转成中文；
- * 入职日期按 {@code yyyy-MM-dd} 格式化、年假按整数输出。
- * 转换规则全部写在 {@code jquick/biz/transform/0101_transform_employee-master-data.xml}，
- * 字典经 {@link JContext} 以 {@code ${dict}} 注入，Java 侧只提供原始数据、不做任何计算。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Transform0101EmployeeMasterDataDemo {
 
     private static final String XML = "jquick/biz/transform/0101_transform_employee-master-data.xml";
 
-    /** 导出：内部码值经 TRANSFORM 字典转为中文，回读校验性别 / 部门 / 状态三列。 */
     @Test
     public void exportEmployeeMasterData() throws Exception {
         JContext ctx = new JContext();
@@ -101,12 +90,11 @@ public class Transform0101EmployeeMasterDataDemo {
             Assert.assertEquals("女", sheet.getRow(2).getCell(2).getStringCellValue());
             Assert.assertEquals("市场部", sheet.getRow(2).getCell(3).getStringCellValue());
 
-            System.out.println("【场景101】员工主数据码值转换表导出: " + out.getAbsolutePath()
+            System.out.println("员工主数据码值转换表导出: " + out.getAbsolutePath()
                     + "，共 " + sheet.getLastRowNum() + " 行数据");
         }
     }
 
-    /** 导入解析：读取导出的员工主数据，按表头映射回字段。 */
     @Test
     public void importEmployeeMasterData() throws Exception {
         File src = BizKit.outFile("transform", "0101_transform_employee-master-data.xlsx");
@@ -119,7 +107,7 @@ public class Transform0101EmployeeMasterDataDemo {
             Transform0101EmployeeMasterDataService service = factory.createApi(Transform0101EmployeeMasterDataService.class);
             List<JQuickRow> rows = service.importEmployeeMasterData("field", "value");
 
-            System.out.println("【场景101】员工主数据码值转换表导入解析: " + rows.size() + " 行");
+            System.out.println("员工主数据码值转换表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    工号=" + r.get("employeeNo") + ", 姓名=" + r.get("name")
                         + ", 性别=" + r.get("sex") + ", 部门=" + r.get("dept") + ", 入职日期=" + r.get("hireDate"));
@@ -131,7 +119,6 @@ public class Transform0101EmployeeMasterDataDemo {
         }
     }
 
-    /** 构造一条员工主数据（c/d/f 为内部码值，导出时经字典转中文；e 为日期对象走 FORMAT）。 */
     private static JQuickRow employee(String no, String name, String sex, String dept,
                                       String hireDate, String status, int leaveDays) throws Exception {
         JQuickRow row = new JQuickRow();

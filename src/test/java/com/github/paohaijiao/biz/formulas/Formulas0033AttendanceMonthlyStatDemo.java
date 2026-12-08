@@ -39,22 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 33：员工月度考勤统计表（人事考勤类，🟢 纯 XML）。
- *
- * <p>业务：按月统计员工考勤，逐行算「请假天数 = 应出勤 - 实出勤」与「出勤率 = 实出勤 / 应出勤」，
- * 末尾一行汇总应出勤、实出勤、请假天数、加班时数并给出整体出勤率。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/formulas/0033_formulas_attendance-monthly-stat.xml}：
- * FORMULAS 做逐行减法与除法、合计行汇总，STYLE 给合计行高亮。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0033AttendanceMonthlyStatDemo {
 
     private static final String XML = "jquick/biz/formulas/0033_formulas_attendance-monthly-stat.xml";
 
-    /** 导出：纯 XML 完成请假天数、出勤率与合计行汇总。 */
     @Test
     public void exportAttendanceMonthly() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -110,12 +98,11 @@ public class Formulas0033AttendanceMonthlyStatDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景33】员工月度考勤统计表导出: " + out.getAbsolutePath()
+            System.out.println("员工月度考勤统计表导出: " + out.getAbsolutePath()
                     + "，整体出勤率 " + evaluator.evaluate(g7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的员工月度考勤统计表（先重算公式）。 */
     @Test
     public void importAttendanceMonthly() throws Exception {
         File src = BizKit.outFile("formulas", "0033_formulas_attendance-monthly-stat.xlsx");
@@ -129,7 +116,7 @@ public class Formulas0033AttendanceMonthlyStatDemo {
             Formulas0033AttendanceMonthlyStatService service = factory.createApi(Formulas0033AttendanceMonthlyStatService.class);
             List<JQuickRow> rows = service.importAttendanceMonthly("field", "value");
 
-            System.out.println("【场景33】员工月度考勤统计表导入解析: " + rows.size() + " 行");
+            System.out.println("员工月度考勤统计表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    工号=" + r.get("empNo") + ", 姓名=" + r.get("name")
                         + ", 实出勤=" + r.get("actualDays") + ", 请假=" + r.get("leaveDays") + ", 出勤率=" + r.get("attendanceRate"));
@@ -139,7 +126,6 @@ public class Formulas0033AttendanceMonthlyStatDemo {
         }
     }
 
-    /** 构造一条考勤记录（a=工号，b=姓名，c=部门，d=应出勤，e=实出勤，h=加班时数）。 */
     private static JQuickRow record(String empNo, String name, String dept, int shouldDays, int actualDays, int overtime) {
         JQuickRow row = new JQuickRow();
         row.put("a", empNo);

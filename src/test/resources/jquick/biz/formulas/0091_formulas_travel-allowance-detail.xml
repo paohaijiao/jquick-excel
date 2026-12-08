@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 91：差旅补贴发放明细表（费用票据类，🟢 纯 XML） ====================
-  业务：按出差记录登记天数与日补贴标准，逐行算「补贴合计 = 出差天数 × 日补贴标准 + 交通补贴」，
-        末尾一行汇总天数、交通补贴与补贴合计。
-
-  🟢 标记含义：逐行补贴与合计全部写在 XML 中 ——
-        FORMULAS 用 D*E+F 求补贴合计、SUM 求各列合计，
-        STYLE 给合计行高亮，Java 只负责构造差旅数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..7行  6 条出差补贴明细
-      第8行     各列合计
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0091TravelAllowanceDetailService">
 
     <!-- 导出：差旅补贴发放明细表 -->

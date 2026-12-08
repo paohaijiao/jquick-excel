@@ -42,22 +42,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 42：生产工单进度看板（计划排期类，🟢 纯 XML）。
- *
- * <p>业务：按生产工单跟踪计划数量与完成数量，逐行算「完成率 = 完成数量 / 计划数量」，
- * 逾期未完成的工单完成率标红，末尾一行给出整体完成率。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0042_style_production-order-progress.xml}：
- * FORMULAS 做逐行除法与合计行汇总，STYLE 给合计行高亮、给逾期工单的完成率标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0042ProductionOrderProgressDemo {
 
     private static final String XML = "jquick/biz/style/0042_style_production-order-progress.xml";
 
-    /** 导出：纯 XML 完成完成率、合计汇总与逾期标红。 */
     @Test
     public void exportProductionOrder() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -114,12 +102,11 @@ public class Style0042ProductionOrderProgressDemo {
             Assert.assertEquals("逾期工单应标红", (int) IndexedColors.RED.getIndex(),
                     (int) ((XSSFCellStyle) e5.getCellStyle()).getFont().getColor());
 
-            System.out.println("【场景42】生产工单进度看板导出: " + out.getAbsolutePath()
+            System.out.println("生产工单进度看板导出: " + out.getAbsolutePath()
                     + "，整体完成率 " + evaluator.evaluate(e7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的生产工单进度看板（先重算公式）。 */
     @Test
     public void importProductionOrder() throws Exception {
         File src = BizKit.outFile("style", "0042_style_production-order-progress.xlsx");
@@ -133,7 +120,7 @@ public class Style0042ProductionOrderProgressDemo {
             Style0042ProductionOrderProgressService service = factory.createApi(Style0042ProductionOrderProgressService.class);
             List<JQuickRow> rows = service.importProductionOrder("field", "value");
 
-            System.out.println("【场景42】生产工单进度看板导入解析: " + rows.size() + " 行");
+            System.out.println("生产工单进度看板导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    工单=" + r.get("orderNo") + ", 产品=" + r.get("product")
                         + ", 计划=" + r.get("planQty") + ", 完成=" + r.get("doneQty")
@@ -144,7 +131,6 @@ public class Style0042ProductionOrderProgressDemo {
         }
     }
 
-    /** 构造一张工单行（a=工单号，b=产品，c=计划数量，d=完成数量，f=交期，e 留空）。 */
     private static JQuickRow order(String orderNo, String product, double planQty, double doneQty, Date dueDate, String status) {
         JQuickRow row = new JQuickRow();
         row.put("a", orderNo);
@@ -157,7 +143,6 @@ public class Style0042ProductionOrderProgressDemo {
         return row;
     }
 
-    /** 构造一个「年-月-日」日期（月份从 1 开始）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

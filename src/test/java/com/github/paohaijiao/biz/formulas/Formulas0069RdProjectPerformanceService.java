@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 69：研发项目绩效考核评分表（绩效考核类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0069_formulas_rd-project-performance.xml} 一一对应。
- * 加权综合得分、平均分与低分标红全部由 XML 模板完成，Java 只构造评分数据。
- */
 public interface Formulas0069RdProjectPerformanceService {
 
-    /** 导出：研发项目绩效考核评分表。 */
     void exportRdProjectPerformance(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的绩效考核评分表。 */
     List<JQuickRow> importRdProjectPerformance(@Param("field") String field, @Param("value") String value);
 }

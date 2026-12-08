@@ -39,22 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 67：客户档案信息补录填报表（数据校验填报类，🟢 纯 XML + 导入校验）。
- *
- * <p>业务：汇总补录的客户档案（编号 / 名称 / 类型 / 信用等级 / 联系人 / 电话 / 年采购额 / 状态），
- * 末尾一行汇总年采购额；导入时对填报内容做规则校验。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/validation/0067_validation_customer-profile-filing.xml}：
- * FORMULAS 求年采购额合计，STYLE 给合计行高亮；导入侧的 VALIDATION 规则块负责校验。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Validation0067CustomerProfileFilingDemo {
 
     private static final String XML = "jquick/biz/validation/0067_validation_customer-profile-filing.xml";
 
-    /** 导出：纯 XML 完成年采购额汇总与合计行高亮。 */
     @Test
     public void exportCustomerProfileFiling() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -95,12 +83,11 @@ public class Validation0067CustomerProfileFilingDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(7).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景67】客户档案信息补录填报表导出: " + out.getAbsolutePath()
+            System.out.println("客户档案信息补录填报表导出: " + out.getAbsolutePath()
                     + "，年采购额合计 " + evaluator.evaluate(g8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取补录结果并逐项校验（先重算公式）。 */
     @Test
     public void importCustomerProfileFiling() throws Exception {
         File src = BizKit.outFile("validation", "0067_validation_customer-profile-filing.xlsx");
@@ -114,7 +101,7 @@ public class Validation0067CustomerProfileFilingDemo {
             Validation0067CustomerProfileFilingService service = factory.createApi(Validation0067CustomerProfileFilingService.class);
             List<JQuickRow> rows = service.importCustomerProfileFiling("field", "value");
 
-            System.out.println("【场景67】客户档案信息补录填报表导入解析: " + rows.size() + " 行");
+            System.out.println("客户档案信息补录填报表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    客户编号=" + r.get("customerNo") + ", 客户名称=" + r.get("customerName")
                         + ", 类型=" + r.get("customerType") + ", 信用=" + r.get("creditLevel")
@@ -126,7 +113,6 @@ public class Validation0067CustomerProfileFilingDemo {
         }
     }
 
-    /** 构造一条客户补录（a=客户编号，b=客户名称，c=客户类型，d=信用等级，e=联系人，f=电话，g=年采购额，h=建档状态）。 */
     private static JQuickRow customer(String customerNo, String customerName, String customerType,
                                       String creditLevel, String contact, String phone,
                                       int annualAmount, String filingStatus) {

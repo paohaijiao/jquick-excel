@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 33：员工月度考勤统计表（人事考勤类，🟢 纯 XML） ====================
-  业务：按月统计员工考勤，逐行算「请假天数 = 应出勤 - 实出勤」与「出勤率 = 实出勤 / 应出勤」，
-        末尾一行汇总应出勤、实出勤、请假天数、加班时数并给出整体出勤率。
-
-  🟢 全部统计逻辑在 XML：
-    FORMAT  ：天数取整，出勤率百分比两位小数
-    FORMULAS：逐行减法与除法；合计行 SUM 汇总，整体出勤率由两个合计相除得出
-    STYLE   ：合计行加粗 + 浅黄高亮
-  表头深蓝底白字加粗、隔行浅灰斑马纹由框架默认样式提供；Java 只构造模拟数据。
-
-  Java 侧给出的行布局：
-      第1行   表头
-      第2..6行 5 名员工（请假天数、出勤率留空由 FORMULAS 计算）
-      第7行   合计
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0033AttendanceMonthlyStatService">
 
     <!-- 导出：员工月度考勤统计表 -->

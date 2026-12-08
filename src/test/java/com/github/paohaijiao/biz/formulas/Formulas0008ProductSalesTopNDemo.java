@@ -39,23 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 8：产品销量 Top N 排行（🟢 纯 XML 无代码）。
- *
- * <p>业务：销量前 N 名的产品排行，逐行给出销售占比，末尾一行合计。
- * 统计逻辑全部写在 {@code jquick/biz/formulas/0008_formulas_product-sales-topn.xml}：
- * <ul>
- *   <li>FORMAT：销量 {@code #,##0}，销售额 {@code #,##0.00}，销售占比 {@code 0.00%}；</li>
- *   <li>FORMULAS：逐行占比 {@code D2/SUM(D2:D6)}，合计行 {@code SUM} 汇总销量 / 销售额 / 占比；</li>
- *   <li>STYLE：合计行加粗 + 浅黄高亮。</li>
- * </ul>
- * 排名为 Java 构造的静态序号（非聚合）。产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0008ProductSalesTopNDemo {
 
     private static final String XML = "jquick/biz/formulas/0008_formulas_product-sales-topn.xml";
 
-    /** 导出：Top 5 产品 + 1 行合计，回读校验占比公式与合计行样式。 */
     @Test
     public void exportProductSalesTopN() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -97,11 +84,10 @@ public class Formulas0008ProductSalesTopNDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景8】产品销量 Top N 排行导出: " + out.getAbsolutePath());
+            System.out.println("产品销量 Top N 排行导出: " + out.getAbsolutePath());
         }
     }
 
-    /** 导入解析：读取导出的产品销量排行（先重算公式）。 */
     @Test
     public void importProductSalesTopN() throws Exception {
         File src = BizKit.outFile("formulas", "0008_formulas_product-sales-topn.xlsx");
@@ -115,7 +101,7 @@ public class Formulas0008ProductSalesTopNDemo {
             Formulas0008ProductSalesTopNService service = factory.createApi(Formulas0008ProductSalesTopNService.class);
             List<JQuickRow> rows = service.importProductSalesTopN("field", "value");
 
-            System.out.println("【场景8】产品销量 Top N 导入解析: " + rows.size() + " 行");
+            System.out.println("产品销量 Top N 导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    排名=" + r.get("rank") + ", 产品=" + r.get("name")
                         + ", 销量=" + r.get("qty") + ", 销售额=" + r.get("amount") + ", 占比=" + r.get("ratio"));
@@ -124,7 +110,6 @@ public class Formulas0008ProductSalesTopNDemo {
         }
     }
 
-    /** 构造一条产品销量明细（a=排名，b=产品名称，c=销量，d=销售额；e=销售占比由 FORMULAS 计算，占位保列）。 */
     private static JQuickRow detail(int rank, String name, int qty, double amount) {
         JQuickRow row = new JQuickRow();
         row.put("a", rank);

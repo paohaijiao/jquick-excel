@@ -38,28 +38,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 10：采购订单套打（🟢 纯 XML 无代码）。
- *
- * <p>业务：采购订单逐行「数量 × 单价 = 金额」，再按税率算「含税金额」，末尾一行合计，
- * 单据底部由 FOOTER 生成一行制单 / 审核签字说明。
- * 统计逻辑全部写在 {@code jquick/biz/footer/0010_footer_purchase-order.xml}：
- * <ul>
- *   <li>FORMAT：税率 {@code 0.00%}、金额列 {@code #,##0.00}、数量 {@code 0}；</li>
- *   <li>FORMULAS：行内 {@code C2*D2}、{@code E2*(1+F2)}，合计行 {@code SUM}；</li>
- *   <li>STYLE：合计行加粗 + 浅黄高亮；FOOTER：底部签字说明。</li>
- * </ul>
- *
- * <p><b>FOOTER 落点约定</b>：框架把 FOOTER 写到数据区最后一行并覆盖它，
- * 因此数据里必须预留一行「尾部占位行」，否则会覆盖掉合计行（本类 {@link #footerPlaceholder()}）。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Footer0010PurchaseOrderDemo {
 
     private static final String XML = "jquick/biz/footer/0010_footer_purchase-order.xml";
 
-    /** 导出：3 条采购明细 + 合计 + 尾部占位行，回读校验公式、样式与页脚。 */
     @Test
     public void exportPurchaseOrder() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -100,11 +82,10 @@ public class Footer0010PurchaseOrderDemo {
             String footer = sheet.getRow(5).getCell(0).getStringCellValue();
             Assert.assertTrue("页脚应包含审核人", footer.contains("审核人"));
 
-            System.out.println("【场景10】采购订单套打导出: " + out.getAbsolutePath() + "，页脚=" + footer);
+            System.out.println("采购订单套打导出: " + out.getAbsolutePath() + "，页脚=" + footer);
         }
     }
 
-    /** 导入解析：读取导出的采购订单（先重算公式），打印每行字段。 */
     @Test
     public void importPurchaseOrder() throws Exception {
         File src = BizKit.outFile("footer", "0010_footer_purchase-order.xlsx");
@@ -118,7 +99,7 @@ public class Footer0010PurchaseOrderDemo {
             Footer0010PurchaseOrderService service = factory.createApi(Footer0010PurchaseOrderService.class);
             List<JQuickRow> rows = service.importPurchaseOrder("field", "value");
 
-            System.out.println("【场景10】采购订单套打导入解析: " + rows.size() + " 行");
+            System.out.println("采购订单套打导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    编码=" + r.get("code") + ", 名称=" + r.get("name")
                         + ", 数量=" + r.get("qty") + ", 单价=" + r.get("price")
@@ -129,7 +110,6 @@ public class Footer0010PurchaseOrderDemo {
         }
     }
 
-    /** 构造一条采购明细（e=金额、g=含税金额由 FORMULAS 计算，占位保列）。 */
     private static JQuickRow detail(String code, String name, int qty, double price, double taxRate) {
         JQuickRow row = new JQuickRow();
         row.put("a", code);
@@ -142,7 +122,6 @@ public class Footer0010PurchaseOrderDemo {
         return row;
     }
 
-    /** 合计行：只写「合计」文字，其余列以空值占位（必须补齐全部映射列）。 */
     private static JQuickRow totalRow() {
         JQuickRow row = new JQuickRow();
         row.put("a", "合计");
@@ -155,7 +134,6 @@ public class Footer0010PurchaseOrderDemo {
         return row;
     }
 
-    /** 尾部占位行：承接 FOOTER 页脚，避免页脚覆盖合计行。 */
     private static JQuickRow footerPlaceholder() {
         JQuickRow row = new JQuickRow();
         row.put("a", null);

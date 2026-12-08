@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 78：成品出厂检验缺陷统计表（质检缺陷类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0078_style_finished-goods-defect.xml} 一一对应。
- * 逐行缺陷率、合计与超标标红全部由 XML 模板完成，Java 只构造检验数据。
- */
 public interface Style0078FinishedGoodsDefectService {
 
-    /** 导出：成品出厂检验缺陷统计表。 */
     void exportFinishedGoodsDefect(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的成品出厂检验缺陷统计表。 */
     List<JQuickRow> importFinishedGoodsDefect(@Param("field") String field, @Param("value") String value);
 }

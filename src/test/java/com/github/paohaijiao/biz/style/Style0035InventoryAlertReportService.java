@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 35：库存预警报表（库存盘点类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0035_style_inventory-alert-report.xml} 一一对应。
- * 库存差额、合计行与低于安全库存的标红全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Style0035InventoryAlertReportService {
 
-    /** 导出：库存预警报表。 */
     void exportInventoryAlert(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的库存预警报表。 */
     List<JQuickRow> importInventoryAlert(@Param("field") String field, @Param("value") String value);
 }

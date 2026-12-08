@@ -39,21 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 56：采购入库单（单据套打类，🟢 纯 XML）。
- *
- * <p>业务：仓库按采购到货登记入库明细，逐行算「入库金额 = 入库数量 × 采购单价」，末尾一行汇总合计。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/formulas/0056_formulas_purchase-inbound.xml}：
- * FORMULAS 做逐行乘法与合计 SUM，STYLE 给合计行高亮。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0056PurchaseInboundDemo {
 
     private static final String XML = "jquick/biz/formulas/0056_formulas_purchase-inbound.xml";
 
-    /** 导出：纯 XML 完成入库金额、数量合计与金额合计。 */
     @Test
     public void exportPurchaseInbound() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -99,12 +88,11 @@ public class Formulas0056PurchaseInboundDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景56】采购入库单导出: " + out.getAbsolutePath()
+            System.out.println("采购入库单导出: " + out.getAbsolutePath()
                     + "，入库金额合计 " + evaluator.evaluate(e7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的采购入库单（先重算公式）。 */
     @Test
     public void importPurchaseInbound() throws Exception {
         File src = BizKit.outFile("formulas", "0056_formulas_purchase-inbound.xlsx");
@@ -118,7 +106,7 @@ public class Formulas0056PurchaseInboundDemo {
             Formulas0056PurchaseInboundService service = factory.createApi(Formulas0056PurchaseInboundService.class);
             List<JQuickRow> rows = service.importPurchaseInbound("field", "value");
 
-            System.out.println("【场景56】采购入库单导入解析: " + rows.size() + " 行");
+            System.out.println("采购入库单导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    编码=" + r.get("materialCode") + ", 名称=" + r.get("materialName")
                         + ", 数量=" + r.get("quantity") + ", 单价=" + r.get("unitPrice")
@@ -129,7 +117,6 @@ public class Formulas0056PurchaseInboundDemo {
         }
     }
 
-    /** 构造一条入库明细（a=编码，b=名称，c=数量，d=单价，f=供应商，e 留空由 FORMULAS 计算）。 */
     private static JQuickRow line(String materialCode, String materialName, int quantity, double unitPrice, String supplier) {
         JQuickRow row = new JQuickRow();
         row.put("a", materialCode);

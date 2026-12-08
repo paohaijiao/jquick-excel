@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 68：合同履行台账（台账汇总类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/merge/0068_merge_contract-performance-ledger.xml} 一一对应。
- * 履行率、分段小计与合计由 XML 模板完成，Java 只做分组与占位行。
- */
 public interface Merge0068ContractPerformanceLedgerService {
 
-    /** 导出：合同履行台账。 */
     void exportContractPerformanceLedger(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的合同履行台账。 */
     List<JQuickRow> importContractPerformanceLedger(@Param("field") String field, @Param("value") String value);
 }

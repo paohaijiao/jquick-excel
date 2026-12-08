@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 41：应收账款催收台账（审计对账类，🟡 少量 Java 预处理）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/merge/0041_merge_ar-collection-ledger.xml} 一一对应。
- * Java 只做分组与占位行插入，未收余额、小计 / 合计与样式由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Merge0041ArCollectionLedgerService {
 
-    /** 导出：应收账款催收台账。 */
     void exportArCollection(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的应收账款催收台账。 */
     List<JQuickRow> importArCollection(@Param("field") String field, @Param("value") String value);
 }

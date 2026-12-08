@@ -42,21 +42,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 48：银行承兑汇票台账（台账汇总类，🟢 纯 XML）。
- *
- * <p>业务：登记持票企业名下的银承汇票，末尾一行用 SUM 汇总票面金额，逾期汇票的剩余天数标红。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0048_style_bank-acceptance-ledger.xml}：
- * FORMULAS 求票面金额合计，STYLE 给合计行高亮、给逾期行的剩余天数标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0048BankAcceptanceLedgerDemo {
 
     private static final String XML = "jquick/biz/style/0048_style_bank-acceptance-ledger.xml";
 
-    /** 导出：纯 XML 完成票面金额合计、合计行高亮与逾期剩余天数标红。 */
     @Test
     public void exportBankAcceptanceLedger() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -105,12 +94,11 @@ public class Style0048BankAcceptanceLedgerDemo {
             Assert.assertEquals("逾期应标红", (int) IndexedColors.RED.getIndex(),
                     (int) ((XSSFCellStyle) g4.getCellStyle()).getFont().getColor());
 
-            System.out.println("【场景48】银行承兑汇票台账导出: " + out.getAbsolutePath()
+            System.out.println("银行承兑汇票台账导出: " + out.getAbsolutePath()
                     + "，票面金额合计 " + evaluator.evaluate(d7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的银行承兑汇票台账（先重算公式）。 */
     @Test
     public void importBankAcceptanceLedger() throws Exception {
         File src = BizKit.outFile("style", "0048_style_bank-acceptance-ledger.xlsx");
@@ -124,7 +112,7 @@ public class Style0048BankAcceptanceLedgerDemo {
             Style0048BankAcceptanceLedgerService service = factory.createApi(Style0048BankAcceptanceLedgerService.class);
             List<JQuickRow> rows = service.importBankAcceptanceLedger("field", "value");
 
-            System.out.println("【场景48】银行承兑汇票台账导入解析: " + rows.size() + " 行");
+            System.out.println("银行承兑汇票台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    汇票号=" + r.get("billNo") + ", 出票人=" + r.get("drawer")
                         + ", 承兑银行=" + r.get("acceptorBank") + ", 票面金额=" + r.get("faceAmount")
@@ -135,7 +123,6 @@ public class Style0048BankAcceptanceLedgerDemo {
         }
     }
 
-    /** 构造一张汇票（a=汇票号，b=出票人，c=承兑银行，d=票面金额，e=出票日，f=到期日，g=剩余天数，h=状态）。 */
     private static JQuickRow bill(String billNo, String drawer, String acceptorBank, double faceAmount,
                                   Date issueDate, Date maturityDate, int remainingDays, String billStatus) {
         JQuickRow row = new JQuickRow();
@@ -150,7 +137,6 @@ public class Style0048BankAcceptanceLedgerDemo {
         return row;
     }
 
-    /** 构造日期（月份按自然月 1-12 传入）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 87：生产排产计划表（计划排期类，🟢 纯 XML）。
- *
- * <p>业务：逐产线登记计划产量与日产能，算「需求天数 = 计划产量 / 日产能」
- * 「计划投入工时 = 需求天数 × 8」，末尾一行汇总计划产量与投入工时；排期最长的产品标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0087_style_production-scheduling-plan.xml}：
- * FORMULAS 求逐行需求天数 / 投入工时、SUM 求合计，STYLE 给合计行高亮、给最长排期标红；
- * Java 只构造排产数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0087ProductionSchedulingPlanDemo {
 
     private static final String XML = "jquick/biz/style/0087_style_production-scheduling-plan.xml";
 
-    /** 导出：纯 XML 完成逐行需求天数、投入工时、合计与最长排期标红。 */
     @Test
     public void exportProductionSchedulingPlan() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -116,12 +103,11 @@ public class Style0087ProductionSchedulingPlanDemo {
             Assert.assertTrue("最长排期应加粗", longStyle.getFont().getBold());
             Assert.assertEquals("最长排期应标红", (int) IndexedColors.RED.getIndex(), (int) longStyle.getFont().getColor());
 
-            System.out.println("【场景87】生产排产计划表导出: " + out.getAbsolutePath()
+            System.out.println("生产排产计划表导出: " + out.getAbsolutePath()
                     + "，合计投入工时 " + evaluator.evaluate(f7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的生产排产计划表（先重算公式）。 */
     @Test
     public void importProductionSchedulingPlan() throws Exception {
         File src = BizKit.outFile("style", "0087_style_production-scheduling-plan.xlsx");
@@ -135,7 +121,7 @@ public class Style0087ProductionSchedulingPlanDemo {
             Style0087ProductionSchedulingPlanService service = factory.createApi(Style0087ProductionSchedulingPlanService.class);
             List<JQuickRow> rows = service.importProductionSchedulingPlan("field", "value");
 
-            System.out.println("【场景87】生产排产计划表导入解析: " + rows.size() + " 行");
+            System.out.println("生产排产计划表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    产线=" + r.get("productionLine") + ", 产品名称=" + r.get("productName")
                         + ", 计划产量=" + r.get("plannedOutput") + ", 日产能=" + r.get("dailyCapacity")
@@ -147,7 +133,6 @@ public class Style0087ProductionSchedulingPlanDemo {
         }
     }
 
-    /** 构造一条排产任务（a=产线，b=产品，c=计划产量，d=日产能，e/f 留空，g=排产状态）。 */
     private static JQuickRow task(String productionLine, String productName, double plannedOutput,
                                   double dailyCapacity, String scheduleStatus) {
         JQuickRow row = new JQuickRow();

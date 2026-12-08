@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 17：员工绩效考核评分表（绩效考核类，🟢 纯 XML）。
- *
- * <p>业务：按员工录入业绩分 / 能力分 / 态度分，按权重算综合得分，末尾给出各维度平均分；
- * 综合得分偏低、等级为「待改进」的员工，其等级单元格字体标红。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/formulas/0017_formulas_performance-appraisal.xml}：
- * FORMULAS 做逐行加权（业绩*0.5 + 能力*0.3 + 态度*0.2）与平均行；STYLE 给平均行高亮并给待改进等级标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0017PerformanceAppraisalDemo {
 
     private static final String XML = "jquick/biz/formulas/0017_formulas_performance-appraisal.xml";
 
-    /** 导出：纯 XML 完成加权得分、平均分与待改进标红。 */
     @Test
     public void exportPerformanceAppraisal() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -108,12 +96,11 @@ public class Formulas0017PerformanceAppraisalDemo {
             // 平均行加粗高亮
             Assert.assertTrue("平均行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景17】员工绩效考核评分表导出: " + out.getAbsolutePath()
+            System.out.println("员工绩效考核评分表导出: " + out.getAbsolutePath()
                     + "，综合平均 " + evaluator.evaluate(g7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的员工绩效考核评分表（先重算公式）。 */
     @Test
     public void importPerformanceAppraisal() throws Exception {
         File src = BizKit.outFile("formulas", "0017_formulas_performance-appraisal.xlsx");
@@ -127,7 +114,7 @@ public class Formulas0017PerformanceAppraisalDemo {
             Formulas0017PerformanceAppraisalService service = factory.createApi(Formulas0017PerformanceAppraisalService.class);
             List<JQuickRow> rows = service.importPerformanceAppraisal("field", "value");
 
-            System.out.println("【场景17】员工绩效考核评分表导入解析: " + rows.size() + " 行");
+            System.out.println("员工绩效考核评分表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    工号=" + r.get("code") + ", 姓名=" + r.get("name")
                         + ", 综合得分=" + r.get("total") + ", 等级=" + r.get("grade"));
@@ -137,7 +124,6 @@ public class Formulas0017PerformanceAppraisalDemo {
         }
     }
 
-    /** 构造一条员工考核明细（a=工号，b=姓名，c=部门，d/e/f=三项得分，h=等级）。 */
     private static JQuickRow employee(String code, String name, String dept,
                                       double performance, double ability, double attitude, String grade) {
         JQuickRow row = new JQuickRow();

@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 16：应收账款账龄台账（台账汇总类，🟢 纯 XML）。
- *
- * <p>业务：按客户登记应收、已收、未收余额与账龄天数，逐行算「未收余额 = 应收 - 已收」与未收占比，
- * 末尾一行合计；账龄超长的异常客户单元格字体标红，提示重点催收。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0016_style_ar-aging-ledger.xml}：
- * FORMULAS 做逐行相减、占比与合计；STYLE 给合计行高亮，并给异常客户的余额、账龄单元格标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0016ArAgingLedgerDemo {
 
     private static final String XML = "jquick/biz/style/0016_style_ar-aging-ledger.xml";
 
-    /** 导出：纯 XML 完成未收余额、占比、合计与异常标红。 */
     @Test
     public void exportArAgingLedger() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -106,12 +94,11 @@ public class Style0016ArAgingLedgerDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景16】应收账款账龄台账导出: " + out.getAbsolutePath()
+            System.out.println("应收账款账龄台账导出: " + out.getAbsolutePath()
                     + "，合计未收 " + evaluator.evaluate(d7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的应收账款账龄台账（先重算公式）。 */
     @Test
     public void importArAgingLedger() throws Exception {
         File src = BizKit.outFile("style", "0016_style_ar-aging-ledger.xlsx");
@@ -125,7 +112,7 @@ public class Style0016ArAgingLedgerDemo {
             Style0016ArAgingLedgerService service = factory.createApi(Style0016ArAgingLedgerService.class);
             List<JQuickRow> rows = service.importArAgingLedger("field", "value");
 
-            System.out.println("【场景16】应收账款账龄台账导入解析: " + rows.size() + " 行");
+            System.out.println("应收账款账龄台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    客户=" + r.get("customer") + ", 应收=" + r.get("receivable")
                         + ", 未收=" + r.get("unpaid") + ", 账龄=" + r.get("agingDays") + " 天");
@@ -135,7 +122,6 @@ public class Style0016ArAgingLedgerDemo {
         }
     }
 
-    /** 构造一条客户应收明细（a=客户，b=应收，c=已收，e=账龄天数）。 */
     private static JQuickRow customer(String name, double receivable, double received, int agingDays) {
         JQuickRow row = new JQuickRow();
         row.put("a", name);

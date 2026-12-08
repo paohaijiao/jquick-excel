@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 74：会议费用报销明细表（费用票据类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0074_formulas_meeting-expense-detail.xml} 一一对应。
- * 合计金额、各列汇总与最高费用标红全部由 XML 模板完成，Java 只构造报销数据。
- */
 public interface Formulas0074MeetingExpenseDetailService {
 
-    /** 导出：会议费用报销明细表。 */
     void exportMeetingExpenseDetail(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的会议费用报销明细表。 */
     List<JQuickRow> importMeetingExpenseDetail(@Param("field") String field, @Param("value") String value);
 }

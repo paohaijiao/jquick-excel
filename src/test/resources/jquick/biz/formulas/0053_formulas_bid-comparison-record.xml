@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 53：招标比价定标记录（数据对比差异类，🟢 纯 XML） ====================
-  业务：多家投标单位比价，按「技术得分 × 70% + 业绩得分 × 30%」算综合评分，
-        末尾一行给出平均报价与平均综合评分；报价最高的投标单位标红。
-
-  🟢 标记含义：综合评分、汇总、样式与标红全部写在 XML 中 ——
-        FORMULAS 用带权重算式求综合评分、AVERAGE 求两列均值，
-        STYLE 给均值行高亮、给最高报价标红，Java 只负责构造投标数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 家投标单位
-      第7行     平均报价与平均综合评分
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0053BidComparisonRecordService">
 
     <!-- 导出：招标比价定标记录 -->

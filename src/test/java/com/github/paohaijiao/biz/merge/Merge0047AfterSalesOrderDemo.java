@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 47：售后服务工单台账（其他拓展类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按服务工程师归集售后工单，逐行算「服务费 = 服务时长 × 上门费单价」，
- * 每位工程师后跟一行服务费小计，末尾一行给出全部工单合计；工程师列纵向合并成一个区块。
- *
- * <p>🟡 标记含义：Java 只负责「按服务工程师分组、插入小计 / 合计占位行、确定合并范围」，
- * 逐行乘法与小计 / 合计由 {@code jquick/biz/merge/0047_merge_after-sales-order.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0047AfterSalesOrderDemo {
 
     private static final String XML = "jquick/biz/merge/0047_merge_after-sales-order.xml";
 
-    /** 导出：Java 分组 + 插小计行，工程师列纵向合并，服务费由 XML FORMULAS 完成。 */
     @Test
     public void exportAfterSalesOrder() throws Exception {
         // 1. 构造扁平工单明细（Java 不做任何金额计算）
@@ -106,12 +93,11 @@ public class Merge0047AfterSalesOrderDemo {
             Assert.assertTrue("刘工 A2:A3 应合并", regions.contains(new CellRangeAddress(1, 2, 0, 0)));
             Assert.assertTrue("陈工 A5:A7 应合并", regions.contains(new CellRangeAddress(4, 6, 0, 0)));
 
-            System.out.println("【场景47】售后服务工单台账导出: " + out.getAbsolutePath()
+            System.out.println("售后服务工单台账导出: " + out.getAbsolutePath()
                     + "，服务费合计 " + evaluator.evaluate(f9).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的售后服务工单台账（先重算公式）。 */
     @Test
     public void importAfterSalesOrder() throws Exception {
         File src = BizKit.outFile("merge", "0047_merge_after-sales-order.xlsx");
@@ -125,7 +111,7 @@ public class Merge0047AfterSalesOrderDemo {
             Merge0047AfterSalesOrderService service = factory.createApi(Merge0047AfterSalesOrderService.class);
             List<JQuickRow> rows = service.importAfterSalesOrder("field", "value");
 
-            System.out.println("【场景47】售后服务工单台账导入解析: " + rows.size() + " 行");
+            System.out.println("售后服务工单台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    工程师=" + r.get("engineer") + ", 工单=" + r.get("orderNo")
                         + ", 客户=" + r.get("customer") + ", 时长=" + r.get("workHours")
@@ -136,7 +122,6 @@ public class Merge0047AfterSalesOrderDemo {
         }
     }
 
-    /** 按服务工程师分组，工程师切换处插入小计行，末尾追加合计行（不做金额计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -163,7 +148,6 @@ public class Merge0047AfterSalesOrderDemo {
         return out;
     }
 
-    /** 小计占位行：只写工程师与小计文字，服务费留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String engineer) {
         JQuickRow row = new JQuickRow();
         row.put("a", engineer);
@@ -176,7 +160,6 @@ public class Merge0047AfterSalesOrderDemo {
         return row;
     }
 
-    /** 构造一条工单明细（a=工程师，b=工单号，c=客户，d=时长，e=单价，g=满意度，f 留空）。 */
     private static JQuickRow line(String engineer, String orderNo, String customer, double workHours, double serviceRate, double satisfaction) {
         JQuickRow row = new JQuickRow();
         row.put("a", engineer);

@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ================== 场景 11：销售出库单套打（🟢 纯 XML） ==================
-  业务：一张出库单下列多行商品明细，「数量 × 单价 = 金额」，末尾一行合计；
-        合计行的「合计」标签横向合并前两列，右侧给出数量合计与金额合计。
-
-  本场景统计逻辑全部写在 XML（🟢 无 Java 计算）：
-    * FORMAT  ：数量取整、单价 / 金额千分位 2 位小数
-    * FORMULAS：逐行金额 = 数量*单价；合计行 SUM 汇总数量与金额
-    * STYLE   ：合计行加粗 + 浅黄高亮
-    * MERGE   ：合计行 A5:B5 横向合并（注意 MERGE 后是冒号 ':'）
--->
 <excels namespace="com.github.paohaijiao.biz.merge.Merge0011SalesOutboundService">
 
     <!-- 导出：销售出库单套打 -->

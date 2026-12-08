@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 89：材料领用单套打（单据套打类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0050_formulas_material-requisition.xml} 一一对应。
- * 逐行金额与合计全部由 XML 模板完成，Java 只构造领用明细。
- */
 public interface Formulas0050MaterialRequisitionService {
 
-    /** 导出：材料领用单。 */
     void exportMaterialRequisition(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的材料领用单。 */
     List<JQuickRow> importMaterialRequisition(@Param("field") String field, @Param("value") String value);
 }

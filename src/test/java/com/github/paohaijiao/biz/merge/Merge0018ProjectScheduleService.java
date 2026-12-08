@@ -20,18 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 18：项目进度计划排期表（计划排期类，🟡 Java 预处理）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/merge/0018_merge_project-schedule.xml} 一一对应。
- * Java 只负责按阶段分组、插入小计 / 合计占位行；工期与完成率统计由模板 FORMULAS 计算，
- * 阶段名称列的纵向合并由模板 MERGE 声明。
- */
 public interface Merge0018ProjectScheduleService {
 
-    /** 导出：项目进度计划排期表（阶段分组 + 任务 + 工期小计 / 合计）。 */
     void exportProjectSchedule(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的项目进度计划排期表。 */
     List<JQuickRow> importProjectSchedule(@Param("field") String field, @Param("value") String value);
 }

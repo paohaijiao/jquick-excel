@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 63：物业水电费收缴台账（费用票据类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0063_style_utility-fee-ledger.xml} 一一对应。
- * 欠缴金额、三项合计与欠缴户标红全部由 XML 模板完成，Java 只构造收缴数据。
- */
 public interface Style0063UtilityFeeLedgerService {
 
-    /** 导出：物业水电费收缴台账。 */
     void exportUtilityFeeLedger(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的收缴台账。 */
     List<JQuickRow> importUtilityFeeLedger(@Param("field") String field, @Param("value") String value);
 }

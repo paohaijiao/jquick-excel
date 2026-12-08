@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 51：项目成本归集台账（台账汇总类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按项目归集各成本科目发生额，每个项目后跟一行成本小计，末尾一行给出全部项目合计；
- * 项目名称列纵向合并成一个区块。
- *
- * <p>🟡 标记含义：Java 只负责「按项目分组、插入小计 / 合计占位行、确定合并范围」，
- * 小计 / 合计由 {@code jquick/biz/merge/0051_merge_project-cost-ledger.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0051ProjectCostLedgerDemo {
 
     private static final String XML = "jquick/biz/merge/0051_merge_project-cost-ledger.xml";
 
-    /** 导出：Java 分组 + 插小计行，项目列纵向合并，小计与合计由 XML FORMULAS 完成。 */
     @Test
     public void exportProjectCostLedger() throws Exception {
         // 1. 构造扁平成本明细（Java 不做任何金额计算）
@@ -102,12 +89,11 @@ public class Merge0051ProjectCostLedgerDemo {
             Assert.assertTrue("智能仓储系统 A2:A4 应合并", regions.contains(new CellRangeAddress(1, 3, 0, 0)));
             Assert.assertTrue("产线改造 A6:A7 应合并", regions.contains(new CellRangeAddress(5, 6, 0, 0)));
 
-            System.out.println("【场景51】项目成本归集台账导出: " + out.getAbsolutePath()
+            System.out.println("项目成本归集台账导出: " + out.getAbsolutePath()
                     + "，成本合计 " + evaluator.evaluate(d9).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的项目成本归集台账（先重算公式）。 */
     @Test
     public void importProjectCostLedger() throws Exception {
         File src = BizKit.outFile("merge", "0051_merge_project-cost-ledger.xlsx");
@@ -121,7 +107,7 @@ public class Merge0051ProjectCostLedgerDemo {
             Merge0051ProjectCostLedgerService service = factory.createApi(Merge0051ProjectCostLedgerService.class);
             List<JQuickRow> rows = service.importProjectCostLedger("field", "value");
 
-            System.out.println("【场景51】项目成本归集台账导入解析: " + rows.size() + " 行");
+            System.out.println("项目成本归集台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    项目=" + r.get("project") + ", 科目=" + r.get("subject")
                         + ", 月份=" + r.get("month") + ", 成本=" + r.get("cost"));
@@ -131,7 +117,6 @@ public class Merge0051ProjectCostLedgerDemo {
         }
     }
 
-    /** 按项目分组，项目切换处插入小计行，末尾追加合计行（不做金额计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -155,7 +140,6 @@ public class Merge0051ProjectCostLedgerDemo {
         return out;
     }
 
-    /** 小计占位行：只写项目与小计文字，成本金额留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String project) {
         JQuickRow row = new JQuickRow();
         row.put("a", project);
@@ -165,7 +149,6 @@ public class Merge0051ProjectCostLedgerDemo {
         return row;
     }
 
-    /** 构造一条成本明细（a=项目，b=科目，c=月份，d=成本金额，作为分段 SUM 的数据源）。 */
     private static JQuickRow line(String project, String subject, String month, double cost) {
         JQuickRow row = new JQuickRow();
         row.put("a", project);

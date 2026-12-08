@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 70：季度销售目标达成对比表（数据对比差异类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0070_style_quarterly-sales-achievement.xml} 一一对应。
- * 目标差额、达成率与汇总全部由 XML 模板完成，Java 只构造目标与实际数据。
- */
 public interface Style0070QuarterlySalesAchievementService {
 
-    /** 导出：季度销售目标达成对比表。 */
     void exportQuarterlySalesAchievement(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的达成对比表。 */
     List<JQuickRow> importQuarterlySalesAchievement(@Param("field") String field, @Param("value") String value);
 }

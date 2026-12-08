@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 34：销售订单执行跟踪表（其他拓展类，🟢 纯 XML） ====================
-  业务：跟踪销售订单的发货执行情况，逐行算「未发货金额 = 订单金额 - 已发货金额」与
-        「执行率 = 已发货金额 / 订单金额」，末尾一行汇总；仍未发货的订单执行率单元格标红。
-
-  🟢 全部统计逻辑在 XML：
-    FORMAT  ：金额千分位两位小数，执行率百分比两位小数
-    FORMULAS：逐行减法与除法；合计行 SUM 汇总，整体执行率由两个合计相除得出
-    STYLE   ：合计行加粗高亮；未发货订单的执行率单元格 font color:red + bold
-  表头深蓝底白字加粗、隔行浅灰斑马纹由框架默认样式提供；Java 只构造模拟数据。
-
-  Java 侧给出的行布局：
-      第1行   表头
-      第2..6行 5 张订单（第 6 行东尚科技尚未发货，F6 标红）
-      第7行   合计
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0034SalesOrderTrackingService">
 
     <!-- 导出：销售订单执行跟踪表 -->

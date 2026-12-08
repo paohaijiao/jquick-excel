@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 33：员工月度考勤统计表（人事考勤类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0033_formulas_attendance-monthly-stat.xml} 一一对应。
- * 请假天数、出勤率、合计行与样式高亮全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Formulas0033AttendanceMonthlyStatService {
 
-    /** 导出：员工月度考勤统计表。 */
     void exportAttendanceMonthly(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的员工月度考勤统计表。 */
     List<JQuickRow> importAttendanceMonthly(@Param("field") String field, @Param("value") String value);
 }

@@ -39,22 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 89：材料领用单套打（单据套打类，🟢 纯 XML）。
- *
- * <p>业务：逐项登记领用材料的规格、数量与单价，算「金额 = 领用数量 × 单价」，
- * 末尾一行汇总领用总数量与总金额。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/formulas/0050_formulas_material-requisition.xml}：
- * FORMULAS 求逐行金额、SUM 求数量与金额合计，STYLE 给合计行加粗高亮；Java 只构造领用明细。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0050MaterialRequisitionDemo {
 
     private static final String XML = "jquick/biz/formulas/0050_formulas_material-requisition.xml";
 
-    /** 导出：纯 XML 完成逐行金额、数量与金额合计。 */
     @Test
     public void exportMaterialRequisition() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -103,12 +91,11 @@ public class Formulas0050MaterialRequisitionDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(7).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景89】材料领用单导出: " + out.getAbsolutePath()
+            System.out.println("材料领用单导出: " + out.getAbsolutePath()
                     + "，领用总金额 " + evaluator.evaluate(f8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的材料领用单（先重算公式）。 */
     @Test
     public void importMaterialRequisition() throws Exception {
         File src = BizKit.outFile("formulas", "0050_formulas_material-requisition.xlsx");
@@ -122,7 +109,7 @@ public class Formulas0050MaterialRequisitionDemo {
             Formulas0050MaterialRequisitionService service = factory.createApi(Formulas0050MaterialRequisitionService.class);
             List<JQuickRow> rows = service.importMaterialRequisition("field", "value");
 
-            System.out.println("【场景89】材料领用单导入解析: " + rows.size() + " 行");
+            System.out.println("材料领用单导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    材料名称=" + r.get("materialName") + ", 规格型号=" + r.get("specification")
                         + ", 领用数量=" + r.get("requisitionQuantity") + ", 计量单位=" + r.get("unit")
@@ -134,7 +121,6 @@ public class Formulas0050MaterialRequisitionDemo {
         }
     }
 
-    /** 构造一項领用材料（a=名称，b=规格，c=数量，d=单位，e=单价，f 留空，g=用途）。 */
     private static JQuickRow material(String materialName, String specification, double requisitionQuantity,
                                       String unit, double unitPrice, String purpose) {
         JQuickRow row = new JQuickRow();

@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 43：员工培训档案登记（档案名册类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0043_formulas_training-record.xml} 一一对应。
- * 总学时、平均成绩、合计行与不及格标红全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Formulas0043TrainingRecordService {
 
-    /** 导出：员工培训档案登记。 */
     void exportTrainingRecord(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的员工培训档案登记。 */
     List<JQuickRow> importTrainingRecord(@Param("field") String field, @Param("value") String value);
 }

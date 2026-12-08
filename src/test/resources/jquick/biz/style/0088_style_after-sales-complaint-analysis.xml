@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 88：售后客诉质量分析表（质检缺陷类，🟢 纯 XML） ====================
-  业务：逐产品登记销售量与客诉数量，算「客诉率 = 客诉数量 / 销售量」「严重客诉占比 = 严重客诉 / 客诉数量」，
-        末尾一行汇总销售量、客诉量、严重客诉量与整体客诉率；客诉率最高的产品标红。
-
-  🟢 标记含义：逐行客诉率、严重占比与合计全部写在 XML 中 ——
-        FORMULAS 用 C/B 求客诉率、D/C 求严重占比、SUM 求合计、合计行再算整体客诉率，
-        STYLE 给合计行高亮、给客诉率最高的产品标红，Java 只负责构造客诉数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..7行  6 个产品（第 3 个「X300」客诉率最高，Excel 第 4 行）
-      第8行     合计
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0088AfterSalesComplaintAnalysisService">
 
     <!-- 导出：售后客诉质量分析表 -->

@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 59：生产设备 OEE 分析表（绩效考核类，🟢 纯 XML）。
- *
- * <p>业务：按设备统计时间开动率、性能开动率与合格品率，逐行算「OEE = 三者之积」，
- * 末尾一行给出平均 OEE，OEE 低于标杆的设备标红。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0059_style_equipment-oee-analysis.xml}：
- * FORMULAS 做逐行连乘与平均 AVERAGE，STYLE 给均值行高亮、给 OEE 偏低设备标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0059EquipmentOeeAnalysisDemo {
 
     private static final String XML = "jquick/biz/style/0059_style_equipment-oee-analysis.xml";
 
-    /** 导出：纯 XML 完成 OEE 连乘、平均 OEE 与偏低设备标红。 */
     @Test
     public void exportEquipmentOeeAnalysis() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -107,12 +95,11 @@ public class Style0059EquipmentOeeAnalysisDemo {
             Assert.assertEquals("OEE 偏低应标红", (int) IndexedColors.RED.getIndex(),
                     (int) ((XSSFCellStyle) f4.getCellStyle()).getFont().getColor());
 
-            System.out.println("【场景59】生产设备OEE分析表导出: " + out.getAbsolutePath()
+            System.out.println("生产设备OEE分析表导出: " + out.getAbsolutePath()
                     + "，平均 OEE " + evaluator.evaluate(f7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的生产设备 OEE 分析表（先重算公式）。 */
     @Test
     public void importEquipmentOeeAnalysis() throws Exception {
         File src = BizKit.outFile("style", "0059_style_equipment-oee-analysis.xlsx");
@@ -126,7 +113,7 @@ public class Style0059EquipmentOeeAnalysisDemo {
             Style0059EquipmentOeeAnalysisService service = factory.createApi(Style0059EquipmentOeeAnalysisService.class);
             List<JQuickRow> rows = service.importEquipmentOeeAnalysis("field", "value");
 
-            System.out.println("【场景59】生产设备OEE分析表导入解析: " + rows.size() + " 行");
+            System.out.println("生产设备OEE分析表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    设备=" + r.get("equipmentNo") + "/" + r.get("equipmentName")
                         + ", 时间开动率=" + r.get("availability") + ", 性能开动率=" + r.get("performance")
@@ -138,7 +125,6 @@ public class Style0059EquipmentOeeAnalysisDemo {
         }
     }
 
-    /** 构造一台设备（a=编号，b=名称，c=时间开动率，d=性能开动率，e=合格品率，g=评价，f 留空由 FORMULAS 计算）。 */
     private static JQuickRow equipment(String equipmentNo, String equipmentName,
                                        double availability, double performance, double quality, String evaluation) {
         JQuickRow row = new JQuickRow();

@@ -20,18 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 1：销售日报 / 周报 / 月报（🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0001_formulas_sales-daily-report.xml} 中的
- * {@code <excel name=...>} 一一对应。金额、合计全部由模板 FORMULAS 计算，
- * Java 仅负责构造模拟数据。
- */
 public interface Formulas0001SalesDailyReportService {
 
-    /** 导出：销售日报（逐行金额 = 数量 × 单价，末行合计）。 */
     void exportSalesDailyReport(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的销售日报，按表头映射回字段。 */
     List<JQuickRow> importSalesDailyReport(@Param("field") String field, @Param("value") String value);
 }

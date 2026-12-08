@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 42：生产工单进度看板（计划排期类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0042_style_production-order-progress.xml} 一一对应。
- * 完成率、合计行与逾期标红全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Style0042ProductionOrderProgressService {
 
-    /** 导出：生产工单进度看板。 */
     void exportProductionOrder(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的生产工单进度看板。 */
     List<JQuickRow> importProductionOrder(@Param("field") String field, @Param("value") String value);
 }

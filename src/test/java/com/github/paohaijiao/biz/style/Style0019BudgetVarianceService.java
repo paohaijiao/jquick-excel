@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 19：预算与实际差异分析（数据对比差异类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0019_style_budget-variance.xml} 一一对应。
- * 差异、差异率、合计以及超支结论标红全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Style0019BudgetVarianceService {
 
-    /** 导出：预算与实际差异分析（含超支标红）。 */
     void exportBudgetVariance(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的预算与实际差异分析。 */
     List<JQuickRow> importBudgetVariance(@Param("field") String field, @Param("value") String value);
 }

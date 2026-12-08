@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 19：预算与实际差异分析（数据对比差异类，🟢 纯 XML）。
- *
- * <p>业务：按费用科目对比预算与实际，逐行算「差异 = 实际 - 预算」与「差异率 = 差异 / 预算」，
- * 末尾一行合计；结论为「超支」的科目结论单元格字体标红。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0019_style_budget-variance.xml}：
- * FORMULAS 做逐行相减、相除与合计；STYLE 给合计行高亮并给超支科目结论标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0019BudgetVarianceDemo {
 
     private static final String XML = "jquick/biz/style/0019_style_budget-variance.xml";
 
-    /** 导出：纯 XML 完成差异、差异率、合计与超支标红。 */
     @Test
     public void exportBudgetVariance() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -109,12 +97,11 @@ public class Style0019BudgetVarianceDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(7).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景19】预算实际差异分析导出: " + out.getAbsolutePath()
+            System.out.println("预算实际差异分析导出: " + out.getAbsolutePath()
                     + "，合计差异 " + evaluator.evaluate(d8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的预算与实际差异分析（先重算公式）。 */
     @Test
     public void importBudgetVariance() throws Exception {
         File src = BizKit.outFile("style", "0019_style_budget-variance.xlsx");
@@ -128,7 +115,7 @@ public class Style0019BudgetVarianceDemo {
             Style0019BudgetVarianceService service = factory.createApi(Style0019BudgetVarianceService.class);
             List<JQuickRow> rows = service.importBudgetVariance("field", "value");
 
-            System.out.println("【场景19】预算实际差异分析导入解析: " + rows.size() + " 行");
+            System.out.println("预算实际差异分析导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    科目=" + r.get("subject") + ", 预算=" + r.get("budget")
                         + ", 实际=" + r.get("actual") + ", 差异=" + r.get("variance")
@@ -139,7 +126,6 @@ public class Style0019BudgetVarianceDemo {
         }
     }
 
-    /** 构造一条科目差异明细（a=科目，b=预算，c=实际，f=结论）。 */
     private static JQuickRow subject(String name, double budget, double actual, String conclusion) {
         JQuickRow row = new JQuickRow();
         row.put("a", name);

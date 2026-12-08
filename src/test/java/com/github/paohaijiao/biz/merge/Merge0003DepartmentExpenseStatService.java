@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 3：部门费用统计表（🟡 Java 仅分组 + 插小计行）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/merge/0003_merge_department-expense-stat.xml} 一一对应。
- * Java 只负责按部门分组并插入小计 / 合计占位行，金额求和仍由模板 FORMULAS 完成。
- */
 public interface Merge0003DepartmentExpenseStatService {
 
-    /** 导出：部门费用统计表（每部门一小计，末行合计）。 */
     void exportDepartmentExpense(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的部门费用统计表。 */
     List<JQuickRow> importDepartmentExpense(@Param("field") String field, @Param("value") String value);
 }

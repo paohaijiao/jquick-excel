@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 80：年度库存盘点差异表（库存盘点类，🟢 纯 XML）。
- *
- * <p>业务：逐物料比对账面数量与实盘数量，算「差异数量 = 实盘 - 账面」与「差异率 = 差异 / 账面」，
- * 末尾一行汇总账面总量、实盘总量、总差异与整体差异率；盘亏最严重的物料标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0080_style_annual-inventory-count.xml}：
- * FORMULAS 求逐行差异 / 差异率、SUM 求各列合计，STYLE 给合计行高亮、给盘亏最严重物料的差异标红；
- * Java 只构造盘点数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0080AnnualInventoryCountDemo {
 
     private static final String XML = "jquick/biz/style/0080_style_annual-inventory-count.xml";
 
-    /** 导出：纯 XML 完成逐行差异、差异率、合计与盘亏标红。 */
     @Test
     public void exportAnnualInventoryCount() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -113,12 +100,11 @@ public class Style0080AnnualInventoryCountDemo {
             Assert.assertTrue("盘亏最严重应加粗", lossStyle.getFont().getBold());
             Assert.assertEquals("盘亏最严重应标红", (int) IndexedColors.RED.getIndex(), (int) lossStyle.getFont().getColor());
 
-            System.out.println("【场景80】年度库存盘点差异表导出: " + out.getAbsolutePath()
+            System.out.println("年度库存盘点差异表导出: " + out.getAbsolutePath()
                     + "，总差异数量 " + evaluator.evaluate(e8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的年度库存盘点差异表（先重算公式）。 */
     @Test
     public void importAnnualInventoryCount() throws Exception {
         File src = BizKit.outFile("style", "0080_style_annual-inventory-count.xlsx");
@@ -132,7 +118,7 @@ public class Style0080AnnualInventoryCountDemo {
             Style0080AnnualInventoryCountService service = factory.createApi(Style0080AnnualInventoryCountService.class);
             List<JQuickRow> rows = service.importAnnualInventoryCount("field", "value");
 
-            System.out.println("【场景80】年度库存盘点差异表导入解析: " + rows.size() + " 行");
+            System.out.println("年度库存盘点差异表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    物料编码=" + r.get("materialCode") + ", 物料名称=" + r.get("materialName")
                         + ", 账面数量=" + r.get("bookQuantity") + ", 实盘数量=" + r.get("actualQuantity")
@@ -144,7 +130,6 @@ public class Style0080AnnualInventoryCountDemo {
         }
     }
 
-    /** 构造一种物料（a=编码，b=名称，c=账面数量，d=实盘数量，e/f 留空，g=盘点结果）。 */
     private static JQuickRow material(String code, String name, double bookQuantity,
                                       double actualQuantity, String countResult) {
         JQuickRow row = new JQuickRow();

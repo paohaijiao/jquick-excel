@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 87：生产排产计划表（计划排期类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0087_style_production-scheduling-plan.xml} 一一对应。
- * 逐行需求天数、投入工时、合计与最长排期标红全部由 XML 模板完成，Java 只构造排产数据。
- */
 public interface Style0087ProductionSchedulingPlanService {
 
-    /** 导出：生产排产计划表。 */
     void exportProductionSchedulingPlan(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的生产排产计划表。 */
     List<JQuickRow> importProductionSchedulingPlan(@Param("field") String field, @Param("value") String value);
 }

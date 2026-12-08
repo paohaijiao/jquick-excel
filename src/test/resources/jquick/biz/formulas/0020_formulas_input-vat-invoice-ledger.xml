@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 20：进项发票台账（费用票据类，🟢 纯 XML） ====================
-  业务：采购取得的进项增值税发票登记，逐行算「税额 = 不含税金额 × 税率」与「价税合计 = 不含税金额 + 税额」，
-        末尾一行汇总不含税金额、税额与价税合计。
-
-  🟢 全部统计逻辑在 XML：
-    FORMAT  ：开票日期 yyyy-MM-dd，金额千分位两位小数，税率百分比
-    FORMULAS：逐行乘法（税额）与加法（价税合计）；合计行 SUM 汇总，价税合计由合计行两个 SUM 相加得出
-    STYLE   ：合计行加粗 + 浅黄高亮
-  表头深蓝底白字加粗、隔行浅灰斑马纹由框架默认样式提供；Java 只构造模拟数据。
-
-  Java 侧给出的行布局：
-      第1行   表头
-      第2..7行 6 张进项发票（税额、价税合计留空由 FORMULAS 计算）
-      第8行   合计
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0020InputVatInvoiceLedgerService">
 
     <!-- 导出：进项发票台账 -->

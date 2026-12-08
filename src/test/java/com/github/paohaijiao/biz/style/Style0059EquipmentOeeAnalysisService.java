@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 59：生产设备 OEE 分析表（绩效考核类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0059_style_equipment-oee-analysis.xml} 一一对应。
- * OEE 连乘、平均 OEE 与样式全部由 XML 模板完成，Java 只构造设备数据。
- */
 public interface Style0059EquipmentOeeAnalysisService {
 
-    /** 导出：生产设备 OEE 分析表。 */
     void exportEquipmentOeeAnalysis(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的生产设备 OEE 分析表。 */
     List<JQuickRow> importEquipmentOeeAnalysis(@Param("field") String field, @Param("value") String value);
 }

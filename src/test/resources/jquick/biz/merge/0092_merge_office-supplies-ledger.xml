@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 92：办公用品领用台账（台账汇总类，🟡 Java 仅分组 + 插小计行） ====================
-  业务：按「领用部门 → 用品名称」归集办公用品领用，逐行算「金额 = 数量 × 单价」；
-        每个部门后跟一行小计，末尾一行给出全部门合计；领用部门列纵向合并成一个区块。
-
-  🟡 标记含义：Java 只负责「按领用部门分组、插入小计 / 合计占位行、确定合并范围」，
-        逐行金额与分段小计 / 合计由 FORMULAS 计算，样式与 MERGE 合并范围由模板声明。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..4行  研发部 3 项明细
-      第5行     研发部小计
-      第6..7行  市场部 2 项明细
-      第8行     市场部小计
-      第9行     合计
--->
 <excels namespace="com.github.paohaijiao.biz.merge.Merge0092OfficeSuppliesLedgerService">
 
     <!-- 导出：办公用品领用台账 -->

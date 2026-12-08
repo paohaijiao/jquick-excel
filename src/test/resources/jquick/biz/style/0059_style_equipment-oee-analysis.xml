@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 59：生产设备 OEE 分析表（绩效考核类，🟢 纯 XML） ====================
-  业务：按设备统计时间开动率、性能开动率与合格品率，逐行算「OEE = 三者之积」，
-        末尾一行给出平均 OEE；OEE 低于标杆的设备标红。
-
-  🟢 标记含义：逐行连乘、均值、样式与标红全部写在 XML 中 ——
-        FORMULAS 用 C*D*E 求 OEE、AVERAGE 求平均 OEE，
-        STYLE 给均值行高亮、给 OEE 低于标杆的设备标红，Java 只负责构造设备数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 台设备 OEE 明细
-      第7行     平均 OEE
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0059EquipmentOeeAnalysisService">
 
     <!-- 导出：生产设备 OEE 分析表 -->

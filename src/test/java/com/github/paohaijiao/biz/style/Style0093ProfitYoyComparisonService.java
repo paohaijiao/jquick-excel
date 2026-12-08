@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 93：利润同比对比分析表（数据对比差异类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0093_style_profit-yoy-comparison.xml} 一一对应。
- * 同比增长额 / 增长率、两期合计与整体增长、最低增长率标红全部由 XML 模板完成，Java 只构造数据。
- */
 public interface Style0093ProfitYoyComparisonService {
 
-    /** 导出：利润同比对比分析表。 */
     void exportProfitYoyComparison(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的利润同比对比分析表。 */
     List<JQuickRow> importProfitYoyComparison(@Param("field") String field, @Param("value") String value);
 }

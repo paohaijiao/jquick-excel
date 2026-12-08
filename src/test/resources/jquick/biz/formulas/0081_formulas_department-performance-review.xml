@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 81：部门季度绩效考核汇总表（绩效考核类，🟢 纯 XML） ====================
-  业务：逐部门登记目标完成分 / 工作质量分 / 团队协作分，按权重算「综合得分 = 完成分×0.5 + 质量分×0.3 + 协作分×0.2」，
-        末尾一行给出各项平均分与平均综合得分；综合得分最低的部门标红。
-
-  🟢 标记含义：逐行加权得分与平均分全部写在 XML 中 ——
-        FORMULAS 用三项加权算式求综合得分、AVERAGE 求各列平均分，
-        STYLE 给合计行高亮、给最低综合得分部门标红，Java 只负责构造考核数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 个部门（第 3 个「生产部」综合得分最低，Excel 第 4 行）
-      第7行     平均分
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0081DepartmentPerformanceReviewService">
 
     <!-- 导出：部门季度绩效考核汇总表 -->

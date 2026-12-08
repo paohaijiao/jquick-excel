@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 60：电商平台销售对账表（审计对账类，🟡 少量 Java 预处理） ====================
-  业务：按平台归集各月平台结算额与我方账面额，逐行算「差异 = 平台结算 - 我方账面」，
-        每个平台后跟一行小计，末尾一行给出全部平台合计；平台名称列纵向合并成一个区块。
-
-  🟡 标记含义：Java 只负责「按平台分组、插入小计 / 合计占位行、确定合并范围」，
-        逐行差异与小计 / 合计由 FORMULAS 计算，样式与 MERGE 合并范围由模板声明。
-
-  Java 侧给出的行布局：
-      第1行   表头
-      第2..4行 天猫（3 个月）
-      第5行   天猫 小计
-      第6..7行 京东（2 个月）
-      第8行   京东 小计
-      第9行   合计
--->
 <excels namespace="com.github.paohaijiao.biz.merge.Merge0060EcommerceReconciliationService">
 
     <!-- 导出：电商平台销售对账表 -->

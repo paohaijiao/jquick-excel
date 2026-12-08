@@ -1,26 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ================== 场景 12：员工信息填报表（🟡 少量 Java 预处理 + 导入校验） ==================
-  业务：员工填报信息表（工号 / 姓名 / 部门 / 年龄 / 入职日期 / 月薪 / 邮箱 / 手机号），
-        末行给出平均年龄与月薪合计；导入时对填报内容做规则校验。
-
-  🟡 标记含义：Java 只负责「构造填报数据 + 追加统计占位行」，
-              统计（平均年龄 AVERAGE / 薪资合计 SUM）仍由 XML 的 FORMULAS 计算。
-
-  导出侧（FORMAT / FORMULAS / STYLE）：
-    * FORMAT  ：年龄取整、入职日期 yyyy-MM-dd、月薪千分位 2 位小数
-    * FORMULAS：统计行 D5=AVERAGE 平均年龄、F5=SUM 薪资合计
-               （Excel 的 COUNT 只统计数值单元格，对文本列会得 0，故人数统计不在此演示）
-    * STYLE   ：统计行加粗 + 浅黄高亮
-
-  导入侧（VALIDATION，规则块三段式 target:{rule{required,msg,map}}）：
-    * 文本列（工号 / 姓名）用长度校验；部门用字典校验；邮箱 / 手机号用格式校验
-    * 数值列（年龄）用法：范围校验。注意：区间 target（如 D2:D4）取的是**格式化后的字符串**，
-      所以年龄列的 FORMAT 设为 "0"，格式化结果为 "26" 才能通过 integer 规则；
-      若用 COL 目标则会读到表头文本并失败，故此处一律用 A2:A4 这类「仅数据区」的区间。
--->
 <excels namespace="com.github.paohaijiao.biz.validation.Validation0012EmployeeInfoReportService">
 
     <!-- 导出：员工信息填报表 -->

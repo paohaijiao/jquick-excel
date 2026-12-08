@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 95：产品毛利贡献分析表（其他拓展类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0095_formulas_product-margin-analysis.xml} 一一对应。
- * 毛利、毛利率、贡献占比、各列合计与最低毛利率标红全部由 XML 模板完成，Java 只构造数据。
- */
 public interface Formulas0095ProductMarginAnalysisService {
 
-    /** 导出：产品毛利贡献分析表。 */
     void exportProductMarginAnalysis(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的产品毛利贡献分析表。 */
     List<JQuickRow> importProductMarginAnalysis(@Param("field") String field, @Param("value") String value);
 }

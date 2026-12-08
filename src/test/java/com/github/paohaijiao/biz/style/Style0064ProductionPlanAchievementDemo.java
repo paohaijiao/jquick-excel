@@ -42,22 +42,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 64：生产计划达成率表（计划排期类，🟢 纯 XML）。
- *
- * <p>业务：按生产工单登记计划数量与实际产量，逐行算「达成率 = 实际产量 / 计划数量」，
- * 末尾一行给出平均达成率；未达成工单的达成率标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0064_style_production-plan-achievement.xml}：
- * FORMULAS 求逐行达成率与平均达成率，STYLE 给合计行高亮、给未达成工单标红；Java 只构造排期数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0064ProductionPlanAchievementDemo {
 
     private static final String XML = "jquick/biz/style/0064_style_production-plan-achievement.xml";
 
-    /** 导出：纯 XML 完成达成率计算、平均达成率与未达成标红。 */
     @Test
     public void exportProductionPlanAchievement() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -116,12 +104,11 @@ public class Style0064ProductionPlanAchievementDemo {
             Assert.assertEquals("未达成达成率应标红", (int) IndexedColors.RED.getIndex(), (int) first.getFont().getColor());
             Assert.assertEquals("未达成达成率应标红", (int) IndexedColors.RED.getIndex(), (int) second.getFont().getColor());
 
-            System.out.println("【场景64】生产计划达成率表导出: " + out.getAbsolutePath()
+            System.out.println("生产计划达成率表导出: " + out.getAbsolutePath()
                     + "，平均达成率 " + evaluator.evaluate(e7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的计划达成率表（先重算公式）。 */
     @Test
     public void importProductionPlanAchievement() throws Exception {
         File src = BizKit.outFile("style", "0064_style_production-plan-achievement.xlsx");
@@ -135,7 +122,7 @@ public class Style0064ProductionPlanAchievementDemo {
             Style0064ProductionPlanAchievementService service = factory.createApi(Style0064ProductionPlanAchievementService.class);
             List<JQuickRow> rows = service.importProductionPlanAchievement("field", "value");
 
-            System.out.println("【场景64】生产计划达成率表导入解析: " + rows.size() + " 行");
+            System.out.println("生产计划达成率表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    工单号=" + r.get("orderNo") + ", 产品=" + r.get("productName")
                         + ", 计划=" + r.get("planQty") + ", 实际=" + r.get("actualQty")
@@ -146,7 +133,6 @@ public class Style0064ProductionPlanAchievementDemo {
         }
     }
 
-    /** 构造一条工单排期（a=工单号，b=产品，c=计划数量，d=实际产量，e=达成率，f=计划完成日，g=实际完成日，h=状态）。 */
     private static JQuickRow plan(String orderNo, String productName, int planQty, int actualQty,
                                   Date planDate, Date actualDate, String status) {
         JQuickRow row = new JQuickRow();
@@ -161,7 +147,6 @@ public class Style0064ProductionPlanAchievementDemo {
         return row;
     }
 
-    /** 构造日期（月份按自然月 1-12 传入）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

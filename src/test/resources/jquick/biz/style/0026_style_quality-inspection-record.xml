@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 26：质量检验缺陷记录表（质检缺陷类，🟢 纯 XML） ====================
-  业务：质检部门按批次登记抽检数量与缺陷数量，逐行算「缺陷率 = 缺陷数量 / 抽检数量」，
-        末尾一行汇总抽检、缺陷总数与整体缺陷率；缺陷率超标的批次单元格标红，提示判定不合格。
-
-  🟢 全部统计逻辑在 XML：
-    FORMAT  ：数量取整，缺陷率百分比两位小数
-    FORMULAS：逐行除法（缺陷率）；合计行 SUM 汇总，整体缺陷率由两个合计相除得出
-    STYLE   ：合计行加粗高亮；超标批次的缺陷率单元格 font color:red + bold
-  表头深蓝底白字加粗、隔行浅灰斑马纹由框架默认样式提供；Java 只构造模拟数据。
-
-  Java 侧给出的行布局：
-      第1行   表头
-      第2..6行 5 个批次（第 4 行 C 型阀门 3.60%、第 6 行 E 型齿轮 4.17% 超标，E4 / E6 标红）
-      第7行   合计
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0026QualityInspectionRecordService">
 
     <!-- 导出：质量检验缺陷记录表 -->

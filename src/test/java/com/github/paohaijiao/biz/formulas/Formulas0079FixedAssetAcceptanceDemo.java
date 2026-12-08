@@ -39,22 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 79：固定资产验收单（单据套打类，🟢 纯 XML）。
- *
- * <p>业务：逐项登记验收资产的规格、数量与单价，算「金额 = 数量 × 单价」，
- * 末尾一行汇总验收总数量与总金额。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/formulas/0079_formulas_fixed-asset-acceptance.xml}：
- * FORMULAS 求逐行金额、SUM 求数量与金额合计，STYLE 给合计行加粗高亮；Java 只构造验收明细。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0079FixedAssetAcceptanceDemo {
 
     private static final String XML = "jquick/biz/formulas/0079_formulas_fixed-asset-acceptance.xml";
 
-    /** 导出：纯 XML 完成逐行金额、数量与金额合计。 */
     @Test
     public void exportFixedAssetAcceptance() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -102,12 +90,11 @@ public class Formulas0079FixedAssetAcceptanceDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景79】固定资产验收单导出: " + out.getAbsolutePath()
+            System.out.println("固定资产验收单导出: " + out.getAbsolutePath()
                     + "，验收总金额 " + evaluator.evaluate(e7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的固定资产验收单（先重算公式）。 */
     @Test
     public void importFixedAssetAcceptance() throws Exception {
         File src = BizKit.outFile("formulas", "0079_formulas_fixed-asset-acceptance.xlsx");
@@ -121,7 +108,7 @@ public class Formulas0079FixedAssetAcceptanceDemo {
             Formulas0079FixedAssetAcceptanceService service = factory.createApi(Formulas0079FixedAssetAcceptanceService.class);
             List<JQuickRow> rows = service.importFixedAssetAcceptance("field", "value");
 
-            System.out.println("【场景79】固定资产验收单导入解析: " + rows.size() + " 行");
+            System.out.println("固定资产验收单导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    资产名称=" + r.get("assetName") + ", 规格型号=" + r.get("specification")
                         + ", 数量=" + r.get("quantity") + ", 单价=" + r.get("unitPrice")
@@ -133,7 +120,6 @@ public class Formulas0079FixedAssetAcceptanceDemo {
         }
     }
 
-    /** 构造一项验收资产（a=资产名称，b=规格型号，c=数量，d=单价，e 留空，f=使用部门，g=存放地点）。 */
     private static JQuickRow asset(String assetName, String specification, double quantity,
                                    double unitPrice, String useDepartment, String location) {
         JQuickRow row = new JQuickRow();

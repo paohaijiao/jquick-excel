@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 56：采购入库单（单据套打类，🟢 纯 XML） ====================
-  业务：仓库按采购到货登记入库明细，逐行算「入库金额 = 入库数量 × 采购单价」，
-        末尾一行汇总入库数量与入库金额。
-
-  🟢 标记含义：逐行乘法与合计、样式全部写在 XML 中 ——
-        FORMULAS 用 C*D 求入库金额、SUM 求合计，STYLE 给合计行高亮，
-        Java 只负责构造入库明细数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 条入库明细
-      第7行     入库数量与入库金额合计
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0056PurchaseInboundService">
 
     <!-- 导出：采购入库单 -->

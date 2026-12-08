@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 68：合同履行台账（台账汇总类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按合同类型归集各合同金额与已履行金额，逐行算「履行率 = 已履行 / 合同金额」，
- * 每类合同后跟一行小计，末尾一行给出全部合同合计；合同类型列纵向合并成一个区块。
- *
- * <p>🟡 标记含义：Java 只负责「按合同类型分组、插入小计 / 合计占位行、确定合并范围」，
- * 逐行履行率与小计 / 合计由 {@code jquick/biz/merge/0068_merge_contract-performance-ledger.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0068ContractPerformanceLedgerDemo {
 
     private static final String XML = "jquick/biz/merge/0068_merge_contract-performance-ledger.xml";
 
-    /** 导出：Java 分组 + 插小计行，合同类型列纵向合并，履行率与小计由 XML FORMULAS 完成。 */
     @Test
     public void exportContractPerformanceLedger() throws Exception {
         // 1. 构造扁平合同明细（Java 不做任何履行率计算）
@@ -105,12 +92,11 @@ public class Merge0068ContractPerformanceLedgerDemo {
             Assert.assertTrue("采购合同 A2:A4 应合并", regions.contains(new CellRangeAddress(1, 3, 0, 0)));
             Assert.assertTrue("销售合同 A6:A7 应合并", regions.contains(new CellRangeAddress(5, 6, 0, 0)));
 
-            System.out.println("【场景68】合同履行台账导出: " + out.getAbsolutePath()
+            System.out.println("合同履行台账导出: " + out.getAbsolutePath()
                     + "，合同金额合计 " + evaluator.evaluate(d9).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的合同履行台账（先重算公式）。 */
     @Test
     public void importContractPerformanceLedger() throws Exception {
         File src = BizKit.outFile("merge", "0068_merge_contract-performance-ledger.xlsx");
@@ -124,7 +110,7 @@ public class Merge0068ContractPerformanceLedgerDemo {
             Merge0068ContractPerformanceLedgerService service = factory.createApi(Merge0068ContractPerformanceLedgerService.class);
             List<JQuickRow> rows = service.importContractPerformanceLedger("field", "value");
 
-            System.out.println("【场景68】合同履行台账导入解析: " + rows.size() + " 行");
+            System.out.println("合同履行台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    合同类型=" + r.get("contractType") + ", 合同编号=" + r.get("contractNo")
                         + ", 签约对方=" + r.get("counterparty") + ", 合同金额=" + r.get("contractAmount")
@@ -135,7 +121,6 @@ public class Merge0068ContractPerformanceLedgerDemo {
         }
     }
 
-    /** 按合同类型分组，类型切换处插入小计行，末尾追加合计行（不做履行率计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -161,7 +146,6 @@ public class Merge0068ContractPerformanceLedgerDemo {
         return out;
     }
 
-    /** 小计占位行：只写合同类型与小计文字，金额与履行率留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String contractType) {
         JQuickRow row = new JQuickRow();
         row.put("a", contractType);
@@ -173,7 +157,6 @@ public class Merge0068ContractPerformanceLedgerDemo {
         return row;
     }
 
-    /** 构造一条合同明细（a=合同类型，b=合同编号，c=签约对方，d=合同金额，e=已履行金额，f 留空由 FORMULAS 计算）。 */
     private static JQuickRow line(String contractType, String contractNo, String counterparty,
                                   double contractAmount, double performedAmount) {
         JQuickRow row = new JQuickRow();

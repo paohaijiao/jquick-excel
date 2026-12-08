@@ -42,21 +42,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 52：客户拜访记录台账（其他拓展类，🟢 纯 XML）。
- *
- * <p>业务：登记客户拜访记录，末尾一行汇总拜访总时长，「待跟进」状态的客户标红。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0052_style_customer-visit-record.xml}：
- * FORMULAS 求拜访总时长，STYLE 给合计行高亮、给待跟进状态标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0052CustomerVisitRecordDemo {
 
     private static final String XML = "jquick/biz/style/0052_style_customer-visit-record.xml";
 
-    /** 导出：纯 XML 完成拜访时长汇总、合计行高亮与待跟进标红。 */
     @Test
     public void exportCustomerVisitRecord() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -104,12 +93,11 @@ public class Style0052CustomerVisitRecordDemo {
             Assert.assertEquals("待跟进应标红", (int) IndexedColors.RED.getIndex(),
                     (int) ((XSSFCellStyle) sheet.getRow(6).getCell(6).getCellStyle()).getFont().getColor());
 
-            System.out.println("【场景52】客户拜访记录台账导出: " + out.getAbsolutePath()
+            System.out.println("客户拜访记录台账导出: " + out.getAbsolutePath()
                     + "，拜访总时长 " + evaluator.evaluate(e8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的客户拜访记录台账（先重算公式）。 */
     @Test
     public void importCustomerVisitRecord() throws Exception {
         File src = BizKit.outFile("style", "0052_style_customer-visit-record.xlsx");
@@ -123,7 +111,7 @@ public class Style0052CustomerVisitRecordDemo {
             Style0052CustomerVisitRecordService service = factory.createApi(Style0052CustomerVisitRecordService.class);
             List<JQuickRow> rows = service.importCustomerVisitRecord("field", "value");
 
-            System.out.println("【场景52】客户拜访记录台账导入解析: " + rows.size() + " 行");
+            System.out.println("客户拜访记录台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    日期=" + r.get("visitDate") + ", 客户=" + r.get("customer")
                         + ", 拜访人=" + r.get("visitor") + ", 方式=" + r.get("visitType")
@@ -134,7 +122,6 @@ public class Style0052CustomerVisitRecordDemo {
         }
     }
 
-    /** 构造一条拜访记录（a=日期，b=客户，c=拜访人，d=方式，e=时长，f=等级，g=状态）。 */
     private static JQuickRow visit(Date visitDate, String customer, String visitor, String visitType,
                                    double visitHours, String customerLevel, String followStatus) {
         JQuickRow row = new JQuickRow();
@@ -148,7 +135,6 @@ public class Style0052CustomerVisitRecordDemo {
         return row;
     }
 
-    /** 构造日期（月份按自然月 1-12 传入）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

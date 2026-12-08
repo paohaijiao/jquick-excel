@@ -40,24 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 88：售后客诉质量分析表（质检缺陷类，🟢 纯 XML）。
- *
- * <p>业务：逐产品登记销售量与客诉数量，算「客诉率 = 客诉数量 / 销售量」
- * 「严重客诉占比 = 严重客诉 / 客诉数量」，末尾一行汇总销售量、客诉量、严重客诉量与整体客诉率；
- * 客诉率最高的产品标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0088_style_after-sales-complaint-analysis.xml}：
- * FORMULAS 求逐行客诉率 / 严重占比、SUM 求合计，STYLE 给合计行高亮、给最高客诉率标红；
- * Java 只构造客诉数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0088AfterSalesComplaintAnalysisDemo {
 
     private static final String XML = "jquick/biz/style/0088_style_after-sales-complaint-analysis.xml";
 
-    /** 导出：纯 XML 完成逐行客诉率、严重占比、合计与最高客诉率标红。 */
     @Test
     public void exportAfterSalesComplaintAnalysis() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -114,12 +100,11 @@ public class Style0088AfterSalesComplaintAnalysisDemo {
             Assert.assertTrue("最高客诉率应加粗", highStyle.getFont().getBold());
             Assert.assertEquals("最高客诉率应标红", (int) IndexedColors.RED.getIndex(), (int) highStyle.getFont().getColor());
 
-            System.out.println("【场景88】售后客诉质量分析表导出: " + out.getAbsolutePath()
+            System.out.println("售后客诉质量分析表导出: " + out.getAbsolutePath()
                     + "，整体客诉率 " + evaluator.evaluate(e8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的售后客诉质量分析表（先重算公式）。 */
     @Test
     public void importAfterSalesComplaintAnalysis() throws Exception {
         File src = BizKit.outFile("style", "0088_style_after-sales-complaint-analysis.xlsx");
@@ -133,7 +118,7 @@ public class Style0088AfterSalesComplaintAnalysisDemo {
             Style0088AfterSalesComplaintAnalysisService service = factory.createApi(Style0088AfterSalesComplaintAnalysisService.class);
             List<JQuickRow> rows = service.importAfterSalesComplaintAnalysis("field", "value");
 
-            System.out.println("【场景88】售后客诉质量分析表导入解析: " + rows.size() + " 行");
+            System.out.println("售后客诉质量分析表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    产品型号=" + r.get("productModel") + ", 销售量=" + r.get("salesQuantity")
                         + ", 客诉数量=" + r.get("complaintQuantity") + ", 严重客诉=" + r.get("seriousComplaint")
@@ -145,7 +130,6 @@ public class Style0088AfterSalesComplaintAnalysisDemo {
         }
     }
 
-    /** 构造一个产品的客诉数据（a=型号，b=销售量，c=客诉数量，d=严重客诉，e/f 留空，g=责任部门）。 */
     private static JQuickRow product(String model, double salesQuantity, double complaintQuantity,
                                      double seriousComplaint, String responsibleDepartment) {
         JQuickRow row = new JQuickRow();

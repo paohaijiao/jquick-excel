@@ -39,24 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 5：库存周转报表（🟢 纯 XML 无代码）。
- *
- * <p>业务：物料入库次数、出库次数、期末库存、库龄，逐行算「周转率 = 出库次数 / 期末库存」，
- * 末尾合计行汇总次数与库存、求平均库龄。统计逻辑全部写在 {@code jquick/biz/formulas/0005_formulas_inventory-turnover.xml}：
- * <ul>
- *   <li>FORMAT：次数 / 库存 / 库龄 {@code 0}，周转率 {@code 0.00}；</li>
- *   <li>FORMULAS：逐行 {@code D2/E2} 自定义表达式；合计行 {@code SUM} 与 {@code AVERAGE}；
- *       整体周转率 {@code D5/E5}；</li>
- *   <li>STYLE：合计行加粗 + 浅黄高亮。</li>
- * </ul>
- * Java 仅构造模拟数据。产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0005InventoryTurnoverDemo {
 
     private static final String XML = "jquick/biz/formulas/0005_formulas_inventory-turnover.xml";
 
-    /** 导出：3 条物料周转明细 + 1 行合计，回读校验周转率与汇总公式。 */
     @Test
     public void exportInventoryTurnover() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -100,11 +86,10 @@ public class Formulas0005InventoryTurnoverDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(4).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景5】库存周转报表导出: " + out.getAbsolutePath());
+            System.out.println("库存周转报表导出: " + out.getAbsolutePath());
         }
     }
 
-    /** 导入解析：读取导出的库存周转报表（先重算公式）。 */
     @Test
     public void importInventoryTurnover() throws Exception {
         File src = BizKit.outFile("formulas", "0005_formulas_inventory-turnover.xlsx");
@@ -118,7 +103,7 @@ public class Formulas0005InventoryTurnoverDemo {
             Formulas0005InventoryTurnoverService service = factory.createApi(Formulas0005InventoryTurnoverService.class);
             List<JQuickRow> rows = service.importInventoryTurnover("field", "value");
 
-            System.out.println("【场景5】库存周转报表导入解析: " + rows.size() + " 行");
+            System.out.println("库存周转报表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    物料编码=" + r.get("code") + ", 名称=" + r.get("name")
                         + ", 入库=" + r.get("inCount") + ", 出库=" + r.get("outCount")
@@ -129,7 +114,6 @@ public class Formulas0005InventoryTurnoverDemo {
         }
     }
 
-    /** 构造一条物料周转明细（a=编码，b=名称，c=入库次数，d=出库次数，e=期末库存，f=库龄；g=周转率由 FORMULAS 计算，占位保列）。 */
     private static JQuickRow detail(String code, String name, int inCount, int outCount, int stock, int ageDays) {
         JQuickRow row = new JQuickRow();
         row.put("a", code);

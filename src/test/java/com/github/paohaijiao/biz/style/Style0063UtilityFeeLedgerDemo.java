@@ -42,22 +42,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 63：物业水电费收缴台账（费用票据类，🟢 纯 XML）。
- *
- * <p>业务：按房号登记物业费 / 水费 / 电费应收与已收金额，逐行算「欠缴金额 = 应收 - 已收」，
- * 末尾一行汇总应收、已收与欠缴；欠缴户的欠缴金额标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0063_style_utility-fee-ledger.xml}：
- * FORMULAS 求逐行欠缴与三项合计，STYLE 给合计行高亮、给欠缴户标红；Java 只构造收缴数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0063UtilityFeeLedgerDemo {
 
     private static final String XML = "jquick/biz/style/0063_style_utility-fee-ledger.xml";
 
-    /** 导出：纯 XML 完成欠缴金额计算、合计与欠缴户标红。 */
     @Test
     public void exportUtilityFeeLedger() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -116,12 +104,11 @@ public class Style0063UtilityFeeLedgerDemo {
             Assert.assertTrue("欠缴金额应加粗", unpaidStyle.getFont().getBold());
             Assert.assertEquals("欠缴金额应标红", (int) IndexedColors.RED.getIndex(), (int) unpaidStyle.getFont().getColor());
 
-            System.out.println("【场景63】物业水电费收缴台账导出: " + out.getAbsolutePath()
+            System.out.println("物业水电费收缴台账导出: " + out.getAbsolutePath()
                     + "，欠缴合计 " + evaluator.evaluate(f7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的收缴台账（先重算公式）。 */
     @Test
     public void importUtilityFeeLedger() throws Exception {
         File src = BizKit.outFile("style", "0063_style_utility-fee-ledger.xlsx");
@@ -135,7 +122,7 @@ public class Style0063UtilityFeeLedgerDemo {
             Style0063UtilityFeeLedgerService service = factory.createApi(Style0063UtilityFeeLedgerService.class);
             List<JQuickRow> rows = service.importUtilityFeeLedger("field", "value");
 
-            System.out.println("【场景63】物业水电费收缴台账导入解析: " + rows.size() + " 行");
+            System.out.println("物业水电费收缴台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    房号=" + r.get("roomNo") + ", 户主=" + r.get("owner")
                         + ", 费用类型=" + r.get("feeType") + ", 应收=" + r.get("receivable")
@@ -147,7 +134,6 @@ public class Style0063UtilityFeeLedgerDemo {
         }
     }
 
-    /** 构造一条收缴明细（a=房号，b=户主，c=费用类型，d=应收，e=已收，f=欠缴，g=状态，h=缴费日期）。 */
     private static JQuickRow line(String roomNo, String owner, String feeType,
                                   double receivable, double received, String payStatus, Date payDate) {
         JQuickRow row = new JQuickRow();
@@ -162,7 +148,6 @@ public class Style0063UtilityFeeLedgerDemo {
         return row;
     }
 
-    /** 构造日期（月份按自然月 1-12 传入）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

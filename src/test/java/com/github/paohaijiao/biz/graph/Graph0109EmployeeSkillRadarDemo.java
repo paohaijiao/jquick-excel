@@ -38,25 +38,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 109：员工能力评估（🟢 纯 XML 无代码 + GRAPH 雷达图）。
- *
- * <p>业务：三位员工在技术 / 沟通 / 协作 / 执行四个维度的评分，末行算各人平均分；
- * 附雷达图看能力画像。统计与图表全部写在
- * {@code jquick/biz/graph/0109_graph_employee-skill-radar.xml}：
- * <ul>
- *   <li>FORMULAS：末行 {@code AVERAGE} 计算各人平均分；</li>
- *   <li>STYLE：平均行加粗高亮；</li>
- *   <li>GRAPH：雷达图（RADAR），图表数据写入独立的「员工能力雷达图」sheet。</li>
- * </ul>
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Graph0109EmployeeSkillRadarDemo {
 
     private static final String XML = "jquick/biz/graph/0109_graph_employee-skill-radar.xml";
 
-    /** 导出：4 个维度 + 1 行平均 + 雷达图，回读校验平均分与图表 sheet。 */
     @Test
     public void exportEmployeeSkillRadar() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -90,12 +75,11 @@ public class Graph0109EmployeeSkillRadarDemo {
             // 雷达图数据落在独立的「员工能力雷达图」sheet
             Assert.assertNotNull("应生成「员工能力雷达图」图表 sheet", wb.getSheet("员工能力雷达图"));
 
-            System.out.println("【场景109】员工能力评估导出: " + out.getAbsolutePath()
+            System.out.println("员工能力评估导出: " + out.getAbsolutePath()
                     + "，sheet 列表=" + wb.getNumberOfSheets() + " 个");
         }
     }
 
-    /** 导入解析：读取导出的员工能力评估（先重算公式），打印每行字段。 */
     @Test
     public void importEmployeeSkillRadar() throws Exception {
         File src = BizKit.outFile("graph", "0109_graph_employee-skill-radar.xlsx");
@@ -109,7 +93,7 @@ public class Graph0109EmployeeSkillRadarDemo {
             Graph0109EmployeeSkillRadarService service = factory.createApi(Graph0109EmployeeSkillRadarService.class);
             List<JQuickRow> rows = service.importEmployeeSkillRadar("field", "value");
 
-            System.out.println("【场景109】员工能力评估导入解析: " + rows.size() + " 行");
+            System.out.println("员工能力评估导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    维度=" + r.get("dimension") + ", 张三=" + r.get("zhangsan")
                         + ", 李四=" + r.get("lisi") + ", 王五=" + r.get("wangwu"));
@@ -118,7 +102,6 @@ public class Graph0109EmployeeSkillRadarDemo {
         }
     }
 
-    /** 构造一条维度明细（平均分由 FORMULAS 计算，此处不写）。 */
     private static JQuickRow detail(String dimension, double zhangsan, double lisi, double wangwu) {
         JQuickRow row = new JQuickRow();
         row.put("a", dimension);
@@ -128,7 +111,6 @@ public class Graph0109EmployeeSkillRadarDemo {
         return row;
     }
 
-    /** 平均行：只写「平均」文字，其余列以空值占位（值由 XML FORMULAS 计算）。 */
     private static JQuickRow averageRow() {
         JQuickRow row = new JQuickRow();
         row.put("a", "平均");

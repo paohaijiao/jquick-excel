@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 99：销售团队业绩排行榜（绩效考核类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0099_style_sales-team-ranking.xml} 一一对应。
- * 完成率、目标 / 业绩合计与整体完成率、最低完成率标红全部由 XML 模板完成，Java 只构造数据。
- */
 public interface Style0099SalesTeamRankingService {
 
-    /** 导出：销售团队业绩排行榜。 */
     void exportSalesTeamRanking(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的销售团队业绩排行榜。 */
     List<JQuickRow> importSalesTeamRanking(@Param("field") String field, @Param("value") String value);
 }

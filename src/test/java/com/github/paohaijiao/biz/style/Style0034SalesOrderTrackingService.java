@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 34：销售订单执行跟踪表（其他拓展类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0034_style_sales-order-tracking.xml} 一一对应。
- * 未发货金额、执行率、合计行与未发货标红全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Style0034SalesOrderTrackingService {
 
-    /** 导出：销售订单执行跟踪表（含未发货订单标红）。 */
     void exportSalesOrderTracking(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的销售订单执行跟踪表。 */
     List<JQuickRow> importSalesOrderTracking(@Param("field") String field, @Param("value") String value);
 }

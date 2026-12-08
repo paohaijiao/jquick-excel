@@ -1,18 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ================== 场景 105：产品季度销量对比（🟢 纯 XML + COLUMN 柱形图） ==================
-  业务：四个产品的一至四季度销量，行末计算全年合计，末行按季度汇总；配柱形图对比各产品分季走势。
-
-  本场景统计逻辑全部写在 XML（🟢 无 Java 计算）：
-    * FORMAT  ：销量千分位整数
-    * FORMULAS：行末全年合计 SUM、末行分季度汇总 SUM
-    * STYLE   ：合计行加粗 + 浅黄高亮
-    * GRAPH   ：柱形图（COLUMN），图表数据落在独立的「产品季度销量图」sheet
-
-  说明：GRAPH 要求 XSSF，与 FORMULAS / STYLE 兼容（同属需随机行访问的场景，流式导出自动降级）。
--->
 <excels namespace="com.github.paohaijiao.biz.graph.Graph0105ProductQuarterlySalesService">
 
     <!-- 导出：产品季度销量对比 -->

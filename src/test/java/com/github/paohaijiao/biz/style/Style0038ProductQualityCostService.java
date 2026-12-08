@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 38：产品质量成本分析表（质检缺陷类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0038_style_product-quality-cost.xml} 一一对应。
- * 不良率、质量成本、合计行与超标标红全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Style0038ProductQualityCostService {
 
-    /** 导出：产品质量成本分析表。 */
     void exportProductQualityCost(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的产品质量成本分析表。 */
     List<JQuickRow> importProductQualityCost(@Param("field") String field, @Param("value") String value);
 }

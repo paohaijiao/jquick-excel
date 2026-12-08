@@ -41,25 +41,10 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 1：销售日报 / 周报 / 月报（🟢 纯 XML 无代码）。
- *
- * <p>业务：某日销售明细，逐行「数量 × 单价 = 金额」，末尾一行合计。
- * 统计逻辑全部写在 {@code jquick/biz/formulas/0001_formulas_sales-daily-report.xml}：
- * <ul>
- *   <li>FORMAT：金额 {@code #,##0.00}、日期 {@code yyyy-MM-dd}、数量 {@code 0}；</li>
- *   <li>FORMULAS：逐行 {@code C2*D2} 自定义表达式，合计行 {@code SUM}；</li>
- *   <li>STYLE：合计行加粗 + 浅黄高亮。</li>
- * </ul>
- * 表头深蓝底白字加粗、隔行浅灰斑马纹由框架默认样式提供。Java 仅构造模拟数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0001SalesDailyReportDemo {
 
     private static final String XML = "jquick/biz/formulas/0001_formulas_sales-daily-report.xml";
 
-    /** 导出：写入 3 条销售明细 + 1 行合计，回读校验公式与合计行样式。 */
     @Test
     public void exportSalesDailyReport() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -95,11 +80,10 @@ public class Formulas0001SalesDailyReportDemo {
             // 日期格式化 yyyy-MM-dd
             Assert.assertEquals("yyyy-MM-dd", sheet.getRow(1).getCell(0).getCellStyle().getDataFormatString());
 
-            System.out.println("【场景1】销售日报导出: " + out.getAbsolutePath());
+            System.out.println("销售日报导出: " + out.getAbsolutePath());
         }
     }
 
-    /** 导入解析：读取导出的销售日报（先重算公式），打印每行字段。 */
     @Test
     public void importSalesDailyReport() throws Exception {
         File src = BizKit.outFile("formulas", "0001_formulas_sales-daily-report.xlsx");
@@ -113,7 +97,7 @@ public class Formulas0001SalesDailyReportDemo {
             Formulas0001SalesDailyReportService service = factory.createApi(Formulas0001SalesDailyReportService.class);
             List<JQuickRow> rows = service.importSalesDailyReport("field", "value");
 
-            System.out.println("【场景1】销售日报导入解析: " + rows.size() + " 行");
+            System.out.println("销售日报导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    日期=" + r.get("date") + ", 商品=" + r.get("product")
                         + ", 数量=" + r.get("qty") + ", 单价=" + r.get("price") + ", 金额=" + r.get("amount"));
@@ -122,7 +106,6 @@ public class Formulas0001SalesDailyReportDemo {
         }
     }
 
-    /** 构造一条销售明细（a=日期，b=商品，c=数量，d=单价；e=金额由 FORMULAS 计算，占位保列）。 */
     private static JQuickRow detail(String date, String product, int qty, double price) throws Exception {
         JQuickRow row = new JQuickRow();
         row.put("a", new SimpleDateFormat("yyyy-MM-dd").parse(date));
@@ -133,12 +116,6 @@ public class Formulas0001SalesDailyReportDemo {
         return row;
     }
 
-    /**
-     * 合计行：只写「合计」文字，其余列以空值占位。
-     *
-     * <p>必须补齐全部映射列，否则框架写行时只会创建已存在的列，
-     * 造成样式/公式定位时单元格空洞（JRowStyleStrategy 遍历时空指针）。
-     */
     private static JQuickRow totalRow() {
         JQuickRow row = new JQuickRow();
         row.put("a", "合计");

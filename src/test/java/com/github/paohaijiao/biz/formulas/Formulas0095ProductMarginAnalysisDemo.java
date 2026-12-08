@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 95：产品毛利贡献分析表（其他拓展类，🟢 纯 XML）。
- *
- * <p>业务：逐产品登记销售额与成本，算「毛利 = 销售额 - 成本」「毛利率 = 毛利 / 销售额」
- * 「贡献占比 = 毛利 / 毛利合计」，末尾一行汇总销售额、成本与毛利；毛利率最低的产品标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/formulas/0095_formulas_product-margin-analysis.xml}：
- * FORMULAS 求逐行毛利 / 毛利率 / 贡献占比、SUM 求各列合计，
- * STYLE 给合计行高亮、给毛利率最低的产品标红；Java 只构造数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0095ProductMarginAnalysisDemo {
 
     private static final String XML = "jquick/biz/formulas/0095_formulas_product-margin-analysis.xml";
 
-    /** 导出：纯 XML 完成逐行毛利、毛利率、贡献占比与合计。 */
     @Test
     public void exportProductMarginAnalysis() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -115,12 +102,11 @@ public class Formulas0095ProductMarginAnalysisDemo {
             Assert.assertTrue("最低毛利率应加粗", marginStyle.getFont().getBold());
             Assert.assertEquals("最低毛利率应标红", (int) IndexedColors.RED.getIndex(), (int) marginStyle.getFont().getColor());
 
-            System.out.println("【场景95】产品毛利贡献分析表导出: " + out.getAbsolutePath()
+            System.out.println("产品毛利贡献分析表导出: " + out.getAbsolutePath()
                     + "，合计毛利 " + evaluator.evaluate(d7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的产品毛利贡献分析表（先重算公式）。 */
     @Test
     public void importProductMarginAnalysis() throws Exception {
         File src = BizKit.outFile("formulas", "0095_formulas_product-margin-analysis.xlsx");
@@ -134,7 +120,7 @@ public class Formulas0095ProductMarginAnalysisDemo {
             Formulas0095ProductMarginAnalysisService service = factory.createApi(Formulas0095ProductMarginAnalysisService.class);
             List<JQuickRow> rows = service.importProductMarginAnalysis("field", "value");
 
-            System.out.println("【场景95】产品毛利贡献分析表导入解析: " + rows.size() + " 行");
+            System.out.println("产品毛利贡献分析表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    产品名称=" + r.get("productName") + ", 销售额=" + r.get("salesAmount")
                         + ", 成本=" + r.get("costAmount") + ", 毛利=" + r.get("grossProfit")
@@ -145,7 +131,6 @@ public class Formulas0095ProductMarginAnalysisDemo {
         }
     }
 
-    /** 构造一款产品（a=产品，b=销售额，c=成本，d/e/f 留空）。 */
     private static JQuickRow product(String productName, double salesAmount, double costAmount) {
         JQuickRow row = new JQuickRow();
         row.put("a", productName);

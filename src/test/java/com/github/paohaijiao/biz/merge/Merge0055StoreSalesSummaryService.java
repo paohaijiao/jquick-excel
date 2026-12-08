@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 55：门店销售日报汇总（自助报表类，🟡 少量 Java 预处理）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/merge/0055_merge_store-sales-summary.xml} 一一对应。
- * Java 只做分组与占位行插入，小计 / 合计与样式由 XML 模板的 FORMULAS / STYLE / MERGE 完成。
- */
 public interface Merge0055StoreSalesSummaryService {
 
-    /** 导出：门店销售日报汇总。 */
     void exportStoreSalesSummary(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的门店销售日报汇总。 */
     List<JQuickRow> importStoreSalesSummary(@Param("field") String field, @Param("value") String value);
 }

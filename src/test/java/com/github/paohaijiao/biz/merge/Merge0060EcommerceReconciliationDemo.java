@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 60：电商平台销售对账表（审计对账类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按平台归集各月平台结算额与我方账面额，逐行算「差异 = 平台结算 - 我方账面」，
- * 每个平台后跟一行小计，末尾一行给出全部平台合计；平台名称列纵向合并成一个区块。
- *
- * <p>🟡 标记含义：Java 只负责「按平台分组、插入小计 / 合计占位行、确定合并范围」，
- * 逐行差异与小计 / 合计由 {@code jquick/biz/merge/0060_merge_ecommerce-reconciliation.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0060EcommerceReconciliationDemo {
 
     private static final String XML = "jquick/biz/merge/0060_merge_ecommerce-reconciliation.xml";
 
-    /** 导出：Java 分组 + 插小计行，平台列纵向合并，差异与小计由 XML FORMULAS 完成。 */
     @Test
     public void exportEcommerceReconciliation() throws Exception {
         // 1. 构造扁平对账明细（Java 不做任何差异计算）
@@ -102,12 +89,11 @@ public class Merge0060EcommerceReconciliationDemo {
             Assert.assertTrue("天猫 A2:A4 应合并", regions.contains(new CellRangeAddress(1, 3, 0, 0)));
             Assert.assertTrue("京东 A6:A7 应合并", regions.contains(new CellRangeAddress(5, 6, 0, 0)));
 
-            System.out.println("【场景60】电商平台销售对账表导出: " + out.getAbsolutePath()
+            System.out.println("电商平台销售对账表导出: " + out.getAbsolutePath()
                     + "，合计差异 " + evaluator.evaluate(e9).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的电商平台销售对账表（先重算公式）。 */
     @Test
     public void importEcommerceReconciliation() throws Exception {
         File src = BizKit.outFile("merge", "0060_merge_ecommerce-reconciliation.xlsx");
@@ -121,7 +107,7 @@ public class Merge0060EcommerceReconciliationDemo {
             Merge0060EcommerceReconciliationService service = factory.createApi(Merge0060EcommerceReconciliationService.class);
             List<JQuickRow> rows = service.importEcommerceReconciliation("field", "value");
 
-            System.out.println("【场景60】电商平台销售对账表导入解析: " + rows.size() + " 行");
+            System.out.println("电商平台销售对账表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    平台=" + r.get("platform") + ", 月份=" + r.get("month")
                         + ", 平台结算=" + r.get("platformAmount") + ", 我方账面=" + r.get("bookAmount")
@@ -132,7 +118,6 @@ public class Merge0060EcommerceReconciliationDemo {
         }
     }
 
-    /** 按平台分组，平台切换处插入小计行，末尾追加合计行（不做差异计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -157,7 +142,6 @@ public class Merge0060EcommerceReconciliationDemo {
         return out;
     }
 
-    /** 小计占位行：只写平台与小计文字，差异留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String platform) {
         JQuickRow row = new JQuickRow();
         row.put("a", platform);
@@ -168,7 +152,6 @@ public class Merge0060EcommerceReconciliationDemo {
         return row;
     }
 
-    /** 构造一条对账明细（a=平台，b=月份，c=平台结算，d=我方账面，e 留空由 FORMULAS 计算）。 */
     private static JQuickRow line(String platform, String month, double platformAmount, double bookAmount) {
         JQuickRow row = new JQuickRow();
         row.put("a", platform);

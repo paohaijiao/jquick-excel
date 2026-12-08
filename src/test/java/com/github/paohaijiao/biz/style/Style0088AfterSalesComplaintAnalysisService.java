@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 88：售后客诉质量分析表（质检缺陷类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0088_style_after-sales-complaint-analysis.xml} 一一对应。
- * 逐行客诉率、严重占比、合计与最高客诉率标红全部由 XML 模板完成，Java 只构造客诉数据。
- */
 public interface Style0088AfterSalesComplaintAnalysisService {
 
-    /** 导出：售后客诉质量分析表。 */
     void exportAfterSalesComplaintAnalysis(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的售后客诉质量分析表。 */
     List<JQuickRow> importAfterSalesComplaintAnalysis(@Param("field") String field, @Param("value") String value);
 }

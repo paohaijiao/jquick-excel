@@ -20,18 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 110：月度销量矩阵（🟢 纯 XML + SURFACE 曲面图）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/graph/0110_graph_monthly-product-matrix.xml} 中的
- * {@code <excel name=...>} 一一对应。末行按月份汇总由模板 FORMULAS 计算，
- * 曲面图由模板 GRAPH 声明，Java 仅负责构造模拟数据。
- */
 public interface Graph0110MonthlyProductMatrixService {
 
-    /** 导出：月度销量矩阵（产品 × 月份 + 末行汇总 + 曲面图）。 */
     void exportMonthlyProductMatrix(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的月度销量矩阵，按表头映射回字段。 */
     List<JQuickRow> importMonthlyProductMatrix(@Param("field") String field, @Param("value") String value);
 }

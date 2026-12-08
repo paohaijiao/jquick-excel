@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 58：客户投诉处理台账（其他拓展类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0058_formulas_customer-complaint-ledger.xml} 一一对应。
- * 平均处理天数、合计行高亮与超期标红全部由 XML 模板完成，Java 只提供投诉记录数据。
- */
 public interface Formulas0058CustomerComplaintLedgerService {
 
-    /** 导出：客户投诉处理台账。 */
     void exportCustomerComplaintLedger(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的客户投诉处理台账。 */
     List<JQuickRow> importCustomerComplaintLedger(@Param("field") String field, @Param("value") String value);
 }

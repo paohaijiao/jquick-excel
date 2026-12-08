@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 74：会议费用报销明细表（费用票据类，🟢 纯 XML） ====================
-  业务：按会议登记场地费 / 餐饮费 / 住宿费，逐行算「合计金额 = 场地费 + 餐饮费 + 住宿费」，
-        末尾一行汇总各项费用与合计；费用最高的会议标红。
-
-  🟢 标记含义：逐行三项相加与合计全部写在 XML 中 ——
-        FORMULAS 用 C+D+E 求合计金额、SUM 求各列合计，
-        STYLE 给合计行高亮、给费用最高的会议标红，Java 只负责构造报销数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 场会议的报销明细（第 2 场合计最高，Excel 第 3 行）
-      第7行     各列费用合计
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0074MeetingExpenseDetailService">
 
     <!-- 导出：会议费用报销明细表 -->

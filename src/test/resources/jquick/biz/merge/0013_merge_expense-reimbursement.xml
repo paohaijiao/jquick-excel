@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ================== 场景 13：费用报销单（🟢 纯 XML） ==================
-  业务：报销明细逐行「金额 - 自付金额 = 可报销金额」，末尾一行合计；
-        合计行的「合计」标签横向合并前两列。
-
-  本场景统计逻辑全部写在 XML（🟢 无 Java 计算）：
-    * FORMAT  ：发生日期 yyyy-MM-dd，三列金额均为千分位 2 位小数
-    * FORMULAS：逐行可报销 = 金额-自付；合计行 SUM 汇总金额 / 自付 / 可报销
-    * STYLE   ：合计行加粗 + 浅黄高亮
-    * MERGE   ：合计行 A5:B5 横向合并（MERGE 后是冒号 ':'）
--->
 <excels namespace="com.github.paohaijiao.biz.merge.Merge0013ExpenseReimbursementService">
 
     <!-- 导出：费用报销单 -->

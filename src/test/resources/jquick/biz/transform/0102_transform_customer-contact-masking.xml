@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ================== 场景 102：客户联系人脱敏台账（🟢 纯 XML + TRANSFORM SPI 函数） ==================
-  业务：客户台账导出时对联系人姓名脱敏（保留首字），客户等级按字典由编码转 v1/v2/v3。
-
-  本场景转换逻辑全部写在 XML（🟢 无 Java 计算）：
-    * TRANSFORM：联系人走自定义 SPI 函数 maskname（张三 -> 张*），客户等级走 trans(${dict}, ...)
-    * FORMAT   ：年金额千分位 2 位小数、签约日期 yyyy-MM-dd
-    * 导入侧   ：按表头直接映射（脱敏与等级转义已在导出阶段完成）
-
-  maskname 由 src/test/resources/META-INF/services 下注册的自定义 Provider 提供。
--->
 <excels namespace="com.github.paohaijiao.biz.transform.Transform0102CustomerContactMaskingService">
 
     <!-- 导出：联系人脱敏 + 客户等级码值转义 -->

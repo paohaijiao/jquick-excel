@@ -41,24 +41,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 44：固定资产盘点表（库存盘点类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按使用部门盘点固定资产，逐行算「盘盈盘亏 = 实盘数量 - 账面数量」，
- * 每个部门后跟一行数量小计，末尾一行给出全公司合计；部门名称列纵向合并成一个区块，
- * 盘亏（差额为负）的明细标红。
- *
- * <p>🟡 标记含义：Java 只负责「按使用部门分组、插入小计 / 合计占位行、确定合并范围」，
- * 逐行减法与小计 / 合计由 {@code jquick/biz/merge/0044_merge_fixed-asset-inventory.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0044FixedAssetInventoryDemo {
 
     private static final String XML = "jquick/biz/merge/0044_merge_fixed-asset-inventory.xml";
 
-    /** 导出：Java 分组 + 插小计行，部门列纵向合并，盘盈盘亏由 XML FORMULAS 完成。 */
     @Test
     public void exportFixedAssetInventory() throws Exception {
         // 1. 构造扁平资产明细（Java 不做任何差额计算）
@@ -111,12 +97,11 @@ public class Merge0044FixedAssetInventoryDemo {
             Assert.assertTrue("研发部 A2:A4 应合并", regions.contains(new CellRangeAddress(1, 3, 0, 0)));
             Assert.assertTrue("行政部 A6:A7 应合并", regions.contains(new CellRangeAddress(5, 6, 0, 0)));
 
-            System.out.println("【场景44】固定资产盘点表导出: " + out.getAbsolutePath()
+            System.out.println("固定资产盘点表导出: " + out.getAbsolutePath()
                     + "，盘盈盘亏合计 " + evaluator.evaluate(f9).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的固定资产盘点表（先重算公式）。 */
     @Test
     public void importFixedAssetInventory() throws Exception {
         File src = BizKit.outFile("merge", "0044_merge_fixed-asset-inventory.xlsx");
@@ -130,7 +115,7 @@ public class Merge0044FixedAssetInventoryDemo {
             Merge0044FixedAssetInventoryService service = factory.createApi(Merge0044FixedAssetInventoryService.class);
             List<JQuickRow> rows = service.importFixedAssetInventory("field", "value");
 
-            System.out.println("【场景44】固定资产盘点表导入解析: " + rows.size() + " 行");
+            System.out.println("固定资产盘点表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    部门=" + r.get("dept") + ", 资产=" + r.get("assetName")
                         + ", 账面=" + r.get("bookQty") + ", 实盘=" + r.get("actualQty")
@@ -141,7 +126,6 @@ public class Merge0044FixedAssetInventoryDemo {
         }
     }
 
-    /** 按使用部门分组，部门切换处插入小计行，末尾追加合计行（不做差额计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -168,7 +152,6 @@ public class Merge0044FixedAssetInventoryDemo {
         return out;
     }
 
-    /** 小计占位行：只写部门与小计文字，盘盈盘亏、原值留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String dept) {
         JQuickRow row = new JQuickRow();
         row.put("a", dept);
@@ -181,7 +164,6 @@ public class Merge0044FixedAssetInventoryDemo {
         return row;
     }
 
-    /** 构造一条资产明细（a=部门，b=编号，c=名称，d=账面，e=实盘，g=原值，f 留空）。 */
     private static JQuickRow asset(String dept, String assetNo, String assetName, double bookQty, double actualQty, double originalValue) {
         JQuickRow row = new JQuickRow();
         row.put("a", dept);

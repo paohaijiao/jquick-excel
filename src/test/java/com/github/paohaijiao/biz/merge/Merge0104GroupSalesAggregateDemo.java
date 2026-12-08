@@ -37,23 +37,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 104：分组销售聚合（大区切片 + 季度矩阵，🟡 Java 仅分组）。
- *
- * <p>业务：按大区切片列出各门店一至四季度销售额，大区名称列纵向合并成一个区块，
- * 视觉上把同区门店归为一个分组。
- *
- * <p>🟡 标记含义：Java 只负责「按大区排序分组并补齐列」，
- * 数值格式化与 {@code MERGE} 合并范围均由
- * {@code jquick/biz/merge/0104_merge_group-sales-aggregate.xml} 的模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0104GroupSalesAggregateDemo {
 
     private static final String XML = "jquick/biz/merge/0104_merge_group-sales-aggregate.xml";
 
-    /** 导出：按大区分组建表，大区列纵向合并，回读校验合并区块与表头样式。 */
     @Test
     public void exportGroupSalesAggregate() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -85,11 +72,10 @@ public class Merge0104GroupSalesAggregateDemo {
             // 季度列千分位整数格式
             Assert.assertEquals("#,##0", sheet.getRow(1).getCell(2).getCellStyle().getDataFormatString());
 
-            System.out.println("【场景104】分组销售聚合导出: " + out.getAbsolutePath() + "，合并区块 " + regions);
+            System.out.println("分组销售聚合导出: " + out.getAbsolutePath() + "，合并区块 " + regions);
         }
     }
 
-    /** 导入解析：读取导出的分组销售聚合。 */
     @Test
     public void importGroupSalesAggregate() throws Exception {
         File src = BizKit.outFile("merge", "0104_merge_group-sales-aggregate.xlsx");
@@ -102,7 +88,7 @@ public class Merge0104GroupSalesAggregateDemo {
             Merge0104GroupSalesAggregateService service = factory.createApi(Merge0104GroupSalesAggregateService.class);
             List<JQuickRow> rows = service.importGroupSalesAggregate("field", "value");
 
-            System.out.println("【场景104】分组销售聚合导入解析: " + rows.size() + " 行");
+            System.out.println("分组销售聚合导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    大区=" + r.get("region") + ", 门店=" + r.get("store")
                         + ", 一季度=" + r.get("q1") + ", 二季度=" + r.get("q2"));
@@ -113,7 +99,6 @@ public class Merge0104GroupSalesAggregateDemo {
         }
     }
 
-    /** 构造一条门店季度明细（a=大区，b=门店，c..f=一至四季度）。 */
     private static JQuickRow line(String region, String store, int q1, int q2, int q3, int q4) {
         JQuickRow row = new JQuickRow();
         row.put("a", region);

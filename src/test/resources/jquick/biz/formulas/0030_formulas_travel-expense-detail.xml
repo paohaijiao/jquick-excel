@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 30：差旅费报销明细单（费用票据类，🟢 纯 XML） ====================
-  业务：员工出差后按行程登记交通费、住宿费与补贴，逐行算「小计 = 交通费 + 住宿费 + 补贴」，
-        末尾一行汇总各费用项与报销总额。
-
-  🟢 全部统计逻辑在 XML：
-    FORMAT  ：出发 / 返回日期 yyyy-MM-dd，各费用项千分位两位小数
-    FORMULAS：逐行三列相加得小计；合计行分别 SUM 三个费用项与小计
-    STYLE   ：合计行加粗 + 浅黄高亮
-  表头深蓝底白字加粗、隔行浅灰斑马纹由框架默认样式提供；Java 只构造模拟数据。
-
-  Java 侧给出的行布局：
-      第1行   表头
-      第2..6行 5 段出差行程（小计留空由 FORMULAS 计算）
-      第7行   合计
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0030TravelExpenseDetailService">
 
     <!-- 导出：差旅费报销明细单 -->

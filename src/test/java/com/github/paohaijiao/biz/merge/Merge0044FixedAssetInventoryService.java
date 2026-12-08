@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 44：固定资产盘点表（库存盘点类，🟡 少量 Java 预处理）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/merge/0044_merge_fixed-asset-inventory.xml} 一一对应。
- * Java 只做分组与占位行插入，盘盈盘亏、小计 / 合计与样式由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Merge0044FixedAssetInventoryService {
 
-    /** 导出：固定资产盘点表。 */
     void exportFixedAssetInventory(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的固定资产盘点表。 */
     List<JQuickRow> importFixedAssetInventory(@Param("field") String field, @Param("value") String value);
 }

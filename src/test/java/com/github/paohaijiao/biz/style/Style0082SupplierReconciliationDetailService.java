@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 82：供应商往来对账明细表（审计对账类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0082_style_supplier-reconciliation-detail.xml} 一一对应。
- * 逐行差异、合计与差异标红全部由 XML 模板完成，Java 只构造对账数据。
- */
 public interface Style0082SupplierReconciliationDetailService {
 
-    /** 导出：供应商往来对账明细表。 */
     void exportSupplierReconciliationDetail(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的供应商往来对账明细表。 */
     List<JQuickRow> importSupplierReconciliationDetail(@Param("field") String field, @Param("value") String value);
 }

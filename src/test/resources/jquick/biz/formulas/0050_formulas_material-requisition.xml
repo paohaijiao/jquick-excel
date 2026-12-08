@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 89：材料领用单套打（单据套打类，🟢 纯 XML） ====================
-  业务：逐项登记领用材料的规格、数量与单价，算「金额 = 领用数量 × 单价」，
-        末尾一行汇总领用总数量与总金额。
-
-  🟢 标记含义：逐行金额与合计全部写在 XML 中 ——
-        FORMULAS 用 C*E 求金额、SUM 求数量与金额合计，STYLE 给合计行加粗高亮，
-        Java 只负责构造领用明细。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..7行  6 项领用材料
-      第8行     领用合计
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0050MaterialRequisitionService">
 
     <!-- 导出：材料领用单 -->

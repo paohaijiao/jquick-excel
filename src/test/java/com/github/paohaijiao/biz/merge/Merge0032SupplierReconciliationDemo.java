@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 32：供应商往来对账表（审计对账类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按供应商归集逐月往来对账，逐行算「差异金额 = 我方应付 - 供方对账」，
- * 每个供应商后跟一行差异小计，末尾一行合计；供应商名称列纵向合并成一个区块。
- *
- * <p>🟡 标记含义：Java 只负责「按供应商分组、插入小计 / 合计占位行、确定合并范围」，
- * 差异金额与小计由 {@code jquick/biz/merge/0032_merge_supplier-reconciliation.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0032SupplierReconciliationDemo {
 
     private static final String XML = "jquick/biz/merge/0032_merge_supplier-reconciliation.xml";
 
-    /** 导出：Java 分组 + 插小计行，供应商列纵向合并，差异金额由 XML FORMULAS 完成。 */
     @Test
     public void exportSupplierReconciliation() throws Exception {
         // 1. 构造扁平对账明细（Java 不做任何差异计算）
@@ -109,12 +96,11 @@ public class Merge0032SupplierReconciliationDemo {
             Assert.assertTrue("恒通材料 A5:A7 应合并", regions.contains(new CellRangeAddress(4, 6, 0, 0)));
             Assert.assertTrue("佳美包装 A9:A10 应合并", regions.contains(new CellRangeAddress(8, 9, 0, 0)));
 
-            System.out.println("【场景32】供应商往来对账表导出: " + out.getAbsolutePath()
+            System.out.println("供应商往来对账表导出: " + out.getAbsolutePath()
                     + "，合计差异金额 " + evaluator.evaluate(e12).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的供应商往来对账表（先重算公式）。 */
     @Test
     public void importSupplierReconciliation() throws Exception {
         File src = BizKit.outFile("merge", "0032_merge_supplier-reconciliation.xlsx");
@@ -128,7 +114,7 @@ public class Merge0032SupplierReconciliationDemo {
             Merge0032SupplierReconciliationService service = factory.createApi(Merge0032SupplierReconciliationService.class);
             List<JQuickRow> rows = service.importSupplierReconciliation("field", "value");
 
-            System.out.println("【场景32】供应商往来对账表导入解析: " + rows.size() + " 行");
+            System.out.println("供应商往来对账表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    供应商=" + r.get("supplier") + ", 月份=" + r.get("period")
                         + ", 我方应付=" + r.get("ourPayable") + ", 差异=" + r.get("diffAmount") + ", 说明=" + r.get("diffRemark"));
@@ -138,7 +124,6 @@ public class Merge0032SupplierReconciliationDemo {
         }
     }
 
-    /** 按供应商分组，供应商切换处插入小计行，末尾追加合计行（不做差异计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -164,7 +149,6 @@ public class Merge0032SupplierReconciliationDemo {
         return out;
     }
 
-    /** 小计占位行：只写供应商与小计文字，差异金额留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String supplier) {
         JQuickRow row = new JQuickRow();
         row.put("a", supplier);
@@ -176,7 +160,6 @@ public class Merge0032SupplierReconciliationDemo {
         return row;
     }
 
-    /** 构造一条对账明细（a=供应商，b=对账月份，c=我方应付，d=供方对账，f=差异说明）。 */
     private static JQuickRow line(String supplier, String period, double ourPayable, double statement, String remark) {
         JQuickRow row = new JQuickRow();
         row.put("a", supplier);

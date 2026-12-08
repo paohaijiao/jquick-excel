@@ -41,22 +41,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 25：员工档案名册（档案名册类，🟢 纯 XML）。
- *
- * <p>业务：人事维护的员工档案名册，登记工号、姓名、部门、职位、入职日期与薪酬标准，
- * 逐行算「年薪 = 月薪 × 12」，末尾一行汇总月薪与年薪总额。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/formulas/0025_formulas_employee-profile-roster.xml}：
- * FORMULAS 做逐行乘法与合计行汇总，STYLE 给合计行高亮。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0025EmployeeProfileRosterDemo {
 
     private static final String XML = "jquick/biz/formulas/0025_formulas_employee-profile-roster.xml";
 
-    /** 导出：纯 XML 完成年薪计算与月薪 / 年薪汇总。 */
     @Test
     public void exportEmployeeProfile() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -104,12 +92,11 @@ public class Formulas0025EmployeeProfileRosterDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(7).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景25】员工档案名册导出: " + out.getAbsolutePath()
+            System.out.println("员工档案名册导出: " + out.getAbsolutePath()
                     + "，年薪合计 " + evaluator.evaluate(g8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的员工档案名册（先重算公式）。 */
     @Test
     public void importEmployeeProfile() throws Exception {
         File src = BizKit.outFile("formulas", "0025_formulas_employee-profile-roster.xlsx");
@@ -123,7 +110,7 @@ public class Formulas0025EmployeeProfileRosterDemo {
             Formulas0025EmployeeProfileRosterService service = factory.createApi(Formulas0025EmployeeProfileRosterService.class);
             List<JQuickRow> rows = service.importEmployeeProfile("field", "value");
 
-            System.out.println("【场景25】员工档案名册导入解析: " + rows.size() + " 行");
+            System.out.println("员工档案名册导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    工号=" + r.get("empNo") + ", 姓名=" + r.get("name")
                         + ", 部门=" + r.get("dept") + ", 月薪=" + r.get("monthlySalary") + ", 年薪=" + r.get("annualSalary"));
@@ -133,7 +120,6 @@ public class Formulas0025EmployeeProfileRosterDemo {
         }
     }
 
-    /** 构造一条员工档案（a=工号，b=姓名，c=部门，d=职位，e=入职日期，f=月薪）。 */
     private static JQuickRow employee(String no, String name, String dept, String position, Date hireDate, double salary) {
         JQuickRow row = new JQuickRow();
         row.put("a", no);
@@ -146,7 +132,6 @@ public class Formulas0025EmployeeProfileRosterDemo {
         return row;
     }
 
-    /** 构造一个「年-月-日」日期（月份从 1 开始）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

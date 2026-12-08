@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ================== 场景 72：来料检验不合格记录表（质检缺陷类，🟢 纯 XML） ==================
-  业务：按来料批次登记送检数量与不合格数量，逐行算「不合格率 = 不合格数量 / 送检数量」，
-        末尾一行给出汇总数量与整体不合格率；不合格率超标的批次标红。
-
-  🟢 标记含义：逐行除法与合计全部写在 XML 中 ——
-        FORMULAS 用 E/D 求不合格率、SUM 求数量合计、E8/D8 求整体不合格率，
-        STYLE 给合计行高亮、给超标批次标红，Java 只负责构造检验记录数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..7行  6 个来料批次（第 3 个批次超标，Excel 第 4 行）
-      第8行     送检 / 不合格 数量合计与整体不合格率
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0072IncomingInspectionDefectService">
 
     <!-- 导出：来料检验不合格记录表 -->

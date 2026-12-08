@@ -39,21 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 66：材料退货单套打（单据套打类，🟢 纯 XML）。
- *
- * <p>业务：按退货明细登记物料，逐行算「退货金额 = 退货数量 × 单价」，末尾一行汇总退货数量与退货金额。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/formulas/0066_formulas_material-return.xml}：
- * FORMULAS 求逐行退货金额与两列合计，STYLE 给合计行高亮；Java 只构造退货单据数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0066MaterialReturnDemo {
 
     private static final String XML = "jquick/biz/formulas/0066_formulas_material-return.xml";
 
-    /** 导出：纯 XML 完成退货金额计算与合计。 */
     @Test
     public void exportMaterialReturn() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -101,12 +90,11 @@ public class Formulas0066MaterialReturnDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景66】材料退货单导出: " + out.getAbsolutePath()
+            System.out.println("材料退货单导出: " + out.getAbsolutePath()
                     + "，退货金额合计 " + evaluator.evaluate(f7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的材料退货单（先重算公式）。 */
     @Test
     public void importMaterialReturn() throws Exception {
         File src = BizKit.outFile("formulas", "0066_formulas_material-return.xlsx");
@@ -120,7 +108,7 @@ public class Formulas0066MaterialReturnDemo {
             Formulas0066MaterialReturnService service = factory.createApi(Formulas0066MaterialReturnService.class);
             List<JQuickRow> rows = service.importMaterialReturn("field", "value");
 
-            System.out.println("【场景66】材料退货单导入解析: " + rows.size() + " 行");
+            System.out.println("材料退货单导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    物料编码=" + r.get("materialCode") + ", 物料名称=" + r.get("materialName")
                         + ", 规格=" + r.get("spec") + ", 退货数量=" + r.get("returnQty")
@@ -131,7 +119,6 @@ public class Formulas0066MaterialReturnDemo {
         }
     }
 
-    /** 构造一条退货明细（a=物料编码，b=物料名称，c=规格，d=退货数量，e=单价，f=退货金额，g=退货原因）。 */
     private static JQuickRow line(String materialCode, String materialName, String spec,
                                   int returnQty, double unitPrice, String returnReason) {
         JQuickRow row = new JQuickRow();

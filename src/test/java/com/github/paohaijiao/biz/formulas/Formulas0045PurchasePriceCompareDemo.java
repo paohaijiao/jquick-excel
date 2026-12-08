@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 45：采购价格对比分析表（数据对比差异类，🟢 纯 XML）。
- *
- * <p>业务：按物料比对供应商报价与内部基准价，逐行算「价差 = 报价 - 基准价」与
- * 「价差率 = 价差 / 基准价」，高于基准价的报价标红，末尾一行给出均价与平均价差率。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/formulas/0045_formulas_purchase-price-compare.xml}：
- * FORMULAS 做逐行减法与除法、均价行 AVERAGE，STYLE 给均价行高亮、给高于基准价的报价标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0045PurchasePriceCompareDemo {
 
     private static final String XML = "jquick/biz/formulas/0045_formulas_purchase-price-compare.xml";
 
-    /** 导出：纯 XML 完成价差、价差率、均价汇总与高于基准价标红。 */
     @Test
     public void exportPurchasePriceCompare() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -109,12 +97,11 @@ public class Formulas0045PurchasePriceCompareDemo {
             Assert.assertEquals("高于基准价应标红", (int) IndexedColors.RED.getIndex(),
                     (int) ((XSSFCellStyle) f4.getCellStyle()).getFont().getColor());
 
-            System.out.println("【场景45】采购价格对比分析表导出: " + out.getAbsolutePath()
+            System.out.println("采购价格对比分析表导出: " + out.getAbsolutePath()
                     + "，平均价差 " + evaluator.evaluate(sheet.getRow(6).getCell(4)).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的采购价格对比分析表（先重算公式）。 */
     @Test
     public void importPurchasePriceCompare() throws Exception {
         File src = BizKit.outFile("formulas", "0045_formulas_purchase-price-compare.xlsx");
@@ -128,7 +115,7 @@ public class Formulas0045PurchasePriceCompareDemo {
             Formulas0045PurchasePriceCompareService service = factory.createApi(Formulas0045PurchasePriceCompareService.class);
             List<JQuickRow> rows = service.importPurchasePriceCompare("field", "value");
 
-            System.out.println("【场景45】采购价格对比分析表导入解析: " + rows.size() + " 行");
+            System.out.println("采购价格对比分析表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    物料=" + r.get("materialName") + ", 供应商=" + r.get("supplier")
                         + ", 基准价=" + r.get("basePrice") + ", 报价=" + r.get("quotedPrice")
@@ -139,7 +126,6 @@ public class Formulas0045PurchasePriceCompareDemo {
         }
     }
 
-    /** 构造一条报价行（a=物料，b=供应商，c=基准价，d=报价，g=价格评定）。 */
     private static JQuickRow quote(String materialName, String supplier, double basePrice, double quotedPrice, String rating) {
         JQuickRow row = new JQuickRow();
         row.put("a", materialName);

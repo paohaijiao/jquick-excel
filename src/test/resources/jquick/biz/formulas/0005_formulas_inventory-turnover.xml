@@ -1,15 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ========================= 场景 5：库存周转报表（🟢 纯 XML） =========================
-  业务：物料入库次数、出库次数、期末库存、库龄，逐行算「周转率 = 出库次数 / 期末库存」。
-
-  🟢 全部统计逻辑在 XML：
-    FORMAT  ：次数/库存/库龄取整，周转率两位小数
-    FORMULAS：逐行周转率（自定义表达式）；合计行用 SUM 汇总次数与库存、用 AVERAGE 求平均库龄
-    STYLE   ：合计行加粗 + 浅黄高亮
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0005InventoryTurnoverService">
 
     <!-- 导出：库存周转报表 -->

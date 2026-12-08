@@ -42,22 +42,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 22：费用报销明细表（费用票据类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按部门归集员工费用报销明细，每个部门后跟一行金额小计，末尾一行合计；部门名称列纵向合并成一个区块。
- *
- * <p>🟡 标记含义：Java 只负责「按部门分组、插入小计 / 合计占位行、确定合并范围」，
- * 金额小计与合计由 {@code jquick/biz/merge/0022_merge_expense-reimbursement-detail.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0022ExpenseReimbursementDetailDemo {
 
     private static final String XML = "jquick/biz/merge/0022_merge_expense-reimbursement-detail.xml";
 
-    /** 导出：Java 分组 + 插小计行，部门列纵向合并，金额统计由 XML FORMULAS 完成。 */
     @Test
     public void exportExpenseReimbursementDetail() throws Exception {
         // 1. 构造扁平报销明细（Java 不做任何金额汇总）
@@ -103,12 +91,11 @@ public class Merge0022ExpenseReimbursementDetailDemo {
             Assert.assertTrue("市场部 A6:A7 应合并", regions.contains(new CellRangeAddress(5, 6, 0, 0)));
             Assert.assertTrue("财务部 A9:A11 应合并", regions.contains(new CellRangeAddress(8, 10, 0, 0)));
 
-            System.out.println("【场景22】费用报销明细表导出: " + out.getAbsolutePath()
+            System.out.println("费用报销明细表导出: " + out.getAbsolutePath()
                     + "，合计金额 " + evaluator.evaluate(e13).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的费用报销明细表（先重算公式）。 */
     @Test
     public void importExpenseReimbursementDetail() throws Exception {
         File src = BizKit.outFile("merge", "0022_merge_expense-reimbursement-detail.xlsx");
@@ -122,7 +109,7 @@ public class Merge0022ExpenseReimbursementDetailDemo {
             Merge0022ExpenseReimbursementDetailService service = factory.createApi(Merge0022ExpenseReimbursementDetailService.class);
             List<JQuickRow> rows = service.importExpenseReimbursementDetail("field", "value");
 
-            System.out.println("【场景22】费用报销明细表导入解析: " + rows.size() + " 行");
+            System.out.println("费用报销明细表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    部门=" + r.get("dept") + ", 报销人=" + r.get("applicant")
                         + ", 类型=" + r.get("expenseType") + ", 金额=" + r.get("amount"));
@@ -132,7 +119,6 @@ public class Merge0022ExpenseReimbursementDetailDemo {
         }
     }
 
-    /** 按部门分组，部门切换处插入小计行，末尾追加合计行（不做金额汇总）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -157,7 +143,6 @@ public class Merge0022ExpenseReimbursementDetailDemo {
         return out;
     }
 
-    /** 小计占位行：只写部门与小计文字，金额留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String dept) {
         JQuickRow row = new JQuickRow();
         row.put("a", dept);
@@ -168,7 +153,6 @@ public class Merge0022ExpenseReimbursementDetailDemo {
         return row;
     }
 
-    /** 构造一条报销明细（a=部门，b=报销人，c=费用类型，d=申请日期，e=金额）。 */
     private static JQuickRow detail(String dept, String applicant, String type, Date applyDate, double amount) {
         JQuickRow row = new JQuickRow();
         row.put("a", dept);
@@ -179,7 +163,6 @@ public class Merge0022ExpenseReimbursementDetailDemo {
         return row;
     }
 
-    /** 构造一个「年-月-日」日期（月份从 1 开始）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

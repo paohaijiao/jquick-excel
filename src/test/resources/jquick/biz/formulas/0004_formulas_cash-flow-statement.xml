@@ -1,15 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ========================= 场景 4：现金流量表导出（🟢 纯 XML） =========================
-  业务：按经营/投资/筹资三类活动的现金流入、流出，逐行算「净额 = 流入 - 流出」，末尾合计。
-
-  🟢 全部统计逻辑在 XML：
-    FORMAT  ：流入/流出/净额 千分位两位小数
-    FORMULAS：净额 = 流入 - 流出（自定义表达式）；合计行用 SUM 汇总流入、流出，净额再相减
-    STYLE   ：合计行加粗 + 浅黄高亮
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0004CashFlowStatementService">
 
     <!-- 导出：现金流量表 -->

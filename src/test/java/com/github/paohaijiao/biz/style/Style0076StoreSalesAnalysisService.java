@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 76：门店销售自助分析报表（自助报表类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0076_style_store-sales-analysis.xml} 一一对应。
- * 毛利、毛利率、销售占比与合计全部由 XML 模板完成，Java 只构造销售数据。
- */
 public interface Style0076StoreSalesAnalysisService {
 
-    /** 导出：门店销售自助分析报表。 */
     void exportStoreSalesAnalysis(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的门店销售自助分析报表。 */
     List<JQuickRow> importStoreSalesAnalysis(@Param("field") String field, @Param("value") String value);
 }

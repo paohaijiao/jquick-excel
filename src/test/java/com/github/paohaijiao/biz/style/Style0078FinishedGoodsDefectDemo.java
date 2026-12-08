@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 78：成品出厂检验缺陷统计表（质检缺陷类，🟢 纯 XML）。
- *
- * <p>业务：按检验批次登记抽检数量与缺陷数量，逐行算「缺陷率 = 缺陷数量 / 抽检数量」，
- * 末尾一行汇总总抽检量、总缺陷量与整体缺陷率；缺陷率超标的批次标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0078_style_finished-goods-defect.xml}：
- * FORMULAS 求逐行缺陷率、SUM 求各列合计与整体缺陷率，STYLE 给合计行高亮、给超标批次标红；
- * Java 只构造检验数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0078FinishedGoodsDefectDemo {
 
     private static final String XML = "jquick/biz/style/0078_style_finished-goods-defect.xml";
 
-    /** 导出：纯 XML 完成逐行缺陷率、合计、整体缺陷率与超标标红。 */
     @Test
     public void exportFinishedGoodsDefect() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -116,12 +103,11 @@ public class Style0078FinishedGoodsDefectDemo {
             Assert.assertTrue("超标缺陷率应加粗", overStyle.getFont().getBold());
             Assert.assertEquals("超标缺陷率应标红", (int) IndexedColors.RED.getIndex(), (int) overStyle.getFont().getColor());
 
-            System.out.println("【场景78】成品出厂检验缺陷统计表导出: " + out.getAbsolutePath()
+            System.out.println("成品出厂检验缺陷统计表导出: " + out.getAbsolutePath()
                     + "，整体缺陷率 " + evaluator.evaluate(e8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的成品出厂检验缺陷统计表（先重算公式）。 */
     @Test
     public void importFinishedGoodsDefect() throws Exception {
         File src = BizKit.outFile("style", "0078_style_finished-goods-defect.xlsx");
@@ -135,7 +121,7 @@ public class Style0078FinishedGoodsDefectDemo {
             Style0078FinishedGoodsDefectService service = factory.createApi(Style0078FinishedGoodsDefectService.class);
             List<JQuickRow> rows = service.importFinishedGoodsDefect("field", "value");
 
-            System.out.println("【场景78】成品出厂检验缺陷统计表导入解析: " + rows.size() + " 行");
+            System.out.println("成品出厂检验缺陷统计表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    型号=" + r.get("productModel") + ", 批次=" + r.get("inspectionBatch")
                         + ", 抽检数量=" + r.get("inspectionQuantity") + ", 缺陷数量=" + r.get("defectQuantity")
@@ -147,7 +133,6 @@ public class Style0078FinishedGoodsDefectDemo {
         }
     }
 
-    /** 构造一个检验批次（a=型号，b=批次，c=抽检数量，d=缺陷数量，e 留空，f=判定，g=检验员）。 */
     private static JQuickRow batch(String model, String batchNo, double inspectionQuantity,
                                    double defectQuantity, String verdict, String inspector) {
         JQuickRow row = new JQuickRow();

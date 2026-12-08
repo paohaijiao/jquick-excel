@@ -41,22 +41,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 20：进项发票台账（费用票据类，🟢 纯 XML）。
- *
- * <p>业务：采购取得的进项增值税发票登记，逐行算「税额 = 不含税金额 × 税率」与「价税合计 = 不含税金额 + 税额」，
- * 末尾一行汇总不含税金额、税额与价税合计。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/formulas/0020_formulas_input-vat-invoice-ledger.xml}：
- * FORMULAS 做逐行乘加与合计行汇总，STYLE 给合计行高亮。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0020InputVatInvoiceLedgerDemo {
 
     private static final String XML = "jquick/biz/formulas/0020_formulas_input-vat-invoice-ledger.xml";
 
-    /** 导出：纯 XML 完成税额、价税合计与合计行汇总。 */
     @Test
     public void exportInputVatInvoice() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -108,12 +96,11 @@ public class Formulas0020InputVatInvoiceLedgerDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(7).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景20】进项发票台账导出: " + out.getAbsolutePath()
+            System.out.println("进项发票台账导出: " + out.getAbsolutePath()
                     + "，合计税额 " + evaluator.evaluate(f8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的进项发票台账（先重算公式）。 */
     @Test
     public void importInputVatInvoice() throws Exception {
         File src = BizKit.outFile("formulas", "0020_formulas_input-vat-invoice-ledger.xlsx");
@@ -127,7 +114,7 @@ public class Formulas0020InputVatInvoiceLedgerDemo {
             Formulas0020InputVatInvoiceLedgerService service = factory.createApi(Formulas0020InputVatInvoiceLedgerService.class);
             List<JQuickRow> rows = service.importInputVatInvoice("field", "value");
 
-            System.out.println("【场景20】进项发票台账导入解析: " + rows.size() + " 行");
+            System.out.println("进项发票台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    发票号=" + r.get("invoiceNo") + ", 供应商=" + r.get("supplier")
                         + ", 不含税=" + r.get("amount") + ", 税额=" + r.get("taxAmount") + ", 价税合计=" + r.get("totalAmount"));
@@ -137,7 +124,6 @@ public class Formulas0020InputVatInvoiceLedgerDemo {
         }
     }
 
-    /** 构造一条进项发票明细（a=发票号，b=开票日期，c=供应商，d=不含税金额，e=税率）。 */
     private static JQuickRow invoice(String no, Date invoiceDate, String supplier, double amount, double rate) {
         JQuickRow row = new JQuickRow();
         row.put("a", no);
@@ -150,7 +136,6 @@ public class Formulas0020InputVatInvoiceLedgerDemo {
         return row;
     }
 
-    /** 构造一个「年-月-日」日期（月份从 1 开始）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

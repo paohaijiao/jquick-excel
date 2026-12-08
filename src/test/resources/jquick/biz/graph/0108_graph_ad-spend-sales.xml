@@ -1,16 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ================== 场景 108：广告投产分析（🟢 纯 XML + SCATTER 散点图） ==================
-  业务：各门店广告投入与销售额，行末算投产比（销售额 / 广告投入），末行汇总；配散点图看投放与产出的关系。
-
-  本场景统计逻辑全部写在 XML（🟢 无 Java 计算）：
-    * FORMAT  ：金额千分位 2 位小数、投产比 2 位小数
-    * FORMULAS：行末投产比 C/B、末行汇总与整体投产比
-    * STYLE   ：合计行加粗 + 浅黄高亮
-    * GRAPH   ：散点图（SCATTER），图表数据落在独立的「广告投产散点图」sheet
--->
 <excels namespace="com.github.paohaijiao.biz.graph.Graph0108AdSpendSalesService">
 
     <!-- 导出：广告投产分析 -->

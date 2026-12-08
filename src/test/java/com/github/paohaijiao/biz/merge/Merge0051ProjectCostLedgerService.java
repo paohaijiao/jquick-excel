@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 51：项目成本归集台账（台账汇总类，🟡 少量 Java 预处理）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/merge/0051_merge_project-cost-ledger.xml} 一一对应。
- * Java 只做分组与占位行插入，成本小计 / 合计与样式由 XML 模板的 FORMULAS / STYLE / MERGE 完成。
- */
 public interface Merge0051ProjectCostLedgerService {
 
-    /** 导出：项目成本归集台账。 */
     void exportProjectCostLedger(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的项目成本归集台账。 */
     List<JQuickRow> importProjectCostLedger(@Param("field") String field, @Param("value") String value);
 }

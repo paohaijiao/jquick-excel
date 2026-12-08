@@ -20,18 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 106：部门费用对比（🟢 纯 XML + BAR3D 三维条形图）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/graph/0106_graph_department-cost-compare.xml} 中的
- * {@code <excel name=...>} 一一对应。预实差异与末行汇总由模板 FORMULAS 计算，
- * 三维条形图由模板 GRAPH 声明，Java 仅负责构造模拟数据。
- */
 public interface Graph0106DepartmentCostCompareService {
 
-    /** 导出：部门费用对比（预算 / 实际 / 差异 + 三维条形图）。 */
     void exportDepartmentCostCompare(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的部门费用对比，按表头映射回字段。 */
     List<JQuickRow> importDepartmentCostCompare(@Param("field") String field, @Param("value") String value);
 }

@@ -42,22 +42,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 74：会议费用报销明细表（费用票据类，🟢 纯 XML）。
- *
- * <p>业务：按会议登记场地费 / 餐饮费 / 住宿费，逐行算「合计金额 = 场地费 + 餐饮费 + 住宿费」，
- * 末尾一行汇总各项费用与合计；费用最高的会议标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/formulas/0074_formulas_meeting-expense-detail.xml}：
- * FORMULAS 求逐行合计与各列汇总，STYLE 给合计行高亮、给最高费用会议标红；Java 只构造报销数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0074MeetingExpenseDetailDemo {
 
     private static final String XML = "jquick/biz/formulas/0074_formulas_meeting-expense-detail.xml";
 
-    /** 导出：纯 XML 完成合计金额、各列汇总与最高费用标红。 */
     @Test
     public void exportMeetingExpenseDetail() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -112,12 +100,11 @@ public class Formulas0074MeetingExpenseDetailDemo {
             Assert.assertTrue("最高费用合计应加粗", highStyle.getFont().getBold());
             Assert.assertEquals("最高费用合计应标红", (int) IndexedColors.RED.getIndex(), (int) highStyle.getFont().getColor());
 
-            System.out.println("【场景74】会议费用报销明细表导出: " + out.getAbsolutePath()
+            System.out.println("会议费用报销明细表导出: " + out.getAbsolutePath()
                     + "，费用合计 " + evaluator.evaluate(f7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的会议费用报销明细表（先重算公式）。 */
     @Test
     public void importMeetingExpenseDetail() throws Exception {
         File src = BizKit.outFile("formulas", "0074_formulas_meeting-expense-detail.xlsx");
@@ -131,7 +118,7 @@ public class Formulas0074MeetingExpenseDetailDemo {
             Formulas0074MeetingExpenseDetailService service = factory.createApi(Formulas0074MeetingExpenseDetailService.class);
             List<JQuickRow> rows = service.importMeetingExpenseDetail("field", "value");
 
-            System.out.println("【场景74】会议费用报销明细表导入解析: " + rows.size() + " 行");
+            System.out.println("会议费用报销明细表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    会议=" + r.get("meetingName") + ", 日期=" + r.get("meetingDate")
                         + ", 场地费=" + r.get("venueFee") + ", 餐饮费=" + r.get("cateringFee")
@@ -143,7 +130,6 @@ public class Formulas0074MeetingExpenseDetailDemo {
         }
     }
 
-    /** 构造一场会议报销（a=会议名称，b=日期，c=场地费，d=餐饮费，e=住宿费，f=合计金额，g=审批状态）。 */
     private static JQuickRow meeting(String meetingName, Date meetingDate, double venueFee,
                                      double cateringFee, double accommodationFee, String approvalStatus) {
         JQuickRow row = new JQuickRow();
@@ -157,7 +143,6 @@ public class Formulas0074MeetingExpenseDetailDemo {
         return row;
     }
 
-    /** 构造日期（月份按自然月 1-12 传入）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

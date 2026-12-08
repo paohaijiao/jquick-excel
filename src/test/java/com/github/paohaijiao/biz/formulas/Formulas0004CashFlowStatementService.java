@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 4：现金流量表导出（🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0004_formulas_cash-flow-statement.xml} 一一对应。
- * 净额 = 流入 - 流出、合计行汇总均由模板 FORMULAS 计算。
- */
 public interface Formulas0004CashFlowStatementService {
 
-    /** 导出：现金流量表（逐行净额 = 流入 - 流出，末行合计）。 */
     void exportCashFlow(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的现金流量表。 */
     List<JQuickRow> importCashFlow(@Param("field") String field, @Param("value") String value);
 }

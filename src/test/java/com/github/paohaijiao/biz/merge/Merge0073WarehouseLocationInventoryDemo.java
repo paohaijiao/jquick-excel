@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 73：仓库库位库存明细表（库存盘点类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按仓库归集各库位的库存数量与单位成本，逐行算「库存金额 = 数量 × 单位成本」，
- * 每个仓库后跟一行小计，末尾一行给出全部仓库合计；仓库名称列纵向合并成一个区块。
- *
- * <p>🟡 标记含义：Java 只负责「按仓库分组、插入小计 / 合计占位行、确定合并范围」，
- * 逐行金额与小计 / 合计由 {@code jquick/biz/merge/0073_merge_warehouse-location-inventory.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0073WarehouseLocationInventoryDemo {
 
     private static final String XML = "jquick/biz/merge/0073_merge_warehouse-location-inventory.xml";
 
-    /** 导出：Java 分组 + 插小计行，仓库列纵向合并，金额与小计由 XML FORMULAS 完成。 */
     @Test
     public void exportWarehouseLocationInventory() throws Exception {
         // 1. 构造扁平库存明细（Java 不做任何金额计算）
@@ -105,12 +92,11 @@ public class Merge0073WarehouseLocationInventoryDemo {
             Assert.assertTrue("一号仓 A2:A4 应合并", regions.contains(new CellRangeAddress(1, 3, 0, 0)));
             Assert.assertTrue("二号仓 A6:A7 应合并", regions.contains(new CellRangeAddress(5, 6, 0, 0)));
 
-            System.out.println("【场景73】仓库库位库存明细表导出: " + out.getAbsolutePath()
+            System.out.println("仓库库位库存明细表导出: " + out.getAbsolutePath()
                     + "，库存金额合计 " + evaluator.evaluate(f9).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的库存明细表（先重算公式）。 */
     @Test
     public void importWarehouseLocationInventory() throws Exception {
         File src = BizKit.outFile("merge", "0073_merge_warehouse-location-inventory.xlsx");
@@ -124,7 +110,7 @@ public class Merge0073WarehouseLocationInventoryDemo {
             Merge0073WarehouseLocationInventoryService service = factory.createApi(Merge0073WarehouseLocationInventoryService.class);
             List<JQuickRow> rows = service.importWarehouseLocationInventory("field", "value");
 
-            System.out.println("【场景73】仓库库位库存明细表导入解析: " + rows.size() + " 行");
+            System.out.println("仓库库位库存明细表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    仓库=" + r.get("warehouse") + ", 库位=" + r.get("location")
                         + ", 物料=" + r.get("materialName") + ", 数量=" + r.get("stockQty")
@@ -135,7 +121,6 @@ public class Merge0073WarehouseLocationInventoryDemo {
         }
     }
 
-    /** 按仓库分组，仓库切换处插入小计行，末尾追加合计行（不做金额计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -161,7 +146,6 @@ public class Merge0073WarehouseLocationInventoryDemo {
         return out;
     }
 
-    /** 小计占位行：只写仓库与小计文字，金额留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String warehouse) {
         JQuickRow row = new JQuickRow();
         row.put("a", warehouse);
@@ -173,7 +157,6 @@ public class Merge0073WarehouseLocationInventoryDemo {
         return row;
     }
 
-    /** 构造一条库位库存（a=仓库，b=库位，c=物料名称，d=库存数量，e=单位成本，f 留空由 FORMULAS 计算）。 */
     private static JQuickRow line(String warehouse, String location, String materialName,
                                   int stockQty, double unitCost) {
         JQuickRow row = new JQuickRow();

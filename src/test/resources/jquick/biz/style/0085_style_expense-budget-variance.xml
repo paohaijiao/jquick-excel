@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 85：月度费用预算执行偏差对比表（数据对比差异类，🟢 纯 XML） ====================
-  业务：逐费用项目对比预算与实际支出，算「偏差金额 = 预算 - 实际」与「偏差率 = 偏差 / 预算」，
-        末尾一行汇总预算、实际与总偏差；超支最大的项目标红。
-
-  🟢 标记含义：逐行偏差与偏差率、合计全部写在 XML 中 ——
-        FORMULAS 用 B-C 求偏差、D/B 求偏差率、SUM 求合计、合计行再相减，
-        STYLE 给合计行高亮、给超支最大的项目标红，Java 只负责构造费用数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 个费用项目（第 2 个「差旅费」超支最大，Excel 第 3 行）
-      第7行     合计
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0085ExpenseBudgetVarianceService">
 
     <!-- 导出：月度费用预算执行偏差对比表 -->

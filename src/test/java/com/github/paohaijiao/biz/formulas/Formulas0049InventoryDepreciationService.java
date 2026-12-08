@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 49：存货跌价准备计提表（台账汇总类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0049_formulas_inventory-depreciation.xml} 一一对应。
- * 账面成本、跌价准备、合计与样式全部由 XML 模板完成，Java 只提供原始存货数据。
- */
 public interface Formulas0049InventoryDepreciationService {
 
-    /** 导出：存货跌价准备计提表。 */
     void exportInventoryDepreciation(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的存货跌价准备计提表。 */
     List<JQuickRow> importInventoryDepreciation(@Param("field") String field, @Param("value") String value);
 }

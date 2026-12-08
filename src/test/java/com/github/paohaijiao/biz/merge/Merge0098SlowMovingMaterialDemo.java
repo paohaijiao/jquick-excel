@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 98：呆滞物料统计表（库存盘点类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按「仓库 → 物料」归集呆滞物料，逐行算「呆滞金额 = 库存数量 × 单价」；
- * 每个仓库后跟一行小计，末尾一行给出全仓合计；仓库列纵向合并成一个区块。
- *
- * <p>🟡 标记含义：Java 只负责「按仓库分组、插入小计 / 合计占位行、确定合并范围」，
- * 逐行呆滞金额与分段小计 / 合计由 {@code jquick/biz/merge/0098_merge_slow-moving-material.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0098SlowMovingMaterialDemo {
 
     private static final String XML = "jquick/biz/merge/0098_merge_slow-moving-material.xml";
 
-    /** 导出：Java 分组 + 插小计行，仓库列纵向合并，呆滞金额由 XML FORMULAS 完成。 */
     @Test
     public void exportSlowMovingMaterial() throws Exception {
         // 1. 构造扁平呆滞物料明细（Java 不做任何金额计算）
@@ -106,12 +93,11 @@ public class Merge0098SlowMovingMaterialDemo {
             Assert.assertTrue("一号仓 A2:A4 应合并", regions.contains(new CellRangeAddress(1, 3, 0, 0)));
             Assert.assertTrue("二号仓 A6:A7 应合并", regions.contains(new CellRangeAddress(5, 6, 0, 0)));
 
-            System.out.println("【场景98】呆滞物料统计表导出: " + out.getAbsolutePath()
+            System.out.println("呆滞物料统计表导出: " + out.getAbsolutePath()
                     + "，合计呆滞金额 " + evaluator.evaluate(f9).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的呆滞物料统计表（先重算公式）。 */
     @Test
     public void importSlowMovingMaterial() throws Exception {
         File src = BizKit.outFile("merge", "0098_merge_slow-moving-material.xlsx");
@@ -125,7 +111,7 @@ public class Merge0098SlowMovingMaterialDemo {
             Merge0098SlowMovingMaterialService service = factory.createApi(Merge0098SlowMovingMaterialService.class);
             List<JQuickRow> rows = service.importSlowMovingMaterial("field", "value");
 
-            System.out.println("【场景98】呆滞物料统计表导入解析: " + rows.size() + " 行");
+            System.out.println("呆滞物料统计表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    仓库=" + r.get("warehouse") + ", 物料编码=" + r.get("materialCode")
                         + ", 物料名称=" + r.get("materialName") + ", 库存数量=" + r.get("stockQuantity")
@@ -137,7 +123,6 @@ public class Merge0098SlowMovingMaterialDemo {
         }
     }
 
-    /** 按仓库分组，仓库切换处插入小计行，末尾追加合计行（不做金额计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -164,7 +149,6 @@ public class Merge0098SlowMovingMaterialDemo {
         return out;
     }
 
-    /** 小计占位行：只写仓库与小计文字，呆滞金额留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String warehouse) {
         JQuickRow row = new JQuickRow();
         row.put("a", warehouse);
@@ -177,7 +161,6 @@ public class Merge0098SlowMovingMaterialDemo {
         return row;
     }
 
-    /** 构造一项呆滞物料（a=仓库，b=编码，c=名称，d=数量，e=单价，f 留空，g=库龄天数）。 */
     private static JQuickRow line(String warehouse, String materialCode, String materialName,
                                   double stockQuantity, double unitPrice, double agingDays) {
         JQuickRow row = new JQuickRow();

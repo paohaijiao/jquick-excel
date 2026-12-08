@@ -20,18 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 103：培训考核成绩等级表（🟢 纯 XML + TRANSFORM SPI 函数）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/transform/0103_transform_training-score-grade.xml} 中的
- * {@code <excel name=...>} 一一对应。分数转等级由 SPI 函数 {@code grade} 完成，
- * 考核日期归一由 {@code dateFormat} 完成。
- */
 public interface Transform0103TrainingScoreGradeService {
 
-    /** 导出：培训考核成绩等级表（分数换算为等级）。 */
     void exportTrainingScoreGrade(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的培训考核成绩等级表，按表头映射回字段。 */
     List<JQuickRow> importTrainingScoreGrade(@Param("field") String field, @Param("value") String value);
 }

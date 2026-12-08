@@ -40,24 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 81：部门季度绩效考核汇总表（绩效考核类，🟢 纯 XML）。
- *
- * <p>业务：逐部门登记目标完成分 / 工作质量分 / 团队协作分，按权重算
- * 「综合得分 = 完成分×0.5 + 质量分×0.3 + 协作分×0.2」，末尾一行给出各项平均分与平均综合得分；
- * 综合得分最低的部门标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/formulas/0081_formulas_department-performance-review.xml}：
- * FORMULAS 用三项加权算式求综合得分、AVERAGE 求各列平均分，STYLE 给合计行高亮、给最低综合得分标红；
- * Java 只构造考核数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0081DepartmentPerformanceReviewDemo {
 
     private static final String XML = "jquick/biz/formulas/0081_formulas_department-performance-review.xml";
 
-    /** 导出：纯 XML 完成加权综合得分、平均分与最低分标红。 */
     @Test
     public void exportDepartmentPerformanceReview() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -112,12 +98,11 @@ public class Formulas0081DepartmentPerformanceReviewDemo {
             Assert.assertTrue("最低综合得分应加粗", lowStyle.getFont().getBold());
             Assert.assertEquals("最低综合得分应标红", (int) IndexedColors.RED.getIndex(), (int) lowStyle.getFont().getColor());
 
-            System.out.println("【场景81】部门季度绩效考核汇总表导出: " + out.getAbsolutePath()
+            System.out.println("部门季度绩效考核汇总表导出: " + out.getAbsolutePath()
                     + "，平均综合得分 " + evaluator.evaluate(f7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的部门季度绩效考核汇总表（先重算公式）。 */
     @Test
     public void importDepartmentPerformanceReview() throws Exception {
         File src = BizKit.outFile("formulas", "0081_formulas_department-performance-review.xlsx");
@@ -131,7 +116,7 @@ public class Formulas0081DepartmentPerformanceReviewDemo {
             Formulas0081DepartmentPerformanceReviewService service = factory.createApi(Formulas0081DepartmentPerformanceReviewService.class);
             List<JQuickRow> rows = service.importDepartmentPerformanceReview("field", "value");
 
-            System.out.println("【场景81】部门季度绩效考核汇总表导入解析: " + rows.size() + " 行");
+            System.out.println("部门季度绩效考核汇总表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    部门=" + r.get("department") + ", 负责人=" + r.get("reviewer")
                         + ", 目标完成分=" + r.get("goalScore") + ", 工作质量分=" + r.get("qualityScore")
@@ -143,7 +128,6 @@ public class Formulas0081DepartmentPerformanceReviewDemo {
         }
     }
 
-    /** 构造一个部门（a=部门，b=负责人，c/d/e=三项得分，f 留空，g=考核等级）。 */
     private static JQuickRow dept(String department, String reviewer, double goalScore,
                                   double qualityScore, double teamScore, String grade) {
         JQuickRow row = new JQuickRow();

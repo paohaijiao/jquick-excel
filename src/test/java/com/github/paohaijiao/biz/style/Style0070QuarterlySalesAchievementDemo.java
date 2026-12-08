@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 70：季度销售目标达成对比表（数据对比差异类，🟢 纯 XML）。
- *
- * <p>业务：按区域登记季度销售目标与实际销售额，逐行算「目标差额 = 实际 - 目标」与
- * 「达成率 = 实际 / 目标」，末尾一行给出全区域汇总；未达标区域标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0070_style_quarterly-sales-achievement.xml}：
- * FORMULAS 求逐行差额 / 达成率与汇总，STYLE 给合计行高亮、给未达标区域标红；Java 只构造数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0070QuarterlySalesAchievementDemo {
 
     private static final String XML = "jquick/biz/style/0070_style_quarterly-sales-achievement.xml";
 
-    /** 导出：纯 XML 完成目标差额、达成率、汇总与未达标标红。 */
     @Test
     public void exportQuarterlySalesAchievement() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -109,12 +97,11 @@ public class Style0070QuarterlySalesAchievementDemo {
             Assert.assertTrue("未达标达成率应加粗", lowStyle.getFont().getBold());
             Assert.assertEquals("未达标达成率应标红", (int) IndexedColors.RED.getIndex(), (int) lowStyle.getFont().getColor());
 
-            System.out.println("【场景70】季度销售目标达成对比表导出: " + out.getAbsolutePath()
+            System.out.println("季度销售目标达成对比表导出: " + out.getAbsolutePath()
                     + "，整体达成率 " + evaluator.evaluate(sheet.getRow(6).getCell(4)).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的达成对比表（先重算公式）。 */
     @Test
     public void importQuarterlySalesAchievement() throws Exception {
         File src = BizKit.outFile("style", "0070_style_quarterly-sales-achievement.xlsx");
@@ -128,7 +115,7 @@ public class Style0070QuarterlySalesAchievementDemo {
             Style0070QuarterlySalesAchievementService service = factory.createApi(Style0070QuarterlySalesAchievementService.class);
             List<JQuickRow> rows = service.importQuarterlySalesAchievement("field", "value");
 
-            System.out.println("【场景70】季度销售目标达成对比表导入解析: " + rows.size() + " 行");
+            System.out.println("季度销售目标达成对比表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    区域=" + r.get("region") + ", 目标=" + r.get("target")
                         + ", 实际=" + r.get("actual") + ", 差额=" + r.get("difference")
@@ -139,7 +126,6 @@ public class Style0070QuarterlySalesAchievementDemo {
         }
     }
 
-    /** 构造一条区域达成（a=区域，b=季度目标，c=实际销售，d=目标差额，e=达成率，f=评级）。 */
     private static JQuickRow region(String region, double target, double actual, String rating) {
         JQuickRow row = new JQuickRow();
         row.put("a", region);

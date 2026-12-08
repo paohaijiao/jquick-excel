@@ -1,16 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 16：应收账款账龄台账（台账汇总类，🟢 纯 XML） ====================
-  业务：按客户登记应收、已收、未收余额与账龄天数，逐行算「未收余额 = 应收 - 已收」，
-        并给出各客户未收占比；末尾一行合计；账龄超长的异常单元格标红提示催收。
-
-  🟢 全部统计与样式在 XML：
-    FORMAT  ：金额千分位两位小数，账龄取整，未收占比两位小数百分比
-    FORMULAS：逐行未收余额（相减）、占比 = 单行未收 / 未收合计（D7）；合计行用 SUM 汇总
-    STYLE   ：合计行加粗浅黄高亮；账龄与未收余额异常的客户（第6行）字体标红加粗
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0016ArAgingLedgerService">
 
     <!-- 导出：应收账款账龄台账 -->

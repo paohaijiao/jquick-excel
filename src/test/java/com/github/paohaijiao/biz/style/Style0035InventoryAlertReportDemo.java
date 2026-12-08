@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 35：库存预警报表（库存盘点类，🟢 纯 XML）。
- *
- * <p>业务：按物料比对当前库存与安全库存，逐行算「库存差额 = 当前库存 - 安全库存」，
- * 差额为负即触达预警线，末尾一行汇总两列库存数量并给出总差额。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0035_style_inventory-alert-report.xml}：
- * FORMULAS 做逐行相减与合计行汇总，STYLE 给合计行高亮、给低于安全库存的差额标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0035InventoryAlertReportDemo {
 
     private static final String XML = "jquick/biz/style/0035_style_inventory-alert-report.xml";
 
-    /** 导出：纯 XML 完成逐行差额、合计汇总与预警标红。 */
     @Test
     public void exportInventoryAlert() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -110,12 +98,11 @@ public class Style0035InventoryAlertReportDemo {
             Assert.assertEquals("低于安全库存应标红", (int) IndexedColors.RED.getIndex(),
                     (int) ((XSSFCellStyle) sheet.getRow(4).getCell(5).getCellStyle()).getFont().getColor());
 
-            System.out.println("【场景35】库存预警报表导出: " + out.getAbsolutePath()
+            System.out.println("库存预警报表导出: " + out.getAbsolutePath()
                     + "，库存差额合计 " + evaluator.evaluate(f7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的库存预警报表（先重算公式）。 */
     @Test
     public void importInventoryAlert() throws Exception {
         File src = BizKit.outFile("style", "0035_style_inventory-alert-report.xlsx");
@@ -129,7 +116,7 @@ public class Style0035InventoryAlertReportDemo {
             Style0035InventoryAlertReportService service = factory.createApi(Style0035InventoryAlertReportService.class);
             List<JQuickRow> rows = service.importInventoryAlert("field", "value");
 
-            System.out.println("【场景35】库存预警报表导入解析: " + rows.size() + " 行");
+            System.out.println("库存预警报表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    物料=" + r.get("materialName") + ", 当前库存=" + r.get("currentStock")
                         + ", 安全库存=" + r.get("safetyStock") + ", 差额=" + r.get("stockDiff") + ", 状态=" + r.get("alertStatus"));
@@ -139,7 +126,6 @@ public class Style0035InventoryAlertReportDemo {
         }
     }
 
-    /** 构造一条物料行（a=编码，b=名称，c=仓库，d=当前库存，e=安全库存，g=预警状态）。 */
     private static JQuickRow item(String code, String name, String warehouse, double current, double safety, String status) {
         JQuickRow row = new JQuickRow();
         row.put("a", code);

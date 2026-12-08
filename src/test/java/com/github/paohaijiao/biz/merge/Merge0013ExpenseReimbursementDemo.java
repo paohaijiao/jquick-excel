@@ -40,24 +40,10 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 13：费用报销单（🟢 纯 XML 无代码）。
- *
- * <p>业务：报销明细逐行「金额 - 自付金额 = 可报销金额」，末尾一行合计。
- * 统计与版式全部写在 {@code jquick/biz/merge/0013_merge_expense-reimbursement.xml}：
- * <ul>
- *   <li>FORMULAS：行内 {@code C2-D2}，合计行 {@code SUM} 汇总三列金额；</li>
- *   <li>FORMAT：发生日期 {@code yyyy-MM-dd}，金额列 {@code #,##0.00}；</li>
- *   <li>STYLE：合计行加粗高亮；MERGE：合计行 {@code A5:B5} 横向合并。</li>
- * </ul>
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0013ExpenseReimbursementDemo {
 
     private static final String XML = "jquick/biz/merge/0013_merge_expense-reimbursement.xml";
 
-    /** 导出：3 条报销明细 + 1 行合计，回读校验公式、合计行样式与横向合并。 */
     @Test
     public void exportExpenseReimbursement() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -95,11 +81,10 @@ public class Merge0013ExpenseReimbursementDemo {
             // 日期格式化
             Assert.assertEquals("yyyy-MM-dd", sheet.getRow(1).getCell(1).getCellStyle().getDataFormatString());
 
-            System.out.println("【场景13】费用报销单导出: " + out.getAbsolutePath() + "，合并区块 " + sheet.getMergedRegions());
+            System.out.println("费用报销单导出: " + out.getAbsolutePath() + "，合并区块 " + sheet.getMergedRegions());
         }
     }
 
-    /** 导入解析：读取导出的费用报销单（先重算公式），打印每行字段。 */
     @Test
     public void importExpenseReimbursement() throws Exception {
         File src = BizKit.outFile("merge", "0013_merge_expense-reimbursement.xlsx");
@@ -113,7 +98,7 @@ public class Merge0013ExpenseReimbursementDemo {
             Merge0013ExpenseReimbursementService service = factory.createApi(Merge0013ExpenseReimbursementService.class);
             List<JQuickRow> rows = service.importExpenseReimbursement("field", "value");
 
-            System.out.println("【场景13】费用报销单导入解析: " + rows.size() + " 行");
+            System.out.println("费用报销单导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    费用类型=" + r.get("category") + ", 日期=" + r.get("expenseDate")
                         + ", 金额=" + r.get("amount") + ", 自付=" + r.get("selfPaid") + ", 可报销=" + r.get("reimbursable"));
@@ -122,7 +107,6 @@ public class Merge0013ExpenseReimbursementDemo {
         }
     }
 
-    /** 构造一条报销明细（e=可报销金额由 FORMULAS 计算，占位保列）。 */
     private static JQuickRow detail(String category, String date, double amount, double selfPaid) throws Exception {
         JQuickRow row = new JQuickRow();
         row.put("a", category);
@@ -133,7 +117,6 @@ public class Merge0013ExpenseReimbursementDemo {
         return row;
     }
 
-    /** 合计行：只写「合计」文字，其余列以空值占位（必须补齐全部映射列）。 */
     private static JQuickRow totalRow() {
         JQuickRow row = new JQuickRow();
         row.put("a", "合计");

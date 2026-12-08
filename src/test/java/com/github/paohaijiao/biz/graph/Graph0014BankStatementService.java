@@ -20,18 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 14：银行流水对账单（🟢 纯 XML + GRAPH 折线图）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/graph/0014_graph_bank-statement.xml} 中的
- * {@code <excel name=...>} 一一对应。滚动余额与合计由模板 FORMULAS 计算，
- * 余额趋势折线图由模板 GRAPH 声明，Java 仅负责构造模拟数据。
- */
 public interface Graph0014BankStatementService {
 
-    /** 导出：银行流水对账单（逐笔滚动余额 + 合计 + 余额趋势折线图）。 */
     void exportBankStatement(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的银行流水对账单，按表头映射回字段。 */
     List<JQuickRow> importBankStatement(@Param("field") String field, @Param("value") String value);
 }

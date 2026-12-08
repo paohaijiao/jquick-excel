@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 40：销售提成计算表（绩效考核类，🟢 纯 XML）。
- *
- * <p>业务：按销售员核算目标达成情况，逐行算「达成率 = 实际销售额 / 销售目标」与
- * 「提成金额 = 实际销售额 × 提成比例」，未达成目标的销售员达成率标红，末尾一行给出整体达成率。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0040_style_sales-commission.xml}：
- * FORMULAS 做逐行除法与乘法、合计行汇总，STYLE 给合计行高亮、给未达成销售员的达成率标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0040SalesCommissionDemo {
 
     private static final String XML = "jquick/biz/style/0040_style_sales-commission.xml";
 
-    /** 导出：纯 XML 完成达成率、提成、合计汇总与未达成标红。 */
     @Test
     public void exportSalesCommission() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -112,12 +100,11 @@ public class Style0040SalesCommissionDemo {
             Assert.assertEquals("未达成销售员应标红", (int) IndexedColors.RED.getIndex(),
                     (int) ((XSSFCellStyle) e3.getCellStyle()).getFont().getColor());
 
-            System.out.println("【场景40】销售提成计算表导出: " + out.getAbsolutePath()
+            System.out.println("销售提成计算表导出: " + out.getAbsolutePath()
                     + "，提成金额合计 " + evaluator.evaluate(g7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的销售提成计算表（先重算公式）。 */
     @Test
     public void importSalesCommission() throws Exception {
         File src = BizKit.outFile("style", "0040_style_sales-commission.xlsx");
@@ -131,7 +118,7 @@ public class Style0040SalesCommissionDemo {
             Style0040SalesCommissionService service = factory.createApi(Style0040SalesCommissionService.class);
             List<JQuickRow> rows = service.importSalesCommission("field", "value");
 
-            System.out.println("【场景40】销售提成计算表导入解析: " + rows.size() + " 行");
+            System.out.println("销售提成计算表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    销售员=" + r.get("salesman") + ", 区域=" + r.get("region")
                         + ", 目标=" + r.get("target") + ", 实际=" + r.get("actualSales")
@@ -142,7 +129,6 @@ public class Style0040SalesCommissionDemo {
         }
     }
 
-    /** 构造一名销售员行（a=销售员，b=区域，c=目标，d=实际，f=提成比例，e/g 留空）。 */
     private static JQuickRow salesman(String name, String region, double target, double actualSales, double commissionRate) {
         JQuickRow row = new JQuickRow();
         row.put("a", name);

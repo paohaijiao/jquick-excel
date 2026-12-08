@@ -40,24 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 75：研发项目里程碑进度表（计划排期类，🟢 纯 XML）。
- *
- * <p>业务：逐行登记里程碑的计划工时与实际工时，算「偏差工时 = 计划 - 实际」与
- * 「工时达成率 = 计划 / 实际」，末尾一行汇总总计划工时、总实际工时、总偏差与整体达成率；
- * 达成率最低的里程碑标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0075_style_project-milestone-progress.xml}：
- * FORMULAS 求逐行偏差与达成率、SUM 求合计，STYLE 给合计行高亮、给最低达成率标红；
- * Java 只构造进度数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0075ProjectMilestoneProgressDemo {
 
     private static final String XML = "jquick/biz/style/0075_style_project-milestone-progress.xml";
 
-    /** 导出：纯 XML 完成偏差工时、达成率、合计与最低达成率标红。 */
     @Test
     public void exportProjectMilestoneProgress() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -116,12 +102,11 @@ public class Style0075ProjectMilestoneProgressDemo {
             Assert.assertTrue("最低达成率应加粗", lowStyle.getFont().getBold());
             Assert.assertEquals("最低达成率应标红", (int) IndexedColors.RED.getIndex(), (int) lowStyle.getFont().getColor());
 
-            System.out.println("【场景75】研发项目里程碑进度表导出: " + out.getAbsolutePath()
+            System.out.println("研发项目里程碑进度表导出: " + out.getAbsolutePath()
                     + "，总偏差工时 " + evaluator.evaluate(e7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的研发项目里程碑进度表（先重算公式）。 */
     @Test
     public void importProjectMilestoneProgress() throws Exception {
         File src = BizKit.outFile("style", "0075_style_project-milestone-progress.xlsx");
@@ -135,7 +120,7 @@ public class Style0075ProjectMilestoneProgressDemo {
             Style0075ProjectMilestoneProgressService service = factory.createApi(Style0075ProjectMilestoneProgressService.class);
             List<JQuickRow> rows = service.importProjectMilestoneProgress("field", "value");
 
-            System.out.println("【场景75】研发项目里程碑进度表导入解析: " + rows.size() + " 行");
+            System.out.println("研发项目里程碑进度表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    里程碑=" + r.get("milestone") + ", 负责人=" + r.get("owner")
                         + ", 计划工时=" + r.get("plannedHours") + ", 实际工时=" + r.get("actualHours")
@@ -147,7 +132,6 @@ public class Style0075ProjectMilestoneProgressDemo {
         }
     }
 
-    /** 构造一个里程碑（a=阶段，b=负责人，c=计划工时，d=实际工时，e/f 留空，g=状态）。 */
     private static JQuickRow milestone(String stage, String owner, double plannedHours,
                                        double actualHours, String status) {
         JQuickRow row = new JQuickRow();

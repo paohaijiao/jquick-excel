@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 38：产品质量成本分析表（质检缺陷类，🟢 纯 XML）。
- *
- * <p>业务：按产品统计检验结果，逐行算「不良率 = 不良数量 / 检验数量」与
- * 「质量成本 = 不良数量 × 单件返工成本」，不良率超标的产品标红预警，末尾一行给出整体不良率。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0038_style_product-quality-cost.xml}：
- * FORMULAS 做逐行除法与乘法、合计行汇总，STYLE 给合计行高亮、给超标产品的不良率标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0038ProductQualityCostDemo {
 
     private static final String XML = "jquick/biz/style/0038_style_product-quality-cost.xml";
 
-    /** 导出：纯 XML 完成不良率、质量成本、合计汇总与超标标红。 */
     @Test
     public void exportProductQualityCost() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -112,12 +100,11 @@ public class Style0038ProductQualityCostDemo {
             Assert.assertEquals("超标产品应标红", (int) IndexedColors.RED.getIndex(),
                     (int) ((XSSFCellStyle) d3.getCellStyle()).getFont().getColor());
 
-            System.out.println("【场景38】产品质量成本分析表导出: " + out.getAbsolutePath()
+            System.out.println("产品质量成本分析表导出: " + out.getAbsolutePath()
                     + "，质量成本合计 " + evaluator.evaluate(f7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的产品质量成本分析表（先重算公式）。 */
     @Test
     public void importProductQualityCost() throws Exception {
         File src = BizKit.outFile("style", "0038_style_product-quality-cost.xlsx");
@@ -131,7 +118,7 @@ public class Style0038ProductQualityCostDemo {
             Style0038ProductQualityCostService service = factory.createApi(Style0038ProductQualityCostService.class);
             List<JQuickRow> rows = service.importProductQualityCost("field", "value");
 
-            System.out.println("【场景38】产品质量成本分析表导入解析: " + rows.size() + " 行");
+            System.out.println("产品质量成本分析表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    产品=" + r.get("product") + ", 检验=" + r.get("inspectQty")
                         + ", 不良=" + r.get("defectQty") + ", 不良率=" + r.get("defectRate")
@@ -142,7 +129,6 @@ public class Style0038ProductQualityCostDemo {
         }
     }
 
-    /** 构造一个产品行（a=产品名称，b=检验数量，c=不良数量，e=单件返工成本，g=控制状态）。 */
     private static JQuickRow product(String name, double inspectQty, double defectQty, double reworkUnitCost, String status) {
         JQuickRow row = new JQuickRow();
         row.put("a", name);

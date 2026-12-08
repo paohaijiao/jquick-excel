@@ -1,16 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 19：预算与实际差异分析（数据对比差异类，🟢 纯 XML） ====================
-  业务：按费用科目对比预算与实际，逐行算「差异 = 实际 - 预算」与「差异率 = 差异 / 预算」，
-        末尾一行合计；结论为「超支」的科目结论单元格标红提示。
-
-  🟢 全部统计与样式在 XML：
-    FORMAT  ：金额千分位两位小数，差异率两位小数百分比
-    FORMULAS：逐行差异（相减）、差异率（相除）；合计行用 SUM 汇总预算与实际，差异与差异率引用合计单元格
-    STYLE   ：合计行加粗浅黄高亮；超支科目（市场推广 / 差旅费用 / 招待费用）结论单元格标红加粗
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0019BudgetVarianceService">
 
     <!-- 导出：预算与实际差异分析 -->

@@ -41,24 +41,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 39：部门预算执行台账（台账汇总类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按部门归集各费用科目的年度预算与实际支出，逐行算「预算余额 = 预算 - 实际」与
- * 「执行率 = 实际 / 预算」，每个部门后跟一行小计，末尾一行给出全公司合计；
- * 部门名称列纵向合并成一个区块，超支科目的执行率标红。
- *
- * <p>🟡 标记含义：Java 只负责「按部门分组、插入小计 / 合计占位行、确定合并范围」，
- * 逐行减法与除法、小计 / 合计由 {@code jquick/biz/merge/0039_merge_department-budget-ledger.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0039DepartmentBudgetLedgerDemo {
 
     private static final String XML = "jquick/biz/merge/0039_merge_department-budget-ledger.xml";
 
-    /** 导出：Java 分组 + 插小计行，部门列纵向合并，余额 / 执行率由 XML FORMULAS 完成。 */
     @Test
     public void exportDepartmentBudget() throws Exception {
         // 1. 构造扁平预算明细（Java 不做任何金额计算）
@@ -116,12 +102,11 @@ public class Merge0039DepartmentBudgetLedgerDemo {
             Assert.assertTrue("研发部 A2:A4 应合并", regions.contains(new CellRangeAddress(1, 3, 0, 0)));
             Assert.assertTrue("市场部 A6:A8 应合并", regions.contains(new CellRangeAddress(5, 7, 0, 0)));
 
-            System.out.println("【场景39】部门预算执行台账导出: " + out.getAbsolutePath()
+            System.out.println("部门预算执行台账导出: " + out.getAbsolutePath()
                     + "，预算余额合计 " + evaluator.evaluate(e10).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的部门预算执行台账（先重算公式）。 */
     @Test
     public void importDepartmentBudget() throws Exception {
         File src = BizKit.outFile("merge", "0039_merge_department-budget-ledger.xlsx");
@@ -135,7 +120,7 @@ public class Merge0039DepartmentBudgetLedgerDemo {
             Merge0039DepartmentBudgetLedgerService service = factory.createApi(Merge0039DepartmentBudgetLedgerService.class);
             List<JQuickRow> rows = service.importDepartmentBudget("field", "value");
 
-            System.out.println("【场景39】部门预算执行台账导入解析: " + rows.size() + " 行");
+            System.out.println("部门预算执行台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    部门=" + r.get("dept") + ", 科目=" + r.get("subject")
                         + ", 预算=" + r.get("budget") + ", 实际=" + r.get("actual")
@@ -146,7 +131,6 @@ public class Merge0039DepartmentBudgetLedgerDemo {
         }
     }
 
-    /** 按部门分组，部门切换处插入小计行，末尾追加合计行（不做余额计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -172,7 +156,6 @@ public class Merge0039DepartmentBudgetLedgerDemo {
         return out;
     }
 
-    /** 小计占位行：只写部门与小计文字，余额、执行率留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String dept) {
         JQuickRow row = new JQuickRow();
         row.put("a", dept);
@@ -184,7 +167,6 @@ public class Merge0039DepartmentBudgetLedgerDemo {
         return row;
     }
 
-    /** 构造一条预算明细（a=部门，b=费用科目，c=年度预算，d=实际支出，e/f 留空）。 */
     private static JQuickRow line(String dept, String subject, double budget, double actual) {
         JQuickRow row = new JQuickRow();
         row.put("a", dept);

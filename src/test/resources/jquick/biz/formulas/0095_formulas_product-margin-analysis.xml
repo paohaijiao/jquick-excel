@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 95：产品毛利贡献分析表（其他拓展类，🟢 纯 XML） ====================
-  业务：按产品登记销售额与成本，逐行算「毛利 = 销售额 - 成本」「毛利率 = 毛利 / 销售额」
-        「贡献占比 = 毛利 / 毛利合计」，末尾一行汇总销售额、成本与毛利；毛利率最低的产品标红。
-
-  🟢 标记含义：逐行毛利 / 毛利率 / 贡献占比与合计全部写在 XML 中 ——
-        FORMULAS 用 B-C 求毛利、D/B 求毛利率、D/D7 求贡献占比、SUM 求各列合计，
-        STYLE 给合计行高亮、给毛利率最低的产品标红，Java 只负责构造数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 款产品的毛利明细（第 3 款 C产品毛利率最低，Excel 第 4 行）
-      第7行     各列合计
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0095ProductMarginAnalysisService">
 
     <!-- 导出：产品毛利贡献分析表 -->

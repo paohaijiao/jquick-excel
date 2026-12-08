@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 64：生产计划达成率表（计划排期类，🟢 纯 XML） ====================
-  业务：按生产工单登记计划数量与实际产量，逐行算「达成率 = 实际产量 / 计划数量」，
-        末尾一行给出平均达成率；未达成工单的达成率标红。
-
-  🟢 标记含义：逐行除法与平均全部写在 XML 中 ——
-        FORMULAS 用 D/C 求成交率、AVERAGE 求平均达成率，
-        STYLE 给合计行高亮、给未达成工单标红，Java 只负责构造计划排期数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 条工单明细（第 2、5 条为未达成，Excel 第 3、6 行）
-      第7行     平均达成率
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0064ProductionPlanAchievementService">
 
     <!-- 导出：生产计划达成率表 -->

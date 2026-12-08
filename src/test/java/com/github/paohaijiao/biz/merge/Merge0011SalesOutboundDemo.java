@@ -39,24 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 11：销售出库单套打（🟢 纯 XML 无代码）。
- *
- * <p>业务：一张出库单下列多行商品明细，「数量 × 单价 = 金额」，末尾一行合计。
- * 统计与版式全部写在 {@code jquick/biz/merge/0011_merge_sales-outbound.xml}：
- * <ul>
- *   <li>FORMULAS：行内 {@code C2*D2}，合计行 {@code SUM} 汇总数量与金额；</li>
- *   <li>STYLE：合计行加粗 + 浅黄高亮；</li>
- *   <li>MERGE：合计行 {@code A5:B5} 横向合并「合计」标签。</li>
- * </ul>
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0011SalesOutboundDemo {
 
     private static final String XML = "jquick/biz/merge/0011_merge_sales-outbound.xml";
 
-    /** 导出：3 条出库明细 + 1 行合计，回读校验公式、合计行样式与横向合并。 */
     @Test
     public void exportSalesOutbound() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -90,11 +76,10 @@ public class Merge0011SalesOutboundDemo {
             // 合计行 A5:B5 横向合并（0 基行 4、列 0..1）
             Assert.assertTrue("A5:B5 应合并", sheet.getMergedRegions().contains(new CellRangeAddress(4, 4, 0, 1)));
 
-            System.out.println("【场景11】销售出库单套打导出: " + out.getAbsolutePath() + "，合并区块 " + sheet.getMergedRegions());
+            System.out.println("销售出库单套打导出: " + out.getAbsolutePath() + "，合并区块 " + sheet.getMergedRegions());
         }
     }
 
-    /** 导入解析：读取导出的销售出库单（先重算公式），打印每行字段。 */
     @Test
     public void importSalesOutbound() throws Exception {
         File src = BizKit.outFile("merge", "0011_merge_sales-outbound.xlsx");
@@ -108,7 +93,7 @@ public class Merge0011SalesOutboundDemo {
             Merge0011SalesOutboundService service = factory.createApi(Merge0011SalesOutboundService.class);
             List<JQuickRow> rows = service.importSalesOutbound("field", "value");
 
-            System.out.println("【场景11】销售出库单套打导入解析: " + rows.size() + " 行");
+            System.out.println("销售出库单套打导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    单号=" + r.get("orderNo") + ", 商品=" + r.get("goods")
                         + ", 数量=" + r.get("qty") + ", 单价=" + r.get("price") + ", 金额=" + r.get("amount"));
@@ -117,7 +102,6 @@ public class Merge0011SalesOutboundDemo {
         }
     }
 
-    /** 构造一条出库明细（e=金额由 FORMULAS 计算，占位保列）。 */
     private static JQuickRow detail(String orderNo, String goods, int qty, double price) {
         JQuickRow row = new JQuickRow();
         row.put("a", orderNo);
@@ -128,7 +112,6 @@ public class Merge0011SalesOutboundDemo {
         return row;
     }
 
-    /** 合计行：只写「合计」文字，其余列以空值占位（必须补齐全部映射列）。 */
     private static JQuickRow totalRow() {
         JQuickRow row = new JQuickRow();
         row.put("a", "合计");

@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 46：电商订单发货明细（单据套打类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0046_formulas_online-order-shipment.xml} 一一对应。
- * 金额、合计行与样式高亮全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Formulas0046OnlineOrderShipmentService {
 
-    /** 导出：电商订单发货明细。 */
     void exportOnlineOrderShipment(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的电商订单发货明细。 */
     List<JQuickRow> importOnlineOrderShipment(@Param("field") String field, @Param("value") String value);
 }

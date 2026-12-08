@@ -42,22 +42,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 21：销项发票台账（费用票据类，🟢 纯 XML）。
- *
- * <p>业务：对外开具的销项增值税发票登记，逐行算「税额 = 不含税金额 × 税率」与「价税合计 = 不含税金额 + 税额」，
- * 末尾一行汇总；作废发票的开票状态单元格标红，提示不可计入当期销项。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0021_style_output-vat-invoice-ledger.xml}：
- * FORMULAS 做逐行乘加与合计行汇总，STYLE 给合计行高亮并给作废状态标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0021OutputVatInvoiceLedgerDemo {
 
     private static final String XML = "jquick/biz/style/0021_style_output-vat-invoice-ledger.xml";
 
-    /** 导出：纯 XML 完成税额、价税合计、合计行汇总与作废状态标红。 */
     @Test
     public void exportOutputVatInvoice() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -114,12 +102,11 @@ public class Style0021OutputVatInvoiceLedgerDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景21】销项发票台账导出: " + out.getAbsolutePath()
+            System.out.println("销项发票台账导出: " + out.getAbsolutePath()
                     + "，合计价税 " + evaluator.evaluate(g7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的销项发票台账（先重算公式）。 */
     @Test
     public void importOutputVatInvoice() throws Exception {
         File src = BizKit.outFile("style", "0021_style_output-vat-invoice-ledger.xlsx");
@@ -133,7 +120,7 @@ public class Style0021OutputVatInvoiceLedgerDemo {
             Style0021OutputVatInvoiceLedgerService service = factory.createApi(Style0021OutputVatInvoiceLedgerService.class);
             List<JQuickRow> rows = service.importOutputVatInvoice("field", "value");
 
-            System.out.println("【场景21】销项发票台账导入解析: " + rows.size() + " 行");
+            System.out.println("销项发票台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    发票号=" + r.get("invoiceNo") + ", 客户=" + r.get("customer")
                         + ", 不含税=" + r.get("amount") + ", 价税合计=" + r.get("totalAmount") + ", 状态=" + r.get("status"));
@@ -143,7 +130,6 @@ public class Style0021OutputVatInvoiceLedgerDemo {
         }
     }
 
-    /** 构造一条销项发票明细（a=发票号，b=开票日期，c=客户，d=不含税金额，e=税率，h=开票状态）。 */
     private static JQuickRow invoice(String no, Date invoiceDate, String customer, double amount, double rate, String status) {
         JQuickRow row = new JQuickRow();
         row.put("a", no);
@@ -157,7 +143,6 @@ public class Style0021OutputVatInvoiceLedgerDemo {
         return row;
     }
 
-    /** 构造一个「年-月-日」日期（月份从 1 开始）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

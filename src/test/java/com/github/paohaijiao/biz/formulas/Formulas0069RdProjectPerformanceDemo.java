@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 69：研发项目绩效考核评分表（绩效考核类，🟢 纯 XML）。
- *
- * <p>业务：按研发项目登记「进度达成 / 质量 / 成本控制」三项得分，逐行算加权综合得分
- * （进度 × 0.4 + 质量 × 0.35 + 成本 × 0.25），末尾一行给出平均综合得分；低分项目（综合得分最低）标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/formulas/0069_formulas_rd-project-performance.xml}：
- * FORMULAS 求加权综合得分与平均分，STYLE 给均分行高亮、给低分项目标红；Java 只构造评分数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0069RdProjectPerformanceDemo {
 
     private static final String XML = "jquick/biz/formulas/0069_formulas_rd-project-performance.xml";
 
-    /** 导出：纯 XML 完成加权综合得分、平均分与低分标红。 */
     @Test
     public void exportRdProjectPerformance() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -106,12 +94,11 @@ public class Formulas0069RdProjectPerformanceDemo {
             Assert.assertTrue("低分项目综合得分应加粗", lowStyle.getFont().getBold());
             Assert.assertEquals("低分项目综合得分应标红", (int) IndexedColors.RED.getIndex(), (int) lowStyle.getFont().getColor());
 
-            System.out.println("【场景69】研发项目绩效考核评分表导出: " + out.getAbsolutePath()
+            System.out.println("研发项目绩效考核评分表导出: " + out.getAbsolutePath()
                     + "，平均综合得分 " + evaluator.evaluate(f7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的绩效考核评分表（先重算公式）。 */
     @Test
     public void importRdProjectPerformance() throws Exception {
         File src = BizKit.outFile("formulas", "0069_formulas_rd-project-performance.xlsx");
@@ -125,7 +112,7 @@ public class Formulas0069RdProjectPerformanceDemo {
             Formulas0069RdProjectPerformanceService service = factory.createApi(Formulas0069RdProjectPerformanceService.class);
             List<JQuickRow> rows = service.importRdProjectPerformance("field", "value");
 
-            System.out.println("【场景69】研发项目绩效考核评分表导入解析: " + rows.size() + " 行");
+            System.out.println("研发项目绩效考核评分表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    项目=" + r.get("projectName") + ", 负责人=" + r.get("owner")
                         + ", 进度=" + r.get("scheduleScore") + ", 质量=" + r.get("qualityScore")
@@ -137,7 +124,6 @@ public class Formulas0069RdProjectPerformanceDemo {
         }
     }
 
-    /** 构造一条项目评分（a=项目名称，b=负责人，c=进度达成，d=质量得分，e=成本控制得分，f=综合得分，g=评级）。 */
     private static JQuickRow project(String projectName, String owner, double scheduleScore,
                                      double qualityScore, double costScore, String rating) {
         JQuickRow row = new JQuickRow();

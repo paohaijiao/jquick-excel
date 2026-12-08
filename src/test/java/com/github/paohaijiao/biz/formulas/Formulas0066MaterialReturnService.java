@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 66：材料退货单套打（单据套打类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0066_formulas_material-return.xml} 一一对应。
- * 退货金额与合计全部由 XML 模板完成，Java 只构造退货单据数据。
- */
 public interface Formulas0066MaterialReturnService {
 
-    /** 导出：材料退货单。 */
     void exportMaterialReturn(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的材料退货单。 */
     List<JQuickRow> importMaterialReturn(@Param("field") String field, @Param("value") String value);
 }

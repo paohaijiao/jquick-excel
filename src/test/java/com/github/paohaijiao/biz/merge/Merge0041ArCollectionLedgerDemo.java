@@ -41,24 +41,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 41：应收账款催收台账（审计对账类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按客户归集各账期的应收与回款，逐行算「未收余额 = 应收金额 - 已收金额」，
- * 每个客户后跟一行余额小计，末尾一行给出全部客户合计；客户名称列纵向合并成一个区块，
- * 逾期超过 90 天的明细在逾期天数列标红。
- *
- * <p>🟡 标记含义：Java 只负责「按客户分组、插入小计 / 合计占位行、确定合并范围」，
- * 逐行减法与小计 / 合计由 {@code jquick/biz/merge/0041_merge_ar-collection-ledger.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0041ArCollectionLedgerDemo {
 
     private static final String XML = "jquick/biz/merge/0041_merge_ar-collection-ledger.xml";
 
-    /** 导出：Java 分组 + 插小计行，客户列纵向合并，未收余额由 XML FORMULAS 完成。 */
     @Test
     public void exportArCollection() throws Exception {
         // 1. 构造扁平应收明细（Java 不做任何余额计算）
@@ -108,12 +94,11 @@ public class Merge0041ArCollectionLedgerDemo {
             Assert.assertTrue("华越集团 A2:A4 应合并", regions.contains(new CellRangeAddress(1, 3, 0, 0)));
             Assert.assertTrue("恒信商贸 A6:A7 应合并", regions.contains(new CellRangeAddress(5, 6, 0, 0)));
 
-            System.out.println("【场景41】应收账款催收台账导出: " + out.getAbsolutePath()
+            System.out.println("应收账款催收台账导出: " + out.getAbsolutePath()
                     + "，未收余额合计 " + evaluator.evaluate(e9).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的应收账款催收台账（先重算公式）。 */
     @Test
     public void importArCollection() throws Exception {
         File src = BizKit.outFile("merge", "0041_merge_ar-collection-ledger.xlsx");
@@ -127,7 +112,7 @@ public class Merge0041ArCollectionLedgerDemo {
             Merge0041ArCollectionLedgerService service = factory.createApi(Merge0041ArCollectionLedgerService.class);
             List<JQuickRow> rows = service.importArCollection("field", "value");
 
-            System.out.println("【场景41】应收账款催收台账导入解析: " + rows.size() + " 行");
+            System.out.println("应收账款催收台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    客户=" + r.get("customer") + ", 账期=" + r.get("period")
                         + ", 应收=" + r.get("receivable") + ", 已收=" + r.get("received")
@@ -138,7 +123,6 @@ public class Merge0041ArCollectionLedgerDemo {
         }
     }
 
-    /** 按客户分组，客户切换处插入小计行，末尾追加合计行（不做余额计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -164,7 +148,6 @@ public class Merge0041ArCollectionLedgerDemo {
         return out;
     }
 
-    /** 小计占位行：只写客户与小计文字，未收余额留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String customer) {
         JQuickRow row = new JQuickRow();
         row.put("a", customer);
@@ -176,7 +159,6 @@ public class Merge0041ArCollectionLedgerDemo {
         return row;
     }
 
-    /** 构造一条应收明细（a=客户，b=账期，c=应收，d=已收，f=逾期天数，e 留空）。 */
     private static JQuickRow line(String customer, String period, double receivable, double received, double overdueDays) {
         JQuickRow row = new JQuickRow();
         row.put("a", customer);

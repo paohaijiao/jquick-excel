@@ -39,23 +39,10 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 12：员工信息填报表（🟡 Java 预处理 + VALIDATION 导入校验）。
- *
- * <p>业务：员工填报信息（工号 / 姓名 / 部门 / 年龄 / 入职日期 / 月薪 / 邮箱 / 手机号），
- * 末行给出平均年龄与月薪合计；导入时逐项校验填报内容是否合规。
- *
- * <p>🟡 标记含义：Java 只负责「构造填报数据 + 追加统计占位行」，统计仍由
- * {@code jquick/biz/validation/0012_validation_employee-info-report.xml} 的 FORMULAS 计算（AVERAGE / SUM）；
- * 导入校验规则全部写在模板的 VALIDATION 块里。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Validation0012EmployeeInfoReportDemo {
 
     private static final String XML = "jquick/biz/validation/0012_validation_employee-info-report.xml";
 
-    /** 导出：3 名员工 + 1 行统计，回读校验统计公式与统计行样式。 */
     @Test
     public void exportEmployeeInfo() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -87,11 +74,10 @@ public class Validation0012EmployeeInfoReportDemo {
             // 入职日期格式化
             Assert.assertEquals("yyyy-MM-dd", sheet.getRow(1).getCell(4).getCellStyle().getDataFormatString());
 
-            System.out.println("【场景12】员工信息填报表导出: " + out.getAbsolutePath());
+            System.out.println("员工信息填报表导出: " + out.getAbsolutePath());
         }
     }
 
-    /** 导入解析：读取导出的填报表（先重算公式），VALIDATION 全部通过后返回数据行。 */
     @Test
     public void importEmployeeInfo() throws Exception {
         File src = BizKit.outFile("validation", "0012_validation_employee-info-report.xlsx");
@@ -105,7 +91,7 @@ public class Validation0012EmployeeInfoReportDemo {
             Validation0012EmployeeInfoReportService service = factory.createApi(Validation0012EmployeeInfoReportService.class);
             List<JQuickRow> rows = service.importEmployeeInfo("field", "value");
 
-            System.out.println("【场景12】员工信息填报表导入解析（校验通过）: " + rows.size() + " 行");
+            System.out.println("员工信息填报表导入解析（校验通过）: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    工号=" + r.get("code") + ", 姓名=" + r.get("name")
                         + ", 部门=" + r.get("dept") + ", 年龄=" + r.get("age")
@@ -115,7 +101,6 @@ public class Validation0012EmployeeInfoReportDemo {
         }
     }
 
-    /** 构造一名员工填报行（含全部映射列）。 */
     private static JQuickRow employee(String code, String name, String dept, int age,
                                       String hireDate, double salary, String email, String phone) throws Exception {
         JQuickRow row = new JQuickRow();
@@ -130,7 +115,6 @@ public class Validation0012EmployeeInfoReportDemo {
         return row;
     }
 
-    /** 统计占位行：只写「统计」文字，人数 / 平均年龄 / 薪资合计三列留给 FORMULAS。 */
     private static JQuickRow statRow() {
         JQuickRow row = new JQuickRow();
         row.put("a", "统计");

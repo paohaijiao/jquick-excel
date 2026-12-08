@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 25：员工档案名册（档案名册类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0025_formulas_employee-profile-roster.xml} 一一对应。
- * 年薪、合计行与样式高亮全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Formulas0025EmployeeProfileRosterService {
 
-    /** 导出：员工档案名册。 */
     void exportEmployeeProfile(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的员工档案名册。 */
     List<JQuickRow> importEmployeeProfile(@Param("field") String field, @Param("value") String value);
 }

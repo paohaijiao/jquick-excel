@@ -39,22 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 65：产品销售月度趋势表（自助报表类，🟢 纯 XML）。
- *
- * <p>业务：按月份登记单一产品的销售数量与单价，逐行算「销售额 = 数量 × 单价」，
- * 并逐月算「环比增长率 = (本期销售额 - 上期销售额) / 上期销售额」，末尾一行汇总数量与销售额。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/formulas/0065_formulas_product-sales-trend.xml}：
- * FORMULAS 求逐行销售额、环比与合计，STYLE 给合计行高亮；Java 只构造月度趋势数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0065ProductSalesTrendDemo {
 
     private static final String XML = "jquick/biz/formulas/0065_formulas_product-sales-trend.xml";
 
-    /** 导出：纯 XML 完成销售额、环比增长率与合计。 */
     @Test
     public void exportProductSalesTrend() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -100,12 +88,11 @@ public class Formulas0065ProductSalesTrendDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景65】产品销售月度趋势表导出: " + out.getAbsolutePath()
+            System.out.println("产品销售月度趋势表导出: " + out.getAbsolutePath()
                     + "，销售额合计 " + evaluator.evaluate(d7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的月度趋势表（先重算公式）。 */
     @Test
     public void importProductSalesTrend() throws Exception {
         File src = BizKit.outFile("formulas", "0065_formulas_product-sales-trend.xlsx");
@@ -119,7 +106,7 @@ public class Formulas0065ProductSalesTrendDemo {
             Formulas0065ProductSalesTrendService service = factory.createApi(Formulas0065ProductSalesTrendService.class);
             List<JQuickRow> rows = service.importProductSalesTrend("field", "value");
 
-            System.out.println("【场景65】产品销售月度趋势表导入解析: " + rows.size() + " 行");
+            System.out.println("产品销售月度趋势表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    月份=" + r.get("month") + ", 数量=" + r.get("quantity")
                         + ", 单价=" + r.get("unitPrice") + ", 销售额=" + r.get("salesAmount")
@@ -130,7 +117,6 @@ public class Formulas0065ProductSalesTrendDemo {
         }
     }
 
-    /** 构造一条月度明细（a=月份，b=数量，c=单价，d=销售额，e=环比增长率）。 */
     private static JQuickRow month(String month, int quantity, double unitPrice) {
         JQuickRow row = new JQuickRow();
         row.put("a", month);

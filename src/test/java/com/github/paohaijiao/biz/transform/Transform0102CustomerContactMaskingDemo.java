@@ -40,21 +40,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * 场景 102：客户联系人脱敏台账（🟢 纯 XML + TRANSFORM SPI 函数）。
- *
- * <p>业务：客户台账导出时对联系人姓名脱敏（保留首字），客户等级按字典由内部编码转为客户分层。
- * 转换规则全部写在 {@code jquick/biz/transform/0102_transform_customer-contact-masking.xml}：
- * 联系人走自定义 SPI 函数 {@code maskname}（张三 -> 张*），客户等级走 {@code trans(${dict}, ...)}，
- * 字典经 {@link JContext} 以 {@code ${dict}} 注入。Java 侧只提供原始数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Transform0102CustomerContactMaskingDemo {
 
     private static final String XML = "jquick/biz/transform/0102_transform_customer-contact-masking.xml";
 
-    /** 导出：联系人经 SPI maskname 脱敏、等级经字典转中文，回读校验两列。 */
     @Test
     public void exportCustomerContactMasking() throws Exception {
         JContext ctx = new JContext();
@@ -92,12 +81,11 @@ public class Transform0102CustomerContactMaskingDemo {
             Assert.assertEquals("李*", sheet.getRow(2).getCell(2).getStringCellValue());
             Assert.assertEquals("黄金客户", sheet.getRow(2).getCell(4).getStringCellValue());
 
-            System.out.println("【场景102】客户联系人脱敏台账导出: " + out.getAbsolutePath()
+            System.out.println("客户联系人脱敏台账导出: " + out.getAbsolutePath()
                     + "，共 " + sheet.getLastRowNum() + " 行数据");
         }
     }
 
-    /** 导入解析：读取脱敏后的客户台账，按表头映射回字段。 */
     @Test
     public void importCustomerContactMasking() throws Exception {
         File src = BizKit.outFile("transform", "0102_transform_customer-contact-masking.xlsx");
@@ -110,7 +98,7 @@ public class Transform0102CustomerContactMaskingDemo {
             Transform0102CustomerContactMaskingService service = factory.createApi(Transform0102CustomerContactMaskingService.class);
             List<JQuickRow> rows = service.importCustomerContactMasking("field", "value");
 
-            System.out.println("【场景102】客户联系人脱敏台账导入解析: " + rows.size() + " 行");
+            System.out.println("客户联系人脱敏台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    客户编码=" + r.get("customerNo") + ", 客户名称=" + r.get("customerName")
                         + ", 联系人=" + r.get("contact") + ", 客户等级=" + r.get("level"));
@@ -121,7 +109,6 @@ public class Transform0102CustomerContactMaskingDemo {
         }
     }
 
-    /** 构造一条客户台账（c 走 SPI 脱敏、e 走字典，g 为日期对象走 FORMAT）。 */
     private static JQuickRow customer(String no, String name, String contact, String phone,
                                       String level, double annualAmount, String signDate) throws Exception {
         JQuickRow row = new JQuickRow();

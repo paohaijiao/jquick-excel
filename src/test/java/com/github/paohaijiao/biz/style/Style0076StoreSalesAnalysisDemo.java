@@ -40,24 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 76：门店销售自助分析报表（自助报表类，🟢 纯 XML）。
- *
- * <p>业务：逐门店登记销售额与成本，算「毛利 = 销售额 - 成本」「毛利率 = 毛利 / 销售额」
- * 「销售占比 = 本店销售额 / 全部销售额」，末尾一行汇总销售额、成本、毛利与整体毛利率；
- * 毛利率最低的门店标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0076_style_store-sales-analysis.xml}：
- * FORMULAS 求逐行毛利 / 毛利率 / 占比与合计，STYLE 给合计行高亮、给最低毛利率门店标红；
- * Java 只构造销售数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0076StoreSalesAnalysisDemo {
 
     private static final String XML = "jquick/biz/style/0076_style_store-sales-analysis.xml";
 
-    /** 导出：纯 XML 完成毛利、毛利率、销售占比、合计与最低毛利率标红。 */
     @Test
     public void exportStoreSalesAnalysis() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -117,12 +103,11 @@ public class Style0076StoreSalesAnalysisDemo {
             Assert.assertTrue("最低毛利率应加粗", lowStyle.getFont().getBold());
             Assert.assertEquals("最低毛利率应标红", (int) IndexedColors.RED.getIndex(), (int) lowStyle.getFont().getColor());
 
-            System.out.println("【场景76】门店销售自助分析报表导出: " + out.getAbsolutePath()
+            System.out.println("门店销售自助分析报表导出: " + out.getAbsolutePath()
                     + "，销售额合计 " + evaluator.evaluate(c7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的门店销售自助分析报表（先重算公式）。 */
     @Test
     public void importStoreSalesAnalysis() throws Exception {
         File src = BizKit.outFile("style", "0076_style_store-sales-analysis.xlsx");
@@ -136,7 +121,7 @@ public class Style0076StoreSalesAnalysisDemo {
             Style0076StoreSalesAnalysisService service = factory.createApi(Style0076StoreSalesAnalysisService.class);
             List<JQuickRow> rows = service.importStoreSalesAnalysis("field", "value");
 
-            System.out.println("【场景76】门店销售自助分析报表导入解析: " + rows.size() + " 行");
+            System.out.println("门店销售自助分析报表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    门店=" + r.get("store") + ", 品类=" + r.get("category")
                         + ", 销售额=" + r.get("salesAmount") + ", 成本=" + r.get("costAmount")
@@ -148,7 +133,6 @@ public class Style0076StoreSalesAnalysisDemo {
         }
     }
 
-    /** 构造一家门店（a=门店，b=品类，c=销售额，d=成本，e/f/g 留空）。 */
     private static JQuickRow store(String storeName, String category, double salesAmount, double costAmount) {
         JQuickRow row = new JQuickRow();
         row.put("a", storeName);

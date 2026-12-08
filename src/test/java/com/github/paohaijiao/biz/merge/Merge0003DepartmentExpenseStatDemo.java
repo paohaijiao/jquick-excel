@@ -39,25 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 3：部门费用统计表（🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：各部门费用明细，每个部门后跟一行小计，末尾一行合计。
- *
- * <p>🟡 标记含义：Java 只负责「按部门分组、插入小计 / 合计占位行」，
- * 不做任何金额求和；小计与合计的金额由 {@code jquick/biz/merge/0003_merge_department-expense-stat.xml}
- * 的 FORMULAS 计算，样式与格式同样交给模板。
- *
- * <p>Java 侧确定的分组布局（每部门 3 条明细 + 1 行小计）：
- * 表头(1)、研发部(2-4)+小计(5)、市场部(6-8)+小计(9)、财务部(10-12)+小计(13)、合计(14)。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0003DepartmentExpenseStatDemo {
 
     private static final String XML = "jquick/biz/merge/0003_merge_department-expense-stat.xml";
 
-    /** 导出：Java 分组 + 插小计行，金额求和由 XML FORMULAS 完成。 */
     @Test
     public void exportDepartmentExpense() throws Exception {
         // 1. 构造扁平明细（Java 不做任何金额聚合）
@@ -100,11 +85,10 @@ public class Merge0003DepartmentExpenseStatDemo {
             // 小计行加粗高亮
             Assert.assertTrue("小计行应加粗", ((XSSFCellStyle) sheet.getRow(4).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景3】部门费用统计表导出: " + out.getAbsolutePath());
+            System.out.println("部门费用统计表导出: " + out.getAbsolutePath());
         }
     }
 
-    /** 导入解析：读取导出的部门费用统计表（先重算公式）。 */
     @Test
     public void importDepartmentExpense() throws Exception {
         File src = BizKit.outFile("merge", "0003_merge_department-expense-stat.xlsx");
@@ -118,7 +102,7 @@ public class Merge0003DepartmentExpenseStatDemo {
             Merge0003DepartmentExpenseStatService service = factory.createApi(Merge0003DepartmentExpenseStatService.class);
             List<JQuickRow> rows = service.importDepartmentExpense("field", "value");
 
-            System.out.println("【场景3】部门费用统计导入解析: " + rows.size() + " 行");
+            System.out.println("部门费用统计导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    部门=" + r.get("dept") + ", 费用类型=" + r.get("item")
                         + ", 金额=" + r.get("amount"));
@@ -127,7 +111,6 @@ public class Merge0003DepartmentExpenseStatDemo {
         }
     }
 
-    /** 按部门分组，部门切换处插入小计行，末尾追加合计行（不做金额求和）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -150,7 +133,6 @@ public class Merge0003DepartmentExpenseStatDemo {
         return out;
     }
 
-    /** 小计占位行：只写部门与小计文字，金额列以空值占位（值由 XML FORMULAS 计算）。 */
     private static JQuickRow subtotalRow(String dept) {
         JQuickRow row = new JQuickRow();
         row.put("a", dept);
@@ -159,7 +141,6 @@ public class Merge0003DepartmentExpenseStatDemo {
         return row;
     }
 
-    /** 构造一条费用明细（a=部门，b=费用类型，c=金额）。 */
     private static JQuickRow detail(String dept, String item, double amount) {
         JQuickRow row = new JQuickRow();
         row.put("a", dept);

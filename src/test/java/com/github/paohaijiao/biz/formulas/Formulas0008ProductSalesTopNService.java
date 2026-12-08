@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 8：产品销量 Top N 排行（🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0008_formulas_product-sales-topn.xml} 一一对应。
- * 销售占比与合计全部由模板 FORMULAS 计算，Java 仅提供已排序的模拟数据与静态序号。
- */
 public interface Formulas0008ProductSalesTopNService {
 
-    /** 导出：产品销量 Top N 排行（排名 + 销量 + 销售额 + 占比 + 合计）。 */
     void exportProductSalesTopN(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的产品销量排行。 */
     List<JQuickRow> importProductSalesTopN(@Param("field") String field, @Param("value") String value);
 }

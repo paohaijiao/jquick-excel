@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 34：销售订单执行跟踪表（其他拓展类，🟢 纯 XML）。
- *
- * <p>业务：跟踪销售订单的发货执行情况，逐行算「未发货金额 = 订单金额 - 已发货金额」与
- * 「执行率 = 已发货金额 / 订单金额」，末尾一行汇总；仍未发货的订单执行率单元格标红。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0034_style_sales-order-tracking.xml}：
- * FORMULAS 做逐行减法与除法、合计行汇总，STYLE 给合计行高亮并给未发货订单标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0034SalesOrderTrackingDemo {
 
     private static final String XML = "jquick/biz/style/0034_style_sales-order-tracking.xml";
 
-    /** 导出：纯 XML 完成未发货金额、执行率、合计行汇总与未发货标红。 */
     @Test
     public void exportSalesOrderTracking() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -115,12 +103,11 @@ public class Style0034SalesOrderTrackingDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景34】销售订单执行跟踪表导出: " + out.getAbsolutePath()
+            System.out.println("销售订单执行跟踪表导出: " + out.getAbsolutePath()
                     + "，整体执行率 " + evaluator.evaluate(f7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的销售订单执行跟踪表（先重算公式）。 */
     @Test
     public void importSalesOrderTracking() throws Exception {
         File src = BizKit.outFile("style", "0034_style_sales-order-tracking.xlsx");
@@ -134,7 +121,7 @@ public class Style0034SalesOrderTrackingDemo {
             Style0034SalesOrderTrackingService service = factory.createApi(Style0034SalesOrderTrackingService.class);
             List<JQuickRow> rows = service.importSalesOrderTracking("field", "value");
 
-            System.out.println("【场景34】销售订单执行跟踪表导入解析: " + rows.size() + " 行");
+            System.out.println("销售订单执行跟踪表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    订单=" + r.get("orderNo") + ", 客户=" + r.get("customer")
                         + ", 订单金额=" + r.get("orderAmount") + ", 执行率=" + r.get("executionRate") + ", 状态=" + r.get("orderStatus"));
@@ -144,7 +131,6 @@ public class Style0034SalesOrderTrackingDemo {
         }
     }
 
-    /** 构造一条销售订单（a=订单号，b=客户，c=订单金额，d=已发货金额，g=订单状态）。 */
     private static JQuickRow order(String orderNo, String customer, double orderAmount, double shipped, String status) {
         JQuickRow row = new JQuickRow();
         row.put("a", orderNo);

@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 29：供应商供货台账（其他拓展类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按供应商归集采购供货明细，逐行算「供货金额 = 供货数量 × 单价」，
- * 每个供应商后跟一行金额小计，末尾一行合计；供应商名称列纵向合并成一个区块。
- *
- * <p>🟡 标记含义：Java 只负责「按供应商分组、插入小计 / 合计占位行、确定合并范围」，
- * 供货金额与小计由 {@code jquick/biz/merge/0029_merge_supplier-delivery-ledger.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0029SupplierDeliveryLedgerDemo {
 
     private static final String XML = "jquick/biz/merge/0029_merge_supplier-delivery-ledger.xml";
 
-    /** 导出：Java 分组 + 插小计行，供应商列纵向合并，供货金额由 XML FORMULAS 完成。 */
     @Test
     public void exportSupplierDelivery() throws Exception {
         // 1. 构造扁平供货明细（Java 不做任何金额计算）
@@ -105,12 +92,11 @@ public class Merge0029SupplierDeliveryLedgerDemo {
             Assert.assertTrue("恒通材料 A5:A7 应合并", regions.contains(new CellRangeAddress(4, 6, 0, 0)));
             Assert.assertTrue("佳美包装 A9:A10 应合并", regions.contains(new CellRangeAddress(8, 9, 0, 0)));
 
-            System.out.println("【场景29】供应商供货台账导出: " + out.getAbsolutePath()
+            System.out.println("供应商供货台账导出: " + out.getAbsolutePath()
                     + "，合计供货金额 " + evaluator.evaluate(f12).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的供应商供货台账（先重算公式）。 */
     @Test
     public void importSupplierDelivery() throws Exception {
         File src = BizKit.outFile("merge", "0029_merge_supplier-delivery-ledger.xlsx");
@@ -124,7 +110,7 @@ public class Merge0029SupplierDeliveryLedgerDemo {
             Merge0029SupplierDeliveryLedgerService service = factory.createApi(Merge0029SupplierDeliveryLedgerService.class);
             List<JQuickRow> rows = service.importSupplierDelivery("field", "value");
 
-            System.out.println("【场景29】供应商供货台账导入解析: " + rows.size() + " 行");
+            System.out.println("供应商供货台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    供应商=" + r.get("supplier") + ", 采购单=" + r.get("poNo")
                         + ", 数量=" + r.get("supplyQty") + ", 供货金额=" + r.get("supplyAmount") + ", 状态=" + r.get("arrivalStatus"));
@@ -134,7 +120,6 @@ public class Merge0029SupplierDeliveryLedgerDemo {
         }
     }
 
-    /** 按供应商分组，供应商切换处插入小计行，末尾追加合计行（不做金额计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -161,7 +146,6 @@ public class Merge0029SupplierDeliveryLedgerDemo {
         return out;
     }
 
-    /** 小计占位行：只写供应商与小计文字，供货金额留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String supplier) {
         JQuickRow row = new JQuickRow();
         row.put("a", supplier);
@@ -174,7 +158,6 @@ public class Merge0029SupplierDeliveryLedgerDemo {
         return row;
     }
 
-    /** 构造一条供货明细（a=供应商，b=采购单号，c=物料名称，d=供货数量，e=单价，g=到货状态）。 */
     private static JQuickRow delivery(String supplier, String poNo, String material, int qty, double price, String status) {
         JQuickRow row = new JQuickRow();
         row.put("a", supplier);

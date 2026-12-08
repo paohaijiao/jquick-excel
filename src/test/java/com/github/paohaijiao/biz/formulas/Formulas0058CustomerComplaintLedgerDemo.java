@@ -42,21 +42,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 58：客户投诉处理台账（其他拓展类，🟢 纯 XML）。
- *
- * <p>业务：登记客户投诉单，末尾一行给出平均处理天数，超期投诉的处理天数标红。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/formulas/0058_formulas_customer-complaint-ledger.xml}：
- * FORMULAS 用 AVERAGE 求平均处理天数，STYLE 给合计行高亮、给超期处理天数标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0058CustomerComplaintLedgerDemo {
 
     private static final String XML = "jquick/biz/formulas/0058_formulas_customer-complaint-ledger.xml";
 
-    /** 导出：纯 XML 完成平均处理天数汇总、合计行高亮与超期标红。 */
     @Test
     public void exportCustomerComplaintLedger() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -104,12 +93,11 @@ public class Formulas0058CustomerComplaintLedgerDemo {
             Assert.assertEquals("超期应标红", (int) IndexedColors.RED.getIndex(),
                     (int) ((XSSFCellStyle) sheet.getRow(6).getCell(5).getCellStyle()).getFont().getColor());
 
-            System.out.println("【场景58】客户投诉处理台账导出: " + out.getAbsolutePath()
+            System.out.println("客户投诉处理台账导出: " + out.getAbsolutePath()
                     + "，平均处理天数 " + evaluator.evaluate(f8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的客户投诉处理台账（先重算公式）。 */
     @Test
     public void importCustomerComplaintLedger() throws Exception {
         File src = BizKit.outFile("formulas", "0058_formulas_customer-complaint-ledger.xlsx");
@@ -123,7 +111,7 @@ public class Formulas0058CustomerComplaintLedgerDemo {
             Formulas0058CustomerComplaintLedgerService service = factory.createApi(Formulas0058CustomerComplaintLedgerService.class);
             List<JQuickRow> rows = service.importCustomerComplaintLedger("field", "value");
 
-            System.out.println("【场景58】客户投诉处理台账导入解析: " + rows.size() + " 行");
+            System.out.println("客户投诉处理台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    单号=" + r.get("complaintNo") + ", 客户=" + r.get("customer")
                         + ", 类型=" + r.get("complaintType") + ", 时限=" + r.get("timeLimit")
@@ -134,7 +122,6 @@ public class Formulas0058CustomerComplaintLedgerDemo {
         }
     }
 
-    /** 构造一条投诉记录（a=单号，b=客户，c=类型，d=受理日期，e=时限，f=处理天数，g=是否超期）。 */
     private static JQuickRow complaint(String complaintNo, String customer, String complaintType,
                                        Date acceptDate, int timeLimit, double actualDays, String overdue) {
         JQuickRow row = new JQuickRow();
@@ -148,7 +135,6 @@ public class Formulas0058CustomerComplaintLedgerDemo {
         return row;
     }
 
-    /** 构造日期（月份按自然月 1-12 传入）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

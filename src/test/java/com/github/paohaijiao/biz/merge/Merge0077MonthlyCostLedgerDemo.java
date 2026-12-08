@@ -40,24 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 77：月度成本费用台账（台账汇总类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按「费用大类 → 费用明细」两级归集预算与实际，逐行算「差异 = 实际 - 预算」
- * 「执行率 = 实际 / 预算」；每个费用大类后跟一行小计，末尾一行给出全部门类合计；
- * 费用大类列纵向合并成一个区块。
- *
- * <p>🟡 标记含义：Java 只负责「按费用大类分组、插入小计 / 合计占位行、确定合并范围」，
- * 逐行差异 / 执行率与小计 / 合计由 {@code jquick/biz/merge/0077_merge_monthly-cost-ledger.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0077MonthlyCostLedgerDemo {
 
     private static final String XML = "jquick/biz/merge/0077_merge_monthly-cost-ledger.xml";
 
-    /** 导出：Java 分组 + 插小计行，费用大类列纵向合并，差异与执行率由 XML FORMULAS 完成。 */
     @Test
     public void exportMonthlyCostLedger() throws Exception {
         // 1. 构造扁平费用明细（Java 不做任何差异计算）
@@ -111,12 +97,11 @@ public class Merge0077MonthlyCostLedgerDemo {
             Assert.assertTrue("人力成本 A2:A4 应合并", regions.contains(new CellRangeAddress(1, 3, 0, 0)));
             Assert.assertTrue("运营成本 A6:A7 应合并", regions.contains(new CellRangeAddress(5, 6, 0, 0)));
 
-            System.out.println("【场景77】月度成本费用台账导出: " + out.getAbsolutePath()
+            System.out.println("月度成本费用台账导出: " + out.getAbsolutePath()
                     + "，合计差异 " + evaluator.evaluate(e9).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的月度成本费用台账（先重算公式）。 */
     @Test
     public void importMonthlyCostLedger() throws Exception {
         File src = BizKit.outFile("merge", "0077_merge_monthly-cost-ledger.xlsx");
@@ -130,7 +115,7 @@ public class Merge0077MonthlyCostLedgerDemo {
             Merge0077MonthlyCostLedgerService service = factory.createApi(Merge0077MonthlyCostLedgerService.class);
             List<JQuickRow> rows = service.importMonthlyCostLedger("field", "value");
 
-            System.out.println("【场景77】月度成本费用台账导入解析: " + rows.size() + " 行");
+            System.out.println("月度成本费用台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    费用大类=" + r.get("costCategory") + ", 费用明细=" + r.get("costItem")
                         + ", 预算金额=" + r.get("budgetAmount") + ", 实际金额=" + r.get("actualAmount")
@@ -141,7 +126,6 @@ public class Merge0077MonthlyCostLedgerDemo {
         }
     }
 
-    /** 按费用大类分组，大类切换处插入小计行，末尾追加合计行（不做差异计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -167,7 +151,6 @@ public class Merge0077MonthlyCostLedgerDemo {
         return out;
     }
 
-    /** 小计占位行：只写费用大类与小计文字，差异留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String category) {
         JQuickRow row = new JQuickRow();
         row.put("a", category);
@@ -179,7 +162,6 @@ public class Merge0077MonthlyCostLedgerDemo {
         return row;
     }
 
-    /** 构造一条费用明细（a=费用大类，b=费用明细，c=预算，d=实际，e/f 留空由 FORMULAS 计算）。 */
     private static JQuickRow line(String category, String item, double budgetAmount, double actualAmount) {
         JQuickRow row = new JQuickRow();
         row.put("a", category);

@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 79：固定资产验收单（单据套打类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0079_formulas_fixed-asset-acceptance.xml} 一一对应。
- * 逐行金额与合计全部由 XML 模板完成，Java 只构造验收明细。
- */
 public interface Formulas0079FixedAssetAcceptanceService {
 
-    /** 导出：固定资产验收单。 */
     void exportFixedAssetAcceptance(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的固定资产验收单。 */
     List<JQuickRow> importFixedAssetAcceptance(@Param("field") String field, @Param("value") String value);
 }

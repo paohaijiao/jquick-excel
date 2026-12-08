@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 99：销售团队业绩排行榜（绩效考核类，🟢 纯 XML） ====================
-  业务：按销售员登记销售目标与实际业绩，逐行算「完成率 = 实际业绩 / 销售目标」，
-        末尾一行汇总目标与业绩并给出整体完成率；完成率最低的销售员标红。
-
-  🟢 标记含义：逐行完成率与合计全部写在 XML 中 ——
-        FORMULAS 用 E/D 求完成率、SUM 求目标 / 业绩合计、E7/D7 求整体完成率，
-        STYLE 给合计行高亮、给完成率最低者标红，Java 只负责构造数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 名销售员（第 5 名陈静完成率最低，Excel 第 6 行）
-      第7行     目标 / 业绩合计与整体完成率
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0099SalesTeamRankingService">
 
     <!-- 导出：销售团队业绩排行榜 -->

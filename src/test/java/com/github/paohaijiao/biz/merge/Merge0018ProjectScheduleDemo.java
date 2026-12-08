@@ -42,23 +42,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 18：项目进度计划排期表（计划排期类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：项目按阶段排期，逐行算「工期 = 结束日期 - 开始日期」天，每阶段后跟一行工期小计，
- * 末尾一行给出总工期与整体平均完成率；阶段名称列纵向合并成一个区块。
- *
- * <p>🟡 标记含义：Java 只负责「按阶段分组、插入小计 / 合计占位行、确定合并范围」，
- * 工期与完成率统计由 {@code jquick/biz/merge/0018_merge_project-schedule.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。小计行完成率留空，合计行以 AVERAGE 忽略空白只统计任务行。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0018ProjectScheduleDemo {
 
     private static final String XML = "jquick/biz/merge/0018_merge_project-schedule.xml";
 
-    /** 导出：Java 分组 + 插小计行，阶段列纵向合并，工期 / 完成率由 XML FORMULAS 完成。 */
     @Test
     public void exportProjectSchedule() throws Exception {
         // 1. 构造扁平任务明细（Java 不做任何工期计算）
@@ -111,11 +98,10 @@ public class Merge0018ProjectScheduleDemo {
             Assert.assertTrue("系统设计 A5:A6 应合并", regions.contains(new CellRangeAddress(4, 5, 0, 0)));
             Assert.assertTrue("开发实现 A8:A10 应合并", regions.contains(new CellRangeAddress(7, 9, 0, 0)));
 
-            System.out.println("【场景18】项目进度计划排期表导出: " + out.getAbsolutePath() + "，合并区块 " + regions);
+            System.out.println("项目进度计划排期表导出: " + out.getAbsolutePath() + "，合并区块 " + regions);
         }
     }
 
-    /** 导入解析：读取导出的项目进度计划排期表（先重算公式）。 */
     @Test
     public void importProjectSchedule() throws Exception {
         File src = BizKit.outFile("merge", "0018_merge_project-schedule.xlsx");
@@ -129,7 +115,7 @@ public class Merge0018ProjectScheduleDemo {
             Merge0018ProjectScheduleService service = factory.createApi(Merge0018ProjectScheduleService.class);
             List<JQuickRow> rows = service.importProjectSchedule("field", "value");
 
-            System.out.println("【场景18】项目进度计划排期表导入解析: " + rows.size() + " 行");
+            System.out.println("项目进度计划排期表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    阶段=" + r.get("phase") + ", 任务=" + r.get("task")
                         + ", 工期=" + r.get("duration") + " 天, 完成率=" + r.get("progress"));
@@ -139,7 +125,6 @@ public class Merge0018ProjectScheduleDemo {
         }
     }
 
-    /** 按阶段分组，阶段切换处插入小计行，末尾追加合计行（不做工期计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -166,7 +151,6 @@ public class Merge0018ProjectScheduleDemo {
         return out;
     }
 
-    /** 小计占位行：只写阶段与小计文字，工期留空由 FORMULAS 计算，完成率留空供合计行平均时忽略。 */
     private static JQuickRow subtotalRow(String phase) {
         JQuickRow row = new JQuickRow();
         row.put("a", phase);
@@ -179,7 +163,6 @@ public class Merge0018ProjectScheduleDemo {
         return row;
     }
 
-    /** 构造一条任务明细（a=阶段，b=任务，c=负责人，d=开始，e=结束，g=完成率）。 */
     private static JQuickRow task(String phase, String name, String owner, Date start, Date end, double progress) {
         JQuickRow row = new JQuickRow();
         row.put("a", phase);
@@ -192,7 +175,6 @@ public class Merge0018ProjectScheduleDemo {
         return row;
     }
 
-    /** 构造一个「年-月-日」日期（月份从 1 开始）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

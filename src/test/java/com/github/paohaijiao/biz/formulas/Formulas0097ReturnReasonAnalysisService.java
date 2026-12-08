@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 97：客户退货原因分析表（质检缺陷类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0097_formulas_return-reason-analysis.xml} 一一对应。
- * 数量占比、各列合计与占比最高原因标红全部由 XML 模板完成，Java 只构造数据。
- */
 public interface Formulas0097ReturnReasonAnalysisService {
 
-    /** 导出：客户退货原因分析表。 */
     void exportReturnReasonAnalysis(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的客户退货原因分析表。 */
     List<JQuickRow> importReturnReasonAnalysis(@Param("field") String field, @Param("value") String value);
 }

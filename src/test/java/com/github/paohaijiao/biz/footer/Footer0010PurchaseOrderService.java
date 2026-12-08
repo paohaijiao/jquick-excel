@@ -20,18 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 10：采购订单套打（🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/footer/0010_footer_purchase-order.xml} 中的
- * {@code <excel name=...>} 一一对应。金额、含税金额、合计全部由模板 FORMULAS 计算，
- * Java 仅负责构造模拟数据。
- */
 public interface Footer0010PurchaseOrderService {
 
-    /** 导出：采购订单（行内金额 / 含税金额，末行合计，底部签字页脚）。 */
     void exportPurchaseOrder(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的采购订单，按表头映射回字段。 */
     List<JQuickRow> importPurchaseOrder(@Param("field") String field, @Param("value") String value);
 }

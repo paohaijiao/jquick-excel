@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 52：客户拜访记录台账（其他拓展类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0052_style_customer-visit-record.xml} 一一对应。
- * 拜访总时长、合计行高亮与待跟进标红全部由 XML 模板完成，Java 只提供拜访记录数据。
- */
 public interface Style0052CustomerVisitRecordService {
 
-    /** 导出：客户拜访记录台账。 */
     void exportCustomerVisitRecord(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的客户拜访记录台账。 */
     List<JQuickRow> importCustomerVisitRecord(@Param("field") String field, @Param("value") String value);
 }

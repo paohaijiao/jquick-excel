@@ -20,18 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 12：员工信息填报表（🟡 Java 预处理 + XML 统计 / 导入校验）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/validation/0012_validation_employee-info-report.xml} 中的
- * {@code <excel name=...>} 一一对应。导出侧统计由 FORMULAS 计算，
- * 导入侧规则校验由 VALIDATION 完成，Java 仅负责构造填报数据。
- */
 public interface Validation0012EmployeeInfoReportService {
 
-    /** 导出：员工信息填报表（末行统计人数 / 平均年龄 / 薪资合计）。 */
     void exportEmployeeInfo(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取填报结果，逐项校验后返回数据行。 */
     List<JQuickRow> importEmployeeInfo(@Param("field") String field, @Param("value") String value);
 }

@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 42：生产工单进度看板（计划排期类，🟢 纯 XML） ====================
-  业务：按生产工单跟踪计划数量与完成数量，逐行算「完成率 = 完成数量 / 计划数量」，
-        逾期未完成的工单完成率标红；末尾一行汇总计划数量、完成数量与整体完成率。
-
-  🟢 全部统计逻辑在 XML：
-    FORMAT  ：数量千分位整数，完成率百分比两位小数，交期 yyyy-MM-dd
-    FORMULAS：逐行除法求完成率；合计行 SUM 数量后相除求整体完成率
-    STYLE   ：合计行加粗 + 浅黄高亮；逾期工单的完成率标红
-  表头深蓝底白字加粗、隔行浅灰斑马纹由框架默认样式提供；Java 只构造模拟数据。
-
-  Java 侧给出的行布局：
-      第1行    表头
-      第2..6行 5 张工单（完成率留空由 FORMULAS 计算，其中一张逾期）
-      第7行    合计
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0042ProductionOrderProgressService">
 
     <!-- 导出：生产工单进度看板 -->

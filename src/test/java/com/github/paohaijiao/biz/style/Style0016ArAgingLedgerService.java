@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 16：应收账款账龄台账（台账汇总类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0016_style_ar-aging-ledger.xml} 一一对应。
- * 未收余额、占比、合计以及异常单元格标红全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Style0016ArAgingLedgerService {
 
-    /** 导出：应收账款账龄台账（含账龄异常标红）。 */
     void exportArAgingLedger(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的应收账款账龄台账。 */
     List<JQuickRow> importArAgingLedger(@Param("field") String field, @Param("value") String value);
 }

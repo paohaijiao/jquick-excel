@@ -1,16 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 17：员工绩效考核评分表（绩效考核类，🟢 纯 XML） ====================
-  业务：按员工录入业绩分 / 能力分 / 态度分，按权重算「综合得分 = 业绩*0.5 + 能力*0.3 + 态度*0.2」，
-        末尾一行给出各维度平均分；综合得分偏低、等级为「待改进」的员工标红提示。
-
-  🟢 全部统计与样式在 XML：
-    FORMAT  ：单项得分保留 1 位小数，综合得分两位小数
-    FORMULAS：逐行加权自定义表达式；平均行用 AVERAGE 汇总各维度
-    STYLE   ：平均行加粗浅黄高亮；待改进员工（第6行）等级单元格字体标红加粗
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0017PerformanceAppraisalService">
 
     <!-- 导出：员工绩效考核评分表 -->

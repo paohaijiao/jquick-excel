@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 30：差旅费报销明细单（费用票据类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0030_formulas_travel-expense-detail.xml} 一一对应。
- * 小计、合计行与样式高亮全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Formulas0030TravelExpenseDetailService {
 
-    /** 导出：差旅费报销明细单。 */
     void exportTravelExpense(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的差旅费报销明细单。 */
     List<JQuickRow> importTravelExpense(@Param("field") String field, @Param("value") String value);
 }

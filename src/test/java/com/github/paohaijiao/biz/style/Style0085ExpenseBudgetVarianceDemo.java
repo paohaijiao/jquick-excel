@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 85：月度费用预算执行偏差对比表（数据对比差异类，🟢 纯 XML）。
- *
- * <p>业务：逐费用项目对比预算与实际支出，算「偏差金额 = 预算 - 实际」与「偏差率 = 偏差 / 预算」，
- * 末尾一行汇总预算、实际与总偏差；超支最大的项目标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0085_style_expense-budget-variance.xml}：
- * FORMULAS 求逐行偏差 / 偏差率、SUM 求合计，STYLE 给合计行高亮、给超支最大项目标红；
- * Java 只构造费用数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0085ExpenseBudgetVarianceDemo {
 
     private static final String XML = "jquick/biz/style/0085_style_expense-budget-variance.xml";
 
-    /** 导出：纯 XML 完成逐行偏差、偏差率、合计与超支标红。 */
     @Test
     public void exportExpenseBudgetVariance() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -111,12 +98,11 @@ public class Style0085ExpenseBudgetVarianceDemo {
             Assert.assertTrue("超支最大应加粗", overStyle.getFont().getBold());
             Assert.assertEquals("超支最大应标红", (int) IndexedColors.RED.getIndex(), (int) overStyle.getFont().getColor());
 
-            System.out.println("【场景85】月度费用预算执行偏差对比表导出: " + out.getAbsolutePath()
+            System.out.println("月度费用预算执行偏差对比表导出: " + out.getAbsolutePath()
                     + "，总偏差 " + evaluator.evaluate(d7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的月度费用预算执行偏差对比表（先重算公式）。 */
     @Test
     public void importExpenseBudgetVariance() throws Exception {
         File src = BizKit.outFile("style", "0085_style_expense-budget-variance.xlsx");
@@ -130,7 +116,7 @@ public class Style0085ExpenseBudgetVarianceDemo {
             Style0085ExpenseBudgetVarianceService service = factory.createApi(Style0085ExpenseBudgetVarianceService.class);
             List<JQuickRow> rows = service.importExpenseBudgetVariance("field", "value");
 
-            System.out.println("【场景85】月度费用预算执行偏差对比表导入解析: " + rows.size() + " 行");
+            System.out.println("月度费用预算执行偏差对比表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    费用项目=" + r.get("expenseItem") + ", 预算金额=" + r.get("budgetAmount")
                         + ", 实际支出=" + r.get("actualAmount") + ", 偏差金额=" + r.get("varianceAmount")
@@ -141,7 +127,6 @@ public class Style0085ExpenseBudgetVarianceDemo {
         }
     }
 
-    /** 构造一条费用记录（a=项目，b=预算，c=实际，d/e 留空，f=控制结论）。 */
     private static JQuickRow item(String expenseItem, double budgetAmount, double actualAmount, String conclusion) {
         JQuickRow row = new JQuickRow();
         row.put("a", expenseItem);

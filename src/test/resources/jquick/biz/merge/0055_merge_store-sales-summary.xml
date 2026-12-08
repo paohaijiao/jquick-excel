@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 55：门店销售日报汇总（自助报表类，🟡 少量 Java 预处理） ====================
-  业务：按门店归集各品类当日销售额与销售笔数，每个门店后跟一行小计，末尾一行给出全部门店合计；
-        门店名称列纵向合并成一个区块。
-
-  🟡 标记含义：Java 只负责「按门店分组、插入小计 / 合计占位行、确定合并范围」，
-        小计与合计由 FORMULAS 计算，样式与 MERGE 合并范围由模板声明。
-
-  Java 侧给出的行布局：
-      第1行   表头
-      第2..4行 中山路店（3 个品类）
-      第5行   中山路店 小计
-      第6..7行 滨江店（2 个品类）
-      第8行   滨江店 小计
-      第9行   合计
--->
 <excels namespace="com.github.paohaijiao.biz.merge.Merge0055StoreSalesSummaryService">
 
     <!-- 导出：门店销售日报汇总 -->

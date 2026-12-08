@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 61：员工请假申请汇总表（数据校验填报类，🟢 纯 XML + 导入校验）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/validation/0061_validation_leave-application-summary.xml} 一一对应。
- * 请假总天数与合计行高亮由 XML 模板完成；导入侧使用 VALIDATION 做填报规则校验。
- */
 public interface Validation0061LeaveApplicationSummaryService {
 
-    /** 导出：员工请假申请汇总表。 */
     void exportLeaveApplicationSummary(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取填报的请假申请并逐项校验。 */
     List<JQuickRow> importLeaveApplicationSummary(@Param("field") String field, @Param("value") String value);
 }

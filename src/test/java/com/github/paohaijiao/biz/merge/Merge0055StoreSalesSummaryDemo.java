@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 55：门店销售日报汇总（自助报表类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>业务：按门店归集各品类当日销售额与销售笔数，每个门店后跟一行小计，末尾一行给出全部门店合计；
- * 门店名称列纵向合并成一个区块。
- *
- * <p>🟡 标记含义：Java 只负责「按门店分组、插入小计 / 合计占位行、确定合并范围」，
- * 小计 / 合计由 {@code jquick/biz/merge/0055_merge_store-sales-summary.xml} 的 FORMULAS 计算，
- * 样式与 {@code MERGE} 合并范围由模板声明。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Merge0055StoreSalesSummaryDemo {
 
     private static final String XML = "jquick/biz/merge/0055_merge_store-sales-summary.xml";
 
-    /** 导出：Java 分组 + 插小计行，门店列纵向合并，小计与合计由 XML FORMULAS 完成。 */
     @Test
     public void exportStoreSalesSummary() throws Exception {
         // 1. 构造扁平销售明细（Java 不做任何金额计算）
@@ -106,12 +93,11 @@ public class Merge0055StoreSalesSummaryDemo {
             Assert.assertTrue("中山路店 A2:A4 应合并", regions.contains(new CellRangeAddress(1, 3, 0, 0)));
             Assert.assertTrue("滨江店 A6:A7 应合并", regions.contains(new CellRangeAddress(5, 6, 0, 0)));
 
-            System.out.println("【场景55】门店销售日报汇总导出: " + out.getAbsolutePath()
+            System.out.println("门店销售日报汇总导出: " + out.getAbsolutePath()
                     + "，销售额合计 " + evaluator.evaluate(c9).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的门店销售日报汇总（先重算公式）。 */
     @Test
     public void importStoreSalesSummary() throws Exception {
         File src = BizKit.outFile("merge", "0055_merge_store-sales-summary.xlsx");
@@ -125,7 +111,7 @@ public class Merge0055StoreSalesSummaryDemo {
             Merge0055StoreSalesSummaryService service = factory.createApi(Merge0055StoreSalesSummaryService.class);
             List<JQuickRow> rows = service.importStoreSalesSummary("field", "value");
 
-            System.out.println("【场景55】门店销售日报汇总导入解析: " + rows.size() + " 行");
+            System.out.println("门店销售日报汇总导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    门店=" + r.get("store") + ", 品类=" + r.get("category")
                         + ", 销售额=" + r.get("salesAmount") + ", 笔数=" + r.get("orderCount"));
@@ -135,7 +121,6 @@ public class Merge0055StoreSalesSummaryDemo {
         }
     }
 
-    /** 按门店分组，门店切换处插入小计行，末尾追加合计行（不做金额计算）。 */
     private static List<JQuickRow> groupWithSubtotal(List<JQuickRow> flat) {
         List<JQuickRow> out = new ArrayList<>();
         String current = null;
@@ -159,7 +144,6 @@ public class Merge0055StoreSalesSummaryDemo {
         return out;
     }
 
-    /** 小计占位行：只写门店与小计文字，金额与笔数留空由 FORMULAS 计算。 */
     private static JQuickRow subtotalRow(String store) {
         JQuickRow row = new JQuickRow();
         row.put("a", store);
@@ -169,7 +153,6 @@ public class Merge0055StoreSalesSummaryDemo {
         return row;
     }
 
-    /** 构造一条销售明细（a=门店，b=品类，c=销售额，d=销售笔数，作为分段 SUM 的数据源）。 */
     private static JQuickRow line(String store, String category, double salesAmount, int orderCount) {
         JQuickRow row = new JQuickRow();
         row.put("a", store);

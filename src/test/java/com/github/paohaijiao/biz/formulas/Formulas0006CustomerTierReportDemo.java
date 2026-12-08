@@ -39,23 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 6：客户分层报表（🟢 纯 XML 无代码）。
- *
- * <p>业务：A/B/C 分层客户的年度成交额与贡献占比，末尾一行合计。
- * 统计逻辑全部写在 {@code jquick/biz/formulas/0006_formulas_customer-tier-report.xml}：
- * <ul>
- *   <li>FORMAT：成交额 {@code #,##0.00}，贡献占比 {@code 0.00%}；</li>
- *   <li>FORMULAS：逐行占比 {@code D2/SUM(D2:D6)}，合计行 {@code SUM}；</li>
- *   <li>STYLE：合计行加粗 + 浅黄高亮。</li>
- * </ul>
- * Java 仅构造模拟数据。产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0006CustomerTierReportDemo {
 
     private static final String XML = "jquick/biz/formulas/0006_formulas_customer-tier-report.xml";
 
-    /** 导出：5 个分层客户 + 1 行合计，回读校验占比公式与合计行样式。 */
     @Test
     public void exportCustomerTier() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -99,11 +86,10 @@ public class Formulas0006CustomerTierReportDemo {
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
             Assert.assertEquals("0.00%", sheet.getRow(1).getCell(4).getCellStyle().getDataFormatString());
 
-            System.out.println("【场景6】客户分层报表导出: " + out.getAbsolutePath());
+            System.out.println("客户分层报表导出: " + out.getAbsolutePath());
         }
     }
 
-    /** 导入解析：读取导出的客户分层报表（先重算公式）。 */
     @Test
     public void importCustomerTier() throws Exception {
         File src = BizKit.outFile("formulas", "0006_formulas_customer-tier-report.xlsx");
@@ -117,7 +103,7 @@ public class Formulas0006CustomerTierReportDemo {
             Formulas0006CustomerTierReportService service = factory.createApi(Formulas0006CustomerTierReportService.class);
             List<JQuickRow> rows = service.importCustomerTier("field", "value");
 
-            System.out.println("【场景6】客户分层报表导入解析: " + rows.size() + " 行");
+            System.out.println("客户分层报表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    编码=" + r.get("code") + ", 名称=" + r.get("name")
                         + ", 等级=" + r.get("tier") + ", 成交额=" + r.get("amount") + ", 占比=" + r.get("ratio"));
@@ -126,7 +112,6 @@ public class Formulas0006CustomerTierReportDemo {
         }
     }
 
-    /** 构造一条客户分层明细（a=客户编码，b=客户名称，c=客户等级，d=年度成交额；e=贡献占比由 FORMULAS 计算，占位保列）。 */
     private static JQuickRow detail(String code, String name, String tier, double amount) {
         JQuickRow row = new JQuickRow();
         row.put("a", code);

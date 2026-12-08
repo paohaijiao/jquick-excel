@@ -39,22 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 83：设备点检记录填报表（数据校验填报类，🟢 纯 XML + 导入校验）。
- *
- * <p>业务：逐台设备登记点检人与运行参数，末尾一行汇总总运行时长；
- * 导入侧对填报内容做规则校验（编号 / 名称长度、运行时长整数与取值范围、温度上限、结论字典）。
- *
- * <p>导出侧合计在 {@code jquick/biz/validation/0054_validation_equipment-inspection-record.xml} 的 FORMULAS 里，
- * 导入侧校验在同一模板的 {@code VALIDATION} 里；Java 只构造填报数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Validation0054EquipmentInspectionRecordDemo {
 
     private static final String XML = "jquick/biz/validation/0054_validation_equipment-inspection-record.xml";
 
-    /** 导出：纯 XML 完成运行时长合计。 */
     @Test
     public void exportEquipmentInspectionRecord() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -97,12 +85,11 @@ public class Validation0054EquipmentInspectionRecordDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(7).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景83】设备点检记录填报表导出: " + out.getAbsolutePath()
+            System.out.println("设备点检记录填报表导出: " + out.getAbsolutePath()
                     + "，总运行时长 " + evaluator.evaluate(d8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取并校验设备点检记录填报表（先重算公式，再走 VALIDATION）。 */
     @Test
     public void importEquipmentInspectionRecord() throws Exception {
         File src = BizKit.outFile("validation", "0054_validation_equipment-inspection-record.xlsx");
@@ -116,7 +103,7 @@ public class Validation0054EquipmentInspectionRecordDemo {
             Validation0054EquipmentInspectionRecordService service = factory.createApi(Validation0054EquipmentInspectionRecordService.class);
             List<JQuickRow> rows = service.importEquipmentInspectionRecord("field", "value");
 
-            System.out.println("【场景83】设备点检记录填报表导入解析: " + rows.size() + " 行");
+            System.out.println("设备点检记录填报表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    设备编号=" + r.get("equipmentCode") + ", 设备名称=" + r.get("equipmentName")
                         + ", 点检人=" + r.get("inspector") + ", 运行时长=" + r.get("runningHours")
@@ -128,7 +115,6 @@ public class Validation0054EquipmentInspectionRecordDemo {
         }
     }
 
-    /** 构造一条点检记录（a=编号，b=名称，c=点检人，d=运行时长，e=温度，f=结论，g=备注）。 */
     private static JQuickRow equipment(String code, String name, String inspector, double runningHours,
                                        double temperature, String inspectionResult, String remark) {
         JQuickRow row = new JQuickRow();

@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 28：库存库龄分析表（库存盘点类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0028_style_inventory-aging-analysis.xml} 一一对应。
- * 金额占比、合计行与呆滞区间标红全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Style0028InventoryAgingAnalysisService {
 
-    /** 导出：库存库龄分析表（含呆滞区间标红）。 */
     void exportInventoryAging(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的库存库龄分析表。 */
     List<JQuickRow> importInventoryAging(@Param("field") String field, @Param("value") String value);
 }

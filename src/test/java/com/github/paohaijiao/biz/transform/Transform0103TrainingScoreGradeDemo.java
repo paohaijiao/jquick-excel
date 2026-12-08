@@ -37,21 +37,10 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 103：培训考核成绩等级表（🟢 纯 XML + TRANSFORM SPI 函数）。
- *
- * <p>业务：培训考核中分数换算为等级（≥90 A、≥80 B、≥60 C、其余 D），并规范化考核日期。
- * 转换规则全部写在 {@code jquick/biz/transform/0103_transform_training-score-grade.xml}：
- * 等级走自定义 SPI 函数 {@code grade}，考核日期由 FORMAT 按 {@code yyyy-MM-dd} 输出。
- * Java 侧只提供分数与日期原始数据，等级换算不落在代码里。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Transform0103TrainingScoreGradeDemo {
 
     private static final String XML = "jquick/biz/transform/0103_transform_training-score-grade.xml";
 
-    /** 导出：分数经 SPI grade 换算为等级，回读校验等级列与日期格式。 */
     @Test
     public void exportTrainingScoreGrade() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -81,12 +70,11 @@ public class Transform0103TrainingScoreGradeDemo {
             // 考核日期格式化
             Assert.assertEquals("yyyy-MM-dd", first.getCell(3).getCellStyle().getDataFormatString());
 
-            System.out.println("【场景103】培训考核成绩等级表导出: " + out.getAbsolutePath()
+            System.out.println("培训考核成绩等级表导出: " + out.getAbsolutePath()
                     + "，共 " + sheet.getLastRowNum() + " 行数据");
         }
     }
 
-    /** 导入解析：读取成绩等级表，按表头映射回字段。 */
     @Test
     public void importTrainingScoreGrade() throws Exception {
         File src = BizKit.outFile("transform", "0103_transform_training-score-grade.xlsx");
@@ -99,7 +87,7 @@ public class Transform0103TrainingScoreGradeDemo {
             Transform0103TrainingScoreGradeService service = factory.createApi(Transform0103TrainingScoreGradeService.class);
             List<JQuickRow> rows = service.importTrainingScoreGrade("field", "value");
 
-            System.out.println("【场景103】培训考核成绩等级表导入解析: " + rows.size() + " 行");
+            System.out.println("培训考核成绩等级表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    学号=" + r.get("studentNo") + ", 姓名=" + r.get("studentName")
                         + ", 等级=" + r.get("gradeLevel") + ", 考核日期=" + r.get("examDate") + ", 班级=" + r.get("className"));
@@ -110,7 +98,6 @@ public class Transform0103TrainingScoreGradeDemo {
         }
     }
 
-    /** 构造一名考生成绩（c 为分数，导出时经 SPI grade 换算为等级；d 为日期对象走 FORMAT）。 */
     private static JQuickRow student(String no, String name, int score, String examDate, String className) throws Exception {
         JQuickRow row = new JQuickRow();
         row.put("a", no);

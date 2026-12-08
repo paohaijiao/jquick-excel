@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 77：月度成本费用台账（台账汇总类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/merge/0077_merge_monthly-cost-ledger.xml} 一一对应。
- * 逐行差异、执行率与小计 / 合计由 XML 模板完成，Java 只做分组与占位行。
- */
 public interface Merge0077MonthlyCostLedgerService {
 
-    /** 导出：月度成本费用台账。 */
     void exportMonthlyCostLedger(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的月度成本费用台账。 */
     List<JQuickRow> importMonthlyCostLedger(@Param("field") String field, @Param("value") String value);
 }

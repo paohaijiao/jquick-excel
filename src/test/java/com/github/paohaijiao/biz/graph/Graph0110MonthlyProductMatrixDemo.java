@@ -38,24 +38,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 110：月度销量矩阵（🟢 纯 XML 无代码 + GRAPH 曲面图）。
- *
- * <p>业务：三个产品一至三月的销量矩阵，末行按月份汇总；附曲面图展示二维（产品 × 月份）分布。
- * 统计与图表全部写在 {@code jquick/biz/graph/0110_graph_monthly-product-matrix.xml}：
- * <ul>
- *   <li>FORMULAS：末行按月份 {@code SUM} 汇总；</li>
- *   <li>STYLE：合计行加粗高亮；</li>
- *   <li>GRAPH：曲面图（SURFACE），图表数据写入独立的「月度销量曲面图」sheet。</li>
- * </ul>
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Graph0110MonthlyProductMatrixDemo {
 
     private static final String XML = "jquick/biz/graph/0110_graph_monthly-product-matrix.xml";
 
-    /** 导出：3 个产品 + 1 行合计 + 曲面图，回读校验末行汇总与图表 sheet。 */
     @Test
     public void exportMonthlyProductMatrix() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -86,12 +72,11 @@ public class Graph0110MonthlyProductMatrixDemo {
             // 曲面图数据落在独立的「月度销量曲面图」sheet
             Assert.assertNotNull("应生成「月度销量曲面图」图表 sheet", wb.getSheet("月度销量曲面图"));
 
-            System.out.println("【场景110】月度销量矩阵导出: " + out.getAbsolutePath()
+            System.out.println("月度销量矩阵导出: " + out.getAbsolutePath()
                     + "，sheet 列表=" + wb.getNumberOfSheets() + " 个");
         }
     }
 
-    /** 导入解析：读取导出的月度销量矩阵（先重算公式），打印每行字段。 */
     @Test
     public void importMonthlyProductMatrix() throws Exception {
         File src = BizKit.outFile("graph", "0110_graph_monthly-product-matrix.xlsx");
@@ -105,7 +90,7 @@ public class Graph0110MonthlyProductMatrixDemo {
             Graph0110MonthlyProductMatrixService service = factory.createApi(Graph0110MonthlyProductMatrixService.class);
             List<JQuickRow> rows = service.importMonthlyProductMatrix("field", "value");
 
-            System.out.println("【场景110】月度销量矩阵导入解析: " + rows.size() + " 行");
+            System.out.println("月度销量矩阵导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    产品=" + r.get("product") + ", 1月=" + r.get("jan")
                         + ", 2月=" + r.get("feb") + ", 3月=" + r.get("mar"));
@@ -114,7 +99,6 @@ public class Graph0110MonthlyProductMatrixDemo {
         }
     }
 
-    /** 构造一条产品明细（三列为直接值，末行汇总由 FORMULAS 计算）。 */
     private static JQuickRow detail(String product, double jan, double feb, double mar) {
         JQuickRow row = new JQuickRow();
         row.put("a", product);
@@ -124,7 +108,6 @@ public class Graph0110MonthlyProductMatrixDemo {
         return row;
     }
 
-    /** 合计行：只写「合计」文字，其余列以空值占位（必须补齐全部映射列）。 */
     private static JQuickRow totalRow() {
         JQuickRow row = new JQuickRow();
         row.put("a", "合计");

@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 40：销售提成计算表（绩效考核类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0040_style_sales-commission.xml} 一一对应。
- * 达成率、提成金额、合计行与未达成标红全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Style0040SalesCommissionService {
 
-    /** 导出：销售提成计算表。 */
     void exportSalesCommission(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的销售提成计算表。 */
     List<JQuickRow> importSalesCommission(@Param("field") String field, @Param("value") String value);
 }

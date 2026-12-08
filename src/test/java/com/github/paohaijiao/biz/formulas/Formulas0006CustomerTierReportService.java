@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 6：客户分层报表（🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0006_formulas_customer-tier-report.xml} 一一对应。
- * 贡献占比与合计全部由模板 FORMULAS 计算，Java 仅构造模拟数据。
- */
 public interface Formulas0006CustomerTierReportService {
 
-    /** 导出：客户分层报表（A/B/C 分层明细 + 贡献占比 + 合计）。 */
     void exportCustomerTier(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的客户分层报表。 */
     List<JQuickRow> importCustomerTier(@Param("field") String field, @Param("value") String value);
 }

@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 21：销项发票台账（费用票据类，🟢 纯 XML） ====================
-  业务：对外开具的销项增值税发票登记，逐行算「税额 = 不含税金额 × 税率」与「价税合计 = 不含税金额 + 税额」，
-        末尾一行汇总；作废发票的开票状态单元格标红，提示不可计入当期销项。
-
-  🟢 全部统计逻辑在 XML：
-    FORMAT  ：开票日期 yyyy-MM-dd，金额千分位两位小数，税率百分比
-    FORMULAS：逐行乘法（税额）与加法（价税合计）；合计行 SUM 汇总
-    STYLE   ：合计行加粗高亮；异常开票状态单元格 font color:red + bold
-  表头深蓝底白字加粗、隔行浅灰斑马纹由框架默认样式提供；Java 只构造模拟数据。
-
-  Java 侧给出的行布局：
-      第1行   表头
-      第2..6行 5 张销项发票（第 6 行「东尚科技」作废，H6 标红）
-      第7行   合计
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0021OutputVatInvoiceLedgerService">
 
     <!-- 导出：销项发票台账 -->

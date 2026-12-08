@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 23：票据登记台账（费用票据类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0023_formulas_bill-register-ledger.xml} 一一对应。
- * 票据期限、票面金额合计与样式高亮全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Formulas0023BillRegisterLedgerService {
 
-    /** 导出：票据登记台账。 */
     void exportBillRegister(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的票据登记台账。 */
     List<JQuickRow> importBillRegister(@Param("field") String field, @Param("value") String value);
 }

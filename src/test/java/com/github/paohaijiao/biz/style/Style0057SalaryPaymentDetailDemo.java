@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 57：员工薪资发放明细（台账汇总类，🟢 纯 XML）。
- *
- * <p>业务：按月登记员工应发工资、社保公积金与个人所得税，逐行算
- * 「实发工资 = 应发 - 社保公积金 - 个税」，末尾一行汇总各列，个税最高者标红。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0057_style_salary-payment-detail.xml}：
- * FORMULAS 做逐行减法与合计 SUM，STYLE 给合计行高亮、给个税最高者标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0057SalaryPaymentDetailDemo {
 
     private static final String XML = "jquick/biz/style/0057_style_salary-payment-detail.xml";
 
-    /** 导出：纯 XML 完成实发工资、各列合计与个税最高者标红。 */
     @Test
     public void exportSalaryPaymentDetail() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -109,12 +97,11 @@ public class Style0057SalaryPaymentDetailDemo {
             Assert.assertEquals("个税最高应标红", (int) IndexedColors.RED.getIndex(),
                     (int) ((XSSFCellStyle) sheet.getRow(3).getCell(5).getCellStyle()).getFont().getColor());
 
-            System.out.println("【场景57】员工薪资发放明细导出: " + out.getAbsolutePath()
+            System.out.println("员工薪资发放明细导出: " + out.getAbsolutePath()
                     + "，实发工资合计 " + evaluator.evaluate(g7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的员工薪资发放明细（先重算公式）。 */
     @Test
     public void importSalaryPaymentDetail() throws Exception {
         File src = BizKit.outFile("style", "0057_style_salary-payment-detail.xlsx");
@@ -128,7 +115,7 @@ public class Style0057SalaryPaymentDetailDemo {
             Style0057SalaryPaymentDetailService service = factory.createApi(Style0057SalaryPaymentDetailService.class);
             List<JQuickRow> rows = service.importSalaryPaymentDetail("field", "value");
 
-            System.out.println("【场景57】员工薪资发放明细导入解析: " + rows.size() + " 行");
+            System.out.println("员工薪资发放明细导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    工号=" + r.get("employeeNo") + ", 姓名=" + r.get("name")
                         + ", 部门=" + r.get("department") + ", 应发=" + r.get("grossPay")
@@ -140,7 +127,6 @@ public class Style0057SalaryPaymentDetailDemo {
         }
     }
 
-    /** 构造一条薪资明细（a=工号，b=姓名，c=部门，d=应发，e=社保，f=个税，g 留空由 FORMULAS 计算）。 */
     private static JQuickRow staff(String employeeNo, String name, String department,
                                    double grossPay, double socialSecurity, double incomeTax) {
         JQuickRow row = new JQuickRow();

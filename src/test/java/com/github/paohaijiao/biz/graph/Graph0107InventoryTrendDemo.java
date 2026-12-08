@@ -38,25 +38,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 107：库存量趋势（🟢 纯 XML 无代码 + GRAPH 三维面积图）。
- *
- * <p>业务：按月登记期初 / 入库 / 出库，滚动计算期末（期末 = 期初 + 入库 - 出库），末行汇总；
- * 附三维面积图看库存趋势。统计与图表全部写在
- * {@code jquick/biz/graph/0107_graph_inventory-trend.xml}：
- * <ul>
- *   <li>FORMULAS：行内期末滚动引用上一行（{@code E3='E2+C3-D3'}）、末行入库 / 出库汇总；</li>
- *   <li>STYLE：合计行加粗高亮；</li>
- *   <li>GRAPH：三维面积图（AREA3D），图表数据写入独立的「库存量趋势图」sheet。</li>
- * </ul>
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Graph0107InventoryTrendDemo {
 
     private static final String XML = "jquick/biz/graph/0107_graph_inventory-trend.xml";
 
-    /** 导出：4 个月 + 1 行合计 + 三维面积图，回读校验滚动期末、汇总与图表 sheet。 */
     @Test
     public void exportInventoryTrend() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -96,12 +81,11 @@ public class Graph0107InventoryTrendDemo {
             // 三维面积图数据落在独立的「库存量趋势图」sheet
             Assert.assertNotNull("应生成「库存量趋势图」图表 sheet", wb.getSheet("库存量趋势图"));
 
-            System.out.println("【场景107】库存量趋势导出: " + out.getAbsolutePath()
+            System.out.println("库存量趋势导出: " + out.getAbsolutePath()
                     + "，sheet 列表=" + wb.getNumberOfSheets() + " 个");
         }
     }
 
-    /** 导入解析：读取导出的库存量趋势（先重算公式），打印每行字段。 */
     @Test
     public void importInventoryTrend() throws Exception {
         File src = BizKit.outFile("graph", "0107_graph_inventory-trend.xlsx");
@@ -115,7 +99,7 @@ public class Graph0107InventoryTrendDemo {
             Graph0107InventoryTrendService service = factory.createApi(Graph0107InventoryTrendService.class);
             List<JQuickRow> rows = service.importInventoryTrend("field", "value");
 
-            System.out.println("【场景107】库存量趋势导入解析: " + rows.size() + " 行");
+            System.out.println("库存量趋势导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    月份=" + r.get("month") + ", 期初=" + r.get("opening") + ", 期末=" + r.get("closing"));
             }
@@ -123,7 +107,6 @@ public class Graph0107InventoryTrendDemo {
         }
     }
 
-    /** 构造一条月度明细（e=期末由 FORMULAS 滚动计算，占位保列）。 */
     private static JQuickRow detail(String month, double opening, double inbound, double outbound) {
         JQuickRow row = new JQuickRow();
         row.put("a", month);
@@ -134,7 +117,6 @@ public class Graph0107InventoryTrendDemo {
         return row;
     }
 
-    /** 合计行：只写「合计」文字，其余列以空值占位（必须补齐全部映射列）。 */
     private static JQuickRow totalRow() {
         JQuickRow row = new JQuickRow();
         row.put("a", "合计");

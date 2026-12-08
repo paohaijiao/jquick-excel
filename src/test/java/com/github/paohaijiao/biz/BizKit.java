@@ -22,17 +22,9 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 
-/**
- * biz 业务 Demo 公共支撑：统一输出目录与公式重算工具。
- *
- * <p>本类只提供测试基础设施（输出目录、Excel 公式重算），不承载任何业务聚合计算；
- * 各场景的统计、样式、格式化一律由对应的 XML 模板完成。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public final class BizKit {
 
-    /** 全部 biz 场景的 Excel 产物目录。 */
+    /** Excel 产物目录。 */
     public static final File OUT_DIR = new File("D:" + File.separator + "test" + File.separator + "excel" + File.separator + "biz");
 
     static {
@@ -47,7 +39,7 @@ public final class BizKit {
     /**
      * 按技术分类返回产物文件，并自动创建技术子目录。
      *
-     * <p>biz 场景按主导技术元素分子包后，产物也落到对应技术子目录，
+     * <p>产物按技术分类落入对应子目录，
      * 例如 {@code outFile("transform", "0001_transform_demo.xlsx")}
      * 对应 {@code D:\test\excel\biz\transform\0001_transform_demo.xlsx}。
      *

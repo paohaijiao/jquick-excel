@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 90：销售退货分析表（其他拓展类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0090_style_sales-return-analysis.xml} 一一对应。
- * 退货金额、退货率、各列合计与最高退货率标红全部由 XML 模板完成，Java 只构造数据。
- */
 public interface Style0090SalesReturnAnalysisService {
 
-    /** 导出：销售退货分析表。 */
     void exportSalesReturnAnalysis(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的销售退货分析表。 */
     List<JQuickRow> importSalesReturnAnalysis(@Param("field") String field, @Param("value") String value);
 }

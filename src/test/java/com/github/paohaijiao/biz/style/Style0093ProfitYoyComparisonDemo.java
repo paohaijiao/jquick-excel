@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 93：利润同比对比分析表（数据对比差异类，🟢 纯 XML）。
- *
- * <p>业务：逐利润表项目登记本期与上期金额，算「同比增长额 = 本期 - 上期」
- * 「同比增长率 = 同比增长额 / 上期金额」，末尾一行汇总两期金额并给出整体增长；增长率最低项标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0093_style_profit-yoy-comparison.xml}：
- * FORMULAS 求逐行增长额 / 增长率、SUM 求两期合计、B7-C7 与 D7/C7 求整体口径，
- * STYLE 给合计行高亮、给增长率最低项标红；Java 只构造数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0093ProfitYoyComparisonDemo {
 
     private static final String XML = "jquick/biz/style/0093_style_profit-yoy-comparison.xml";
 
-    /** 导出：纯 XML 完成逐行同比、两期合计与整体增长。 */
     @Test
     public void exportProfitYoyComparison() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -110,12 +97,11 @@ public class Style0093ProfitYoyComparisonDemo {
             Assert.assertTrue("最低增长率应加粗", rateStyle.getFont().getBold());
             Assert.assertEquals("最低增长率应标红", (int) IndexedColors.RED.getIndex(), (int) rateStyle.getFont().getColor());
 
-            System.out.println("【场景93】利润同比对比分析表导出: " + out.getAbsolutePath()
+            System.out.println("利润同比对比分析表导出: " + out.getAbsolutePath()
                     + "，整体增长额 " + evaluator.evaluate(d7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的利润同比对比分析表（先重算公式）。 */
     @Test
     public void importProfitYoyComparison() throws Exception {
         File src = BizKit.outFile("style", "0093_style_profit-yoy-comparison.xlsx");
@@ -129,7 +115,7 @@ public class Style0093ProfitYoyComparisonDemo {
             Style0093ProfitYoyComparisonService service = factory.createApi(Style0093ProfitYoyComparisonService.class);
             List<JQuickRow> rows = service.importProfitYoyComparison("field", "value");
 
-            System.out.println("【场景93】利润同比对比分析表导入解析: " + rows.size() + " 行");
+            System.out.println("利润同比对比分析表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    项目=" + r.get("itemName") + ", 本期金额=" + r.get("currentAmount")
                         + ", 上期金额=" + r.get("previousAmount") + ", 同比增长额=" + r.get("growthAmount")
@@ -140,7 +126,6 @@ public class Style0093ProfitYoyComparisonDemo {
         }
     }
 
-    /** 构造一个利润表项目（a=项目，b=本期，c=上期，d/e 留空）。 */
     private static JQuickRow item(String itemName, double currentAmount, double previousAmount) {
         JQuickRow row = new JQuickRow();
         row.put("a", itemName);

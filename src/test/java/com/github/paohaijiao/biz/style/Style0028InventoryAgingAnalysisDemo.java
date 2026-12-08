@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 28：库存库龄分析表（库存盘点类，🟢 纯 XML）。
- *
- * <p>业务：把库存按库龄区间分层，统计各区间物料种类数、库存金额与金额占比，末尾一行汇总；
- * 库龄最长的区间单元格标红，提示呆滞库存风险。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0028_style_inventory-aging-analysis.xml}：
- * FORMULAS 做逐行占比 = 本区间金额 / 库存金额合计，合计行 SUM 汇总；
- * STYLE 给合计行高亮并给呆滞区间标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0028InventoryAgingAnalysisDemo {
 
     private static final String XML = "jquick/biz/style/0028_style_inventory-aging-analysis.xml";
 
-    /** 导出：纯 XML 完成金额占比、合计行汇总与呆滞区间标红。 */
     @Test
     public void exportInventoryAging() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -109,12 +96,11 @@ public class Style0028InventoryAgingAnalysisDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(5).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景28】库存库龄分析表导出: " + out.getAbsolutePath()
+            System.out.println("库存库龄分析表导出: " + out.getAbsolutePath()
                     + "，库存金额合计 " + evaluator.evaluate(c6).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的库存库龄分析表（先重算公式）。 */
     @Test
     public void importInventoryAging() throws Exception {
         File src = BizKit.outFile("style", "0028_style_inventory-aging-analysis.xlsx");
@@ -128,7 +114,7 @@ public class Style0028InventoryAgingAnalysisDemo {
             Style0028InventoryAgingAnalysisService service = factory.createApi(Style0028InventoryAgingAnalysisService.class);
             List<JQuickRow> rows = service.importInventoryAging("field", "value");
 
-            System.out.println("【场景28】库存库龄分析表导入解析: " + rows.size() + " 行");
+            System.out.println("库存库龄分析表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    区间=" + r.get("agingBucket") + ", 种类=" + r.get("skuCount")
                         + ", 金额=" + r.get("stockAmount") + ", 占比=" + r.get("amountRatio"));
@@ -138,7 +124,6 @@ public class Style0028InventoryAgingAnalysisDemo {
         }
     }
 
-    /** 构造一条库龄区间（a=区间，b=种类数，c=库存金额，e=风险等级）。 */
     private static JQuickRow bucket(String agingBucket, int skuCount, double amount, String riskLevel) {
         JQuickRow row = new JQuickRow();
         row.put("a", agingBucket);

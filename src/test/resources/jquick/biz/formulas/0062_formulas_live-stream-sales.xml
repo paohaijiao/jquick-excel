@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 62：直播带货销售明细（其他拓展类，🟢 纯 XML） ====================
-  业务：按直播场次登记带货商品，逐行算「销售额 = 销售数量 × 单价」与「佣金 = 销售额 × 佣金比例」，
-        末尾一行汇总销售额与佣金。
-
-  🟢 标记含义：逐行乘法与合计全部写在 XML 中 ——
-        FORMULAS 用 D*E 求销售额、F*G 求佣金、SUM 求合计，
-        STYLE 给合计行高亮，Java 只负责构造直播销售数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 条带货明细
-      第7行     销售额与佣金合计
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0062LiveStreamSalesService">
 
     <!-- 导出：直播带货销售明细 -->

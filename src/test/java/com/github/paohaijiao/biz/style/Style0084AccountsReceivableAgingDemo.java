@@ -40,24 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 84：应收账款账龄分析表（其他拓展类，🟢 纯 XML）。
- *
- * <p>业务：按客户拆分应收账龄区间（30 天内 / 31-60 天 / 61 天以上），
- * 算「逾期金额 = 31-60 天 + 61 天以上」「逾期占比 = 逾期金额 / 应收金额」，
- * 末尾一行汇总各账龄区间与整体逾期占比；逾期占比最高的客户标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0084_style_accounts-receivable-aging.xml}：
- * FORMULAS 求逐行逾期金额 / 占比、SUM 求各区间合计，STYLE 给合计行高亮、给最高逾期占比标红；
- * Java 只构造账龄数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0084AccountsReceivableAgingDemo {
 
     private static final String XML = "jquick/biz/style/0084_style_accounts-receivable-aging.xml";
 
-    /** 导出：纯 XML 完成逐行逾期金额、占比、合计与最高占比标红。 */
     @Test
     public void exportAccountsReceivableAging() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -114,12 +100,11 @@ public class Style0084AccountsReceivableAgingDemo {
             Assert.assertTrue("最高逾期占比应加粗", highStyle.getFont().getBold());
             Assert.assertEquals("最高逾期占比应标红", (int) IndexedColors.RED.getIndex(), (int) highStyle.getFont().getColor());
 
-            System.out.println("【场景84】应收账款账龄分析表导出: " + out.getAbsolutePath()
+            System.out.println("应收账款账龄分析表导出: " + out.getAbsolutePath()
                     + "，整体逾期占比 " + evaluator.evaluate(g7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的应收账款账龄分析表（先重算公式）。 */
     @Test
     public void importAccountsReceivableAging() throws Exception {
         File src = BizKit.outFile("style", "0084_style_accounts-receivable-aging.xlsx");
@@ -133,7 +118,7 @@ public class Style0084AccountsReceivableAgingDemo {
             Style0084AccountsReceivableAgingService service = factory.createApi(Style0084AccountsReceivableAgingService.class);
             List<JQuickRow> rows = service.importAccountsReceivableAging("field", "value");
 
-            System.out.println("【场景84】应收账款账龄分析表导入解析: " + rows.size() + " 行");
+            System.out.println("应收账款账龄分析表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    客户=" + r.get("customer") + ", 应收金额=" + r.get("receivableAmount")
                         + ", 30天内=" + r.get("within30") + ", 31-60天=" + r.get("days31to60")
@@ -145,7 +130,6 @@ public class Style0084AccountsReceivableAgingDemo {
         }
     }
 
-    /** 构造一个客户（a=客户名称，b=应收金额，c=30天内，d=31-60天，e=61天以上，f/g 留空）。 */
     private static JQuickRow customer(String customer, double receivableAmount, double within30,
                                       double days31to60, double over60) {
         JQuickRow row = new JQuickRow();

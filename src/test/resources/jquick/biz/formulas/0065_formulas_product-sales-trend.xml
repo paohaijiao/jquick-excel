@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ================== 场景 65：产品销售月度趋势表（自助报表类，🟢 纯 XML） ==================
-  业务：按月份登记单一产品的销售数量与单价，逐行算「销售额 = 数量 × 单价」，
-        并逐月算「环比增长率 = (本期销售额 - 上期销售额) / 上期销售额」，末尾一行汇总数量与销售额。
-
-  🟢 标记含义：逐行乘法、环比与合计全部写在 XML 中 ——
-        FORMULAS 用 B*C 求销售额、(Dn-Dm)/Dm 求环比、SUM 求合计，
-        STYLE 给合计行高亮，Java 只负责构造月度趋势数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 个月度明细（首月无环比，E2 留空）
-      第7行     数量与销售额合计
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0065ProductSalesTrendService">
 
     <!-- 导出：产品销售月度趋势表 -->

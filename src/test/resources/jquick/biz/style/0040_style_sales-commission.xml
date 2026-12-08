@@ -1,23 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 40：销售提成计算表（绩效考核类，🟢 纯 XML） ====================
-  业务：按销售员核算目标达成情况，逐行算「达成率 = 实际销售额 / 销售目标」与
-        「提成金额 = 实际销售额 × 提成比例」，未达成目标的销售员达成率标红；
-        末尾一行汇总目标、实际销售额与提成金额，并给出整体达成率。
-
-  🟢 全部统计逻辑在 XML：
-    FORMAT  ：金额千分位两位小数，达成率 / 提成比例百分比两位小数
-    FORMULAS：逐行除法求达成率、乘法求提成；合计行 SUM 金额后相除求整体达成率
-    STYLE   ：合计行加粗 + 浅黄高亮；未达成销售员的达成率标红
-  表头深蓝底白字加粗、隔行浅灰斑马纹由框架默认样式提供；Java 只构造模拟数据。
-
-  Java 侧给出的行布局：
-      第1行    表头
-      第2..6行 5 名销售员（达成率、提成金额留空由 FORMULAS 计算，其中一名未达成）
-      第7行    合计
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0040SalesCommissionService">
 
     <!-- 导出：销售提成计算表 -->

@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 75：研发项目里程碑进度表（计划排期类，🟢 纯 XML） ====================
-  业务：逐行登记里程碑的计划工时与实际工时，算「偏差工时 = 计划 - 实际」与「工时达成率 = 计划 / 实际」，
-        末尾一行汇总总计划工时、总实际工时、总偏差与整体达成率；达成率最低的里程碑标红。
-
-  🟢 标记含义：逐行偏差与达成率、合计全部写在 XML 中 ——
-        FORMULAS 用 C-D 求偏差、C/D 求达成率、SUM 求各列合计，
-        STYLE 给合计行高亮、给达成率最低的里程碑标红，Java 只负责构造进度数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 个里程碑（第 2 个「系统设计」达成率最低，Excel 第 3 行）
-      第7行     工时合计
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0075ProjectMilestoneProgressService">
 
     <!-- 导出：研发项目里程碑进度表 -->

@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 20：进项发票台账（费用票据类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0020_formulas_input-vat-invoice-ledger.xml} 一一对应。
- * 进项税额、价税合计与合计行全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Formulas0020InputVatInvoiceLedgerService {
 
-    /** 导出：进项发票台账。 */
     void exportInputVatInvoice(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的进项发票台账。 */
     List<JQuickRow> importInputVatInvoice(@Param("field") String field, @Param("value") String value);
 }

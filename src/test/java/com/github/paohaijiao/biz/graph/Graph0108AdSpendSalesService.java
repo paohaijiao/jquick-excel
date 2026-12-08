@@ -20,18 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 108：广告投产分析（🟢 纯 XML + SCATTER 散点图）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/graph/0108_graph_ad-spend-sales.xml} 中的
- * {@code <excel name=...>} 一一对应。投产比与末行汇总由模板 FORMULAS 计算，
- * 散点图由模板 GRAPH 声明，Java 仅负责构造模拟数据。
- */
 public interface Graph0108AdSpendSalesService {
 
-    /** 导出：广告投产分析（投入 / 产出 / 投产比 + 散点图）。 */
     void exportAdSpendSales(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的广告投产分析，按表头映射回字段。 */
     List<JQuickRow> importAdSpendSales(@Param("field") String field, @Param("value") String value);
 }

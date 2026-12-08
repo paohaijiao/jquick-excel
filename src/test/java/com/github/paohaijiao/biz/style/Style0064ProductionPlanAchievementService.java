@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 64：生产计划达成率表（计划排期类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0064_style_production-plan-achievement.xml} 一一对应。
- * 达成率、平均达成率与未达成标红全部由 XML 模板完成，Java 只构造排期数据。
- */
 public interface Style0064ProductionPlanAchievementService {
 
-    /** 导出：生产计划达成率表。 */
     void exportProductionPlanAchievement(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的计划达成率表。 */
     List<JQuickRow> importProductionPlanAchievement(@Param("field") String field, @Param("value") String value);
 }

@@ -1,21 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 27：库存盘点差异表（库存盘点类，🟡 Java 预处理） ====================
-  业务：按仓库归集盘点结果，逐行算「差异数量 = 实盘 - 账面」与「差异金额 = 差异数量 × 单价」，
-        每个仓库后跟一行差异小计，末尾一行合计；仓库名称列纵向合并成一个区块。
-
-  🟡 标记含义：Java 只负责「按仓库分组、插入小计 / 合计占位行、确定合并范围」，
-              差异数量、差异金额与小计由 XML 的 FORMULAS 计算，样式与合并由模板声明。
-
-  Java 侧给出的分组布局：
-      第1行    表头
-      第2..4行  一号仓（3 项物料）   第5行  一号仓小计
-      第6..7行  二号仓（2 项物料）   第8行  二号仓小计
-      第9行    合计
-  合并范围由布局推导：一号仓 A2:A4、二号仓 A6:A7（MERGE_WITH_FIRST 保留首值）。
--->
 <excels namespace="com.github.paohaijiao.biz.merge.Merge0027InventoryCountVarianceService">
 
     <!-- 导出：库存盘点差异表 -->

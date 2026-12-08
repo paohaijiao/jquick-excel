@@ -1,16 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ================== 场景 109：员工能力评估（🟢 纯 XML + RADAR 雷达图） ==================
-  业务：三位员工在技术 / 沟通 / 协作 / 执行四个维度的评分，末行算各人平均分；配雷达图看能力画像。
-
-  本场景统计逻辑全部写在 XML（🟢 无 Java 计算）：
-    * FORMAT  ：评分 2 位小数
-    * FORMULAS：末行 AVERAGE 计算各人平均分
-    * STYLE   ：平均行加粗 + 浅黄高亮
-    * GRAPH   ：雷达图（RADAR），图表数据落在独立的「员工能力雷达图」sheet
--->
 <excels namespace="com.github.paohaijiao.biz.graph.Graph0109EmployeeSkillRadarService">
 
     <!-- 导出：员工能力评估 -->

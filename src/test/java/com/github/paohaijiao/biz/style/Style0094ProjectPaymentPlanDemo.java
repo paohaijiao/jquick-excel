@@ -42,24 +42,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 94：工程项目进度款支付计划表（计划排期类，🟢 纯 XML）。
- *
- * <p>业务：逐工程节点登记合同金额与完成进度，算「应付进度款 = 合同金额 × 完成进度」
- * 「待付金额 = 应付进度款 - 已付金额」，末尾一行汇总合同、应付与已付并给出待付合计；
- * 待付金额最大的节点标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0094_style_project-payment-plan.xml}：
- * FORMULAS 求逐行应付进度款 / 待付、SUM 求各列合计、E8-F8 求待付合计，
- * STYLE 给合计行高亮、给待付最大节点标红；Java 只构造节点数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0094ProjectPaymentPlanDemo {
 
     private static final String XML = "jquick/biz/style/0094_style_project-payment-plan.xml";
 
-    /** 导出：纯 XML 完成逐行应付进度款、待付、合计与待付最大节点标红。 */
     @Test
     public void exportProjectPaymentPlan() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -120,12 +106,11 @@ public class Style0094ProjectPaymentPlanDemo {
             Assert.assertTrue("待付最大节点应加粗", pendingStyle.getFont().getBold());
             Assert.assertEquals("待付最大节点应标红", (int) IndexedColors.RED.getIndex(), (int) pendingStyle.getFont().getColor());
 
-            System.out.println("【场景94】工程项目进度款支付计划表导出: " + out.getAbsolutePath()
+            System.out.println("工程项目进度款支付计划表导出: " + out.getAbsolutePath()
                     + "，合计待付 " + evaluator.evaluate(g8).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的工程项目进度款支付计划表（先重算公式）。 */
     @Test
     public void importProjectPaymentPlan() throws Exception {
         File src = BizKit.outFile("style", "0094_style_project-payment-plan.xlsx");
@@ -139,7 +124,7 @@ public class Style0094ProjectPaymentPlanDemo {
             Style0094ProjectPaymentPlanService service = factory.createApi(Style0094ProjectPaymentPlanService.class);
             List<JQuickRow> rows = service.importProjectPaymentPlan("field", "value");
 
-            System.out.println("【场景94】工程项目进度款支付计划表导入解析: " + rows.size() + " 行");
+            System.out.println("工程项目进度款支付计划表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    工程节点=" + r.get("projectNode") + ", 计划完成日=" + r.get("planDate")
                         + ", 合同金额=" + r.get("contractAmount") + ", 完成进度=" + r.get("progress")
@@ -151,7 +136,6 @@ public class Style0094ProjectPaymentPlanDemo {
         }
     }
 
-    /** 构造一个工程节点（a=节点，b=计划完成日，c=合同金额，d=完成进度，e/g 留空，f=已付金额）。 */
     private static JQuickRow node(String projectNode, Date planDate, double contractAmount,
                                   double progress, double paidAmount) {
         JQuickRow row = new JQuickRow();
@@ -165,7 +149,6 @@ public class Style0094ProjectPaymentPlanDemo {
         return row;
     }
 
-    /** 构造日期（月份按自然月 1-12 传入）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

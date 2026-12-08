@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 27：库存盘点差异表（库存盘点类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/merge/0027_merge_inventory-count-variance.xml} 一一对应。
- * Java 只按仓库分组并插入小计 / 合计占位行，差异数量、差异金额与样式高亮由 XML 模板完成。
- */
 public interface Merge0027InventoryCountVarianceService {
 
-    /** 导出：库存盘点差异表（按仓库分组、带小计与仓库纵向合并）。 */
     void exportInventoryCountVariance(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的库存盘点差异表。 */
     List<JQuickRow> importInventoryCountVariance(@Param("field") String field, @Param("value") String value);
 }

@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 53：招标比价定标记录（数据对比差异类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0053_formulas_bid-comparison-record.xml} 一一对应。
- * 综合评分、平均报价 / 评分与样式全部由 XML 模板完成，Java 只构造投标数据。
- */
 public interface Formulas0053BidComparisonRecordService {
 
-    /** 导出：招标比价定标记录。 */
     void exportBidComparisonRecord(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的招标比价定标记录。 */
     List<JQuickRow> importBidComparisonRecord(@Param("field") String field, @Param("value") String value);
 }

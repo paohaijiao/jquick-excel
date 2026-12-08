@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 53：招标比价定标记录（数据对比差异类，🟢 纯 XML）。
- *
- * <p>业务：多家投标单位比价，按「技术得分 × 70% + 业绩得分 × 30%」算综合评分，
- * 末尾一行给出平均报价与平均综合评分，报价最高的投标单位标红。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/formulas/0053_formulas_bid-comparison-record.xml}：
- * FORMULAS 用带权重算式求综合评分、AVERAGE 求均值，STYLE 给均值行高亮、给最高报价标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0053BidComparisonRecordDemo {
 
     private static final String XML = "jquick/biz/formulas/0053_formulas_bid-comparison-record.xml";
 
-    /** 导出：纯 XML 完成加权综合评分、均值汇总与最高报价标红。 */
     @Test
     public void exportBidComparisonRecord() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -104,12 +92,11 @@ public class Formulas0053BidComparisonRecordDemo {
             Assert.assertEquals("最高报价应标红", (int) IndexedColors.RED.getIndex(),
                     (int) ((XSSFCellStyle) sheet.getRow(3).getCell(1).getCellStyle()).getFont().getColor());
 
-            System.out.println("【场景53】招标比价定标记录导出: " + out.getAbsolutePath()
+            System.out.println("招标比价定标记录导出: " + out.getAbsolutePath()
                     + "，平均综合评分 " + evaluator.evaluate(e7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的招标比价定标记录（先重算公式）。 */
     @Test
     public void importBidComparisonRecord() throws Exception {
         File src = BizKit.outFile("formulas", "0053_formulas_bid-comparison-record.xlsx");
@@ -123,7 +110,7 @@ public class Formulas0053BidComparisonRecordDemo {
             Formulas0053BidComparisonRecordService service = factory.createApi(Formulas0053BidComparisonRecordService.class);
             List<JQuickRow> rows = service.importBidComparisonRecord("field", "value");
 
-            System.out.println("【场景53】招标比价定标记录导入解析: " + rows.size() + " 行");
+            System.out.println("招标比价定标记录导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    投标单位=" + r.get("bidder") + ", 报价=" + r.get("quote")
                         + ", 技术分=" + r.get("techScore") + ", 业绩分=" + r.get("perfScore")
@@ -134,7 +121,6 @@ public class Formulas0053BidComparisonRecordDemo {
         }
     }
 
-    /** 构造一家投标单位（a=单位，b=报价，c=技术分，d=业绩分，f=结果，e 留空由 FORMULAS 计算）。 */
     private static JQuickRow bidder(String bidder, double quote, double techScore, double perfScore, String result) {
         JQuickRow row = new JQuickRow();
         row.put("a", bidder);

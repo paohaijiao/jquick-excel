@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 24：增值税税负分析表（费用票据类，🟢 纯 XML） ====================
-  业务：按季度分析增值税税负，逐行算「应纳增值税 = 销项税额 - 进项税额」与「税负率 = 应纳增值税 / 销售收入」，
-        末尾一行汇总；税负最高的季度税负率单元格标红，提示重点关注。
-
-  🟢 全部统计逻辑在 XML：
-    FORMAT  ：金额千分位两位小数，税负率百分比两位小数
-    FORMULAS：逐行减法（应纳增值税）与除法（税负率）；合计行 SUM 汇总，应纳增值税由两个合计相减得出
-    STYLE   ：合计行加粗高亮；税负异常单元格 font color:red + bold
-  表头深蓝底白字加粗、隔行浅灰斑马纹由框架默认样式提供；Java 只构造模拟数据。
-
-  Java 侧给出的行布局：
-      第1行   表头
-      第2..5行 四个季度（第 4 行 2026Q3 税负最高，F4 标红）
-      第6行   合计
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0024VatBurdenAnalysisService">
 
     <!-- 导出：增值税税负分析表 -->

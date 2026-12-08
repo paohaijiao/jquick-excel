@@ -40,23 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 99：销售团队业绩排行榜（绩效考核类，🟢 纯 XML）。
- *
- * <p>业务：逐销售员登记销售目标与实际业绩，算「完成率 = 实际业绩 / 销售目标」，
- * 末尾一行汇总目标与业绩并给出整体完成率；完成率最低的销售员标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0099_style_sales-team-ranking.xml}：
- * FORMULAS 求逐行完成率、SUM 求目标 / 业绩合计、E7/D7 求整体完成率，
- * STYLE 给合计行高亮、给完成率最低者标红；Java 只构造数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0099SalesTeamRankingDemo {
 
     private static final String XML = "jquick/biz/style/0099_style_sales-team-ranking.xml";
 
-    /** 导出：纯 XML 完成逐行完成率、目标 / 业绩合计与整体完成率。 */
     @Test
     public void exportSalesTeamRanking() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -116,12 +103,11 @@ public class Style0099SalesTeamRankingDemo {
             Assert.assertTrue("最低完成率应加粗", rateStyle.getFont().getBold());
             Assert.assertEquals("最低完成率应标红", (int) IndexedColors.RED.getIndex(), (int) rateStyle.getFont().getColor());
 
-            System.out.println("【场景99】销售团队业绩排行榜导出: " + out.getAbsolutePath()
+            System.out.println("销售团队业绩排行榜导出: " + out.getAbsolutePath()
                     + "，整体完成率 " + evaluator.evaluate(f7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的销售团队业绩排行榜（先重算公式）。 */
     @Test
     public void importSalesTeamRanking() throws Exception {
         File src = BizKit.outFile("style", "0099_style_sales-team-ranking.xlsx");
@@ -135,7 +121,7 @@ public class Style0099SalesTeamRankingDemo {
             Style0099SalesTeamRankingService service = factory.createApi(Style0099SalesTeamRankingService.class);
             List<JQuickRow> rows = service.importSalesTeamRanking("field", "value");
 
-            System.out.println("【场景99】销售团队业绩排行榜导入解析: " + rows.size() + " 行");
+            System.out.println("销售团队业绩排行榜导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    排名=" + r.get("ranking") + ", 销售员=" + r.get("salesperson")
                         + ", 所属区域=" + r.get("region") + ", 销售目标=" + r.get("salesTarget")
@@ -147,7 +133,6 @@ public class Style0099SalesTeamRankingDemo {
         }
     }
 
-    /** 构造一名销售员（a=排名，b=销售员，c=区域，d=目标，e=业绩，f 留空，g=等级）。 */
     private static JQuickRow salesperson(int ranking, String salesperson, String region,
                                          double salesTarget, double actualPerformance, String performanceGrade) {
         JQuickRow row = new JQuickRow();

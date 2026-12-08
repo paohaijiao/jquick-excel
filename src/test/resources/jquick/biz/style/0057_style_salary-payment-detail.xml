@@ -1,20 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 57：员工薪资发放明细（台账汇总类，🟢 纯 XML） ====================
-  业务：按月登记员工应发工资、社保公积金与个人所得税，逐行算「实发工资 = 应发 - 社保公积金 - 个税」，
-        末尾一行汇总各列；个税最高者标红。
-
-  🟢 标记含义：逐行减法与合计、样式与标红全部写在 XML 中 ——
-        FORMULAS 用 D-E-F 求实发工资、SUM 求各列合计、合计行实发再用 D7-E7-F7 汇总，
-        STYLE 给合计行高亮、给个税最高者标红，Java 只负责构造薪资数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 名员工薪资明细
-      第7行     各列合计与实发工资合计
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0057SalaryPaymentDetailService">
 
     <!-- 导出：员工薪资发放明细 -->

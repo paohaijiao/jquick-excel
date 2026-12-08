@@ -20,18 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 102：客户联系人脱敏台账（🟢 纯 XML + TRANSFORM SPI 函数）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/transform/0102_transform_customer-contact-masking.xml} 中的
- * {@code <excel name=...>} 一一对应。联系人脱敏由 SPI 函数 {@code maskname} 完成，
- * 客户等级码值转换由 {@code trans(${dict}, ...)} 完成。
- */
 public interface Transform0102CustomerContactMaskingService {
 
-    /** 导出：客户联系人脱敏台账（联系人脱敏 + 等级码值转义）。 */
     void exportCustomerContactMasking(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的客户联系人脱敏台账，按表头映射回字段。 */
     List<JQuickRow> importCustomerContactMasking(@Param("field") String field, @Param("value") String value);
 }

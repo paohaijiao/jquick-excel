@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 62：直播带货销售明细（其他拓展类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0062_formulas_live-stream-sales.xml} 一一对应。
- * 销售额、佣金与合计全部由 XML 模板完成，Java 只构造直播销售数据。
- */
 public interface Formulas0062LiveStreamSalesService {
 
-    /** 导出：直播带货销售明细。 */
     void exportLiveStreamSales(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的直播带货销售明细。 */
     List<JQuickRow> importLiveStreamSales(@Param("field") String field, @Param("value") String value);
 }

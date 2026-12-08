@@ -1,16 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ================== 场景 107：库存量趋势（🟢 纯 XML + AREA3D 三维面积图） ==================
-  业务：按月登记期初 / 入库 / 出库，滚动计算期末（期末 = 期初 + 入库 - 出库），末行汇总；配三维面积图看趋势。
-
-  本场景统计逻辑全部写在 XML（🟢 无 Java 计算）：
-    * FORMAT  ：数量千分位整数
-    * FORMULAS：行内期末滚动计算、末行入库 / 出库汇总（期末取最后一行）
-    * STYLE   ：合计行加粗 + 浅黄高亮
-    * GRAPH   ：三维面积图（AREA3D），图表数据落在独立的「库存量趋势图」sheet
--->
 <excels namespace="com.github.paohaijiao.biz.graph.Graph0107InventoryTrendService">
 
     <!-- 导出：库存量趋势 -->

@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 85：月度费用预算执行偏差对比表（数据对比差异类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0085_style_expense-budget-variance.xml} 一一对应。
- * 逐行偏差、偏差率、合计与超支标红全部由 XML 模板完成，Java 只构造费用数据。
- */
 public interface Style0085ExpenseBudgetVarianceService {
 
-    /** 导出：月度费用预算执行偏差对比表。 */
     void exportExpenseBudgetVariance(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的月度费用预算执行偏差对比表。 */
     List<JQuickRow> importExpenseBudgetVariance(@Param("field") String field, @Param("value") String value);
 }

@@ -1,21 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 94：工程项目进度款支付计划表（计划排期类，🟢 纯 XML） ====================
-  业务：按工程节点登记合同金额与完成进度，逐行算「应付进度款 = 合同金额 × 完成进度」
-        「待付金额 = 应付进度款 - 已付金额」，末尾一行汇总合同、应付与已付并给出待付合计；
-        待付金额最大的节点标红。
-
-  🟢 标记含义：逐行应付 / 待付与合计全部写在 XML 中 ——
-        FORMULAS 用 C*D 求应付进度款、E-F 求待付、SUM 求各列合计、E8-F8 求待付合计，
-        STYLE 给合计行高亮、给待付最大节点标红，Java 只负责构造数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..7行  6 个工程节点（第 3 个「主体结构」待付金额最大，Excel 第 4 行）
-      第8行     各列合计
--->
 <excels namespace="com.github.paohaijiao.biz.style.Style0094ProjectPaymentPlanService">
 
     <!-- 导出：工程项目进度款支付计划表 -->

@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 57：员工薪资发放明细（台账汇总类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0057_style_salary-payment-detail.xml} 一一对应。
- * 实发工资、各列合计与样式全部由 XML 模板完成，Java 只构造薪资数据。
- */
 public interface Style0057SalaryPaymentDetailService {
 
-    /** 导出：员工薪资发放明细。 */
     void exportSalaryPaymentDetail(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的员工薪资发放明细。 */
     List<JQuickRow> importSalaryPaymentDetail(@Param("field") String field, @Param("value") String value);
 }

@@ -1,16 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ======================== 场景 8：产品销量 Top N 排行（🟢 纯 XML） ========================
-  业务：销量前 N 名的产品排行，逐行给出销售占比，末尾一行合计。
-
-  🟢 全部统计逻辑在 XML：
-    FORMAT  ：销量千分位整数，销售额千分位两位小数，占比百分比
-    FORMULAS：逐行销售占比 = 本行销售额 / 全部销售额；合计行 SUM 汇总销量 / 销售额 / 占比
-    STYLE   ：合计行加粗 + 浅黄高亮
-  排名列为 Java 构造的静态序号（非聚合）；表头与斑马纹由框架默认样式提供。
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0008ProductSalesTopNService">
 
     <!-- 导出：产品销量 Top N 排行 -->

@@ -38,25 +38,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 108：广告投产分析（🟢 纯 XML 无代码 + GRAPH 散点图）。
- *
- * <p>业务：各门店广告投入与销售额，行末算投产比（销售额 / 广告投入），末行汇总；
- * 附散点图看投放与产出的关系。统计与图表全部写在
- * {@code jquick/biz/graph/0108_graph_ad-spend-sales.xml}：
- * <ul>
- *   <li>FORMULAS：行末投产比 {@code C/B}、末行汇总与整体投产比；</li>
- *   <li>STYLE：合计行加粗高亮；</li>
- *   <li>GRAPH：散点图（SCATTER），图表数据写入独立的「广告投产散点图」sheet。</li>
- * </ul>
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Graph0108AdSpendSalesDemo {
 
     private static final String XML = "jquick/biz/graph/0108_graph_ad-spend-sales.xml";
 
-    /** 导出：4 个门店 + 1 行合计 + 散点图，回读校验投产比、汇总与图表 sheet。 */
     @Test
     public void exportAdSpendSales() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -91,12 +76,11 @@ public class Graph0108AdSpendSalesDemo {
             // 散点图数据落在独立的「广告投产散点图」sheet
             Assert.assertNotNull("应生成「广告投产散点图」图表 sheet", wb.getSheet("广告投产散点图"));
 
-            System.out.println("【场景108】广告投产分析导出: " + out.getAbsolutePath()
+            System.out.println("广告投产分析导出: " + out.getAbsolutePath()
                     + "，sheet 列表=" + wb.getNumberOfSheets() + " 个");
         }
     }
 
-    /** 导入解析：读取导出的广告投产分析（先重算公式），打印每行字段。 */
     @Test
     public void importAdSpendSales() throws Exception {
         File src = BizKit.outFile("graph", "0108_graph_ad-spend-sales.xlsx");
@@ -110,7 +94,7 @@ public class Graph0108AdSpendSalesDemo {
             Graph0108AdSpendSalesService service = factory.createApi(Graph0108AdSpendSalesService.class);
             List<JQuickRow> rows = service.importAdSpendSales("field", "value");
 
-            System.out.println("【场景108】广告投产分析导入解析: " + rows.size() + " 行");
+            System.out.println("广告投产分析导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    门店=" + r.get("store") + ", 广告投入=" + r.get("adSpend")
                         + ", 销售额=" + r.get("sales") + ", 投产比=" + r.get("roi"));
@@ -119,7 +103,6 @@ public class Graph0108AdSpendSalesDemo {
         }
     }
 
-    /** 构造一条门店明细（d=投产比由 FORMULAS 计算，占位保列）。 */
     private static JQuickRow detail(String store, double adSpend, double sales) {
         JQuickRow row = new JQuickRow();
         row.put("a", store);
@@ -129,7 +112,6 @@ public class Graph0108AdSpendSalesDemo {
         return row;
     }
 
-    /** 合计行：只写「合计」文字，其余列以空值占位（必须补齐全部映射列）。 */
     private static JQuickRow totalRow() {
         JQuickRow row = new JQuickRow();
         row.put("a", "合计");

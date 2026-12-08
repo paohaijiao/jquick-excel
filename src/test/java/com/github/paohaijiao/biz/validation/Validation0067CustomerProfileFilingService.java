@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 67：客户档案信息补录填报表（数据校验填报类，🟢 纯 XML + 导入校验）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/validation/0067_validation_customer-profile-filing.xml} 一一对应。
- * 年采购额合计与合计行高亮由导出侧 XML 完成，填报内容的规则校验由导入侧 VALIDATION 完成。
- */
 public interface Validation0067CustomerProfileFilingService {
 
-    /** 导出：客户档案信息补录填报表。 */
     void exportCustomerProfileFiling(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取补录结果并逐项校验。 */
     List<JQuickRow> importCustomerProfileFiling(@Param("field") String field, @Param("value") String value);
 }

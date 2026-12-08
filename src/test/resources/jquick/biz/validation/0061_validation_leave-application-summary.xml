@@ -1,19 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 61：员工请假申请汇总表（数据校验填报类，🟢 纯 XML + 导入校验） ====================
-  业务：汇总各员工的请假申请（工号 / 姓名 / 部门 / 请假类型 / 起止日期 / 请假天数 / 审批状态），
-        末尾一行汇总请假总天数；导入时对填报内容做规则校验。
-
-  导出侧（🟢）：请假总天数由 FORMULAS 的 SUM 完成，合计行高亮由 STYLE 完成。
-  导入侧（VALIDATION）：工号长度、姓名长度、部门 / 请假类型字典、请假天数数值范围。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..7行  6 条请假申请
-      第8行     请假总天数
--->
 <excels namespace="com.github.paohaijiao.biz.validation.Validation0061LeaveApplicationSummaryService">
 
     <!-- 导出：员工请假申请汇总表 -->

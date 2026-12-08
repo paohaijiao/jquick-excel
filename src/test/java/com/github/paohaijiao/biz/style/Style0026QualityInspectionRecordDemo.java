@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 26：质量检验缺陷记录表（质检缺陷类，🟢 纯 XML）。
- *
- * <p>业务：质检部门按批次登记抽检数量与缺陷数量，逐行算「缺陷率 = 缺陷数量 / 抽检数量」，
- * 末尾一行汇总抽检、缺陷总数与整体缺陷率；缺陷率超标的批次单元格标红，提示判定不合格。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0026_style_quality-inspection-record.xml}：
- * FORMULAS 做逐行除法与合计行汇总，STYLE 给合计行高亮并给超标批次标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0026QualityInspectionRecordDemo {
 
     private static final String XML = "jquick/biz/style/0026_style_quality-inspection-record.xml";
 
-    /** 导出：纯 XML 完成缺陷率、合计行汇总与超标标红。 */
     @Test
     public void exportQualityInspection() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -109,12 +97,11 @@ public class Style0026QualityInspectionRecordDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景26】质量检验缺陷记录导出: " + out.getAbsolutePath()
+            System.out.println("质量检验缺陷记录导出: " + out.getAbsolutePath()
                     + "，抽检合计 " + evaluator.evaluate(c7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的质量检验缺陷记录表（先重算公式）。 */
     @Test
     public void importQualityInspection() throws Exception {
         File src = BizKit.outFile("style", "0026_style_quality-inspection-record.xlsx");
@@ -128,7 +115,7 @@ public class Style0026QualityInspectionRecordDemo {
             Style0026QualityInspectionRecordService service = factory.createApi(Style0026QualityInspectionRecordService.class);
             List<JQuickRow> rows = service.importQualityInspection("field", "value");
 
-            System.out.println("【场景26】质量检验缺陷记录导入解析: " + rows.size() + " 行");
+            System.out.println("质量检验缺陷记录导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    批次=" + r.get("batchNo") + ", 产品=" + r.get("productName")
                         + ", 抽检=" + r.get("inspectQty") + ", 缺陷=" + r.get("defectQty") + ", 缺陷率=" + r.get("defectRate"));
@@ -138,7 +125,6 @@ public class Style0026QualityInspectionRecordDemo {
         }
     }
 
-    /** 构造一条质检批次（a=批次号，b=产品，c=抽检数量，d=缺陷数量，f=判定）。 */
     private static JQuickRow batch(String batchNo, String product, int inspectQty, int defectQty, String verdict) {
         JQuickRow row = new JQuickRow();
         row.put("a", batchNo);

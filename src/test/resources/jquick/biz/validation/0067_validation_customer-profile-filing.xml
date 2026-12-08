@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ============== 场景 67：客户档案信息补录填报表（数据校验填报类，🟢 纯 XML + 导入校验） ==============
-  业务：汇总补录的客户档案（编号 / 名称 / 类型 / 信用等级 / 联系人 / 电话 / 年采购额 / 状态），
-        末尾一行汇总年采购额；导入时对填报内容做规则校验。
-
-  🟢 标记含义：导出侧统计与样式全部在 XML（FORMULAS 求采购额合计、STYLE 高亮合计行），
-        Java 只负责构造补录数据；导入侧的 VALIDATION 规则块负责校验。
-
-  ⚠ 数值列（年采购额 G 列）的 FORMAT 必须设为 "0"：区间目标（如 G2:G7）取的是**格式化后的字符串**，
-    格式化为 "3500000" 才能通过 integer 规则；若写成 "#,##0.00" 会得到 "3,500,000.00" 而校验失败。
--->
 <excels namespace="com.github.paohaijiao.biz.validation.Validation0067CustomerProfileFilingService">
 
     <!-- 导出：客户档案信息补录填报表 -->

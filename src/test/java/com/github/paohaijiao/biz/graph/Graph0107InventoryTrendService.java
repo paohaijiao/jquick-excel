@@ -20,18 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 107：库存量趋势（🟢 纯 XML + AREA3D 三维面积图）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/graph/0107_graph_inventory-trend.xml} 中的
- * {@code <excel name=...>} 一一对应。滚动期末与末行汇总由模板 FORMULAS 计算，
- * 三维面积图由模板 GRAPH 声明，Java 仅负责构造模拟数据。
- */
 public interface Graph0107InventoryTrendService {
 
-    /** 导出：库存量趋势（期初 / 入库 / 出库 / 滚动期末 + 三维面积图）。 */
     void exportInventoryTrend(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的库存量趋势，按表头映射回字段。 */
     List<JQuickRow> importInventoryTrend(@Param("field") String field, @Param("value") String value);
 }

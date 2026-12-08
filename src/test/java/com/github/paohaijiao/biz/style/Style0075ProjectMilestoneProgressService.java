@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 75：研发项目里程碑进度表（计划排期类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0075_style_project-milestone-progress.xml} 一一对应。
- * 偏差工时、工时达成率与合计全部由 XML 模板完成，Java 只构造进度数据。
- */
 public interface Style0075ProjectMilestoneProgressService {
 
-    /** 导出：研发项目里程碑进度表。 */
     void exportProjectMilestoneProgress(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的研发项目里程碑进度表。 */
     List<JQuickRow> importProjectMilestoneProgress(@Param("field") String field, @Param("value") String value);
 }

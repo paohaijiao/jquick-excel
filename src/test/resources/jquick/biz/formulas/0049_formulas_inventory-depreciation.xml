@@ -1,21 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 49：存货跌价准备计提表（台账汇总类，🟢 纯 XML） ====================
-  业务：期末对存货逐项测算，逐行算「账面成本 = 数量 × 单位成本」与
-        「跌价准备 = 账面成本 - 可变现净值」，末尾一行汇总账面成本与跌价准备；
-        跌价金额最高的存货标红。
-
-  🟢 标记含义：逐行乘法与减法、汇总、样式与标红全部写在 XML 中 ——
-        FORMULAS 用 C*D 求账面成本、E-F 求跌价准备、SUM 求合计，
-        STYLE 给合计行高亮、给跌价金额最高的存货标红，Java 只提供原始存货数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..6行  5 项存货明细
-      第7行     账面成本与跌价准备合计
--->
 <excels namespace="com.github.paohaijiao.biz.formulas.Formulas0049InventoryDepreciationService">
 
     <!-- 导出：存货跌价准备计提表 -->

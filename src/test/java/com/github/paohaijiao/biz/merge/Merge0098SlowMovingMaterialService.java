@@ -20,18 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 98：呆滞物料统计表（库存盘点类，🟡 Java 仅分组 + 插小计行）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/merge/0098_merge_slow-moving-material.xml} 一一对应。
- * 逐行呆滞金额、分段小计 / 合计、样式与仓库纵向合并全部由 XML 模板完成，
- * Java 只按仓库分组并插入小计 / 合计占位行。
- */
 public interface Merge0098SlowMovingMaterialService {
 
-    /** 导出：呆滞物料统计表。 */
     void exportSlowMovingMaterial(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的呆滞物料统计表。 */
     List<JQuickRow> importSlowMovingMaterial(@Param("field") String field, @Param("value") String value);
 }

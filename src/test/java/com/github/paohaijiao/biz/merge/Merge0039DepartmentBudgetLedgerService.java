@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 39：部门预算执行台账（台账汇总类，🟡 少量 Java 预处理）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/merge/0039_merge_department-budget-ledger.xml} 一一对应。
- * Java 只做分组与占位行插入，预算余额、执行率、小计 / 合计与样式由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Merge0039DepartmentBudgetLedgerService {
 
-    /** 导出：部门预算执行台账。 */
     void exportDepartmentBudget(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的部门预算执行台账。 */
     List<JQuickRow> importDepartmentBudget(@Param("field") String field, @Param("value") String value);
 }

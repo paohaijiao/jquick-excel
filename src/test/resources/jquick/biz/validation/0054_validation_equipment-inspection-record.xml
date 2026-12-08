@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 83：设备点检记录填报表（数据校验填报类，🟢 纯 XML + 导入校验） ====================
-  业务：逐台设备登记点检人与运行参数，末尾一行汇总总运行时长；
-        导入侧对填报内容做规则校验（编号 / 名称长度、运行时长整数与取值范围、温度上限、结论字典）。
-
-  🟢 标记含义：合计写在 XML 的 FORMULAS 里；导入校验写在 IMPORT 的 VALIDATION 里，
-        Java 只负责构造填报数据。
-
-  Java 侧给出的行布局：
-      第1行     表头
-      第2..7行  6 台设备的点检记录
-      第8行     运行时长合计
-
-  注意：区间目标（如 D2:D7）取「格式化后的字符串」，故运行时长列 FORMAT 用 "0"，
-        温度列用 "0.0"，校验规则才能读到干净的数值文本。
--->
 <excels namespace="com.github.paohaijiao.biz.validation.Validation0054EquipmentInspectionRecordService">
 
     <!-- 导出：设备点检记录填报表 -->

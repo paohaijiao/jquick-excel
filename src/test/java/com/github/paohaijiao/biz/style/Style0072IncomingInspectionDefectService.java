@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 72：来料检验不合格记录表（质检缺陷类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/style/0072_style_incoming-inspection-defect.xml} 一一对应。
- * 不合格率、数量汇总与超标标红全部由 XML 模板完成，Java 只构造检验记录数据。
- */
 public interface Style0072IncomingInspectionDefectService {
 
-    /** 导出：来料检验不合格记录表。 */
     void exportIncomingInspectionDefect(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的来料检验记录。 */
     List<JQuickRow> importIncomingInspectionDefect(@Param("field") String field, @Param("value") String value);
 }

@@ -39,25 +39,10 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 14：银行流水对账单（🟢 纯 XML 无代码 + GRAPH 折线图）。
- *
- * <p>业务：账户流水逐笔登记借方 / 贷方，并滚动计算余额
- * （余额 = 上一行余额 + 本行贷方 - 本行借方），末尾一行合计；附余额趋势折线图。
- * 统计与图表全部写在 {@code jquick/biz/graph/0014_graph_bank-statement.xml}：
- * <ul>
- *   <li>FORMULAS：行内滚动余额引用上一行（{@code E3='E2+D3-C3'}）、合计行 {@code SUM}；</li>
- *   <li>STYLE：合计行加粗高亮；</li>
- *   <li>GRAPH：折线图「余额趋势」，图表数据写入独立的「余额趋势」sheet。</li>
- * </ul>
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Graph0014BankStatementDemo {
 
     private static final String XML = "jquick/biz/graph/0014_graph_bank-statement.xml";
 
-    /** 导出：4 笔流水 + 1 行合计 + 折线图，回读校验滚动余额、合计与图表 sheet。 */
     @Test
     public void exportBankStatement() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -99,12 +84,11 @@ public class Graph0014BankStatementDemo {
             // 折线图数据落在独立的「余额趋势」sheet
             Assert.assertNotNull("应生成「余额趋势」图表 sheet", wb.getSheet("余额趋势"));
 
-            System.out.println("【场景14】银行流水对账单导出: " + out.getAbsolutePath()
+            System.out.println("银行流水对账单导出: " + out.getAbsolutePath()
                     + "，sheet 列表=" + wb.getNumberOfSheets() + " 个");
         }
     }
 
-    /** 导入解析：读取导出的银行流水对账单（先重算公式），打印每行字段。 */
     @Test
     public void importBankStatement() throws Exception {
         File src = BizKit.outFile("graph", "0014_graph_bank-statement.xlsx");
@@ -118,7 +102,7 @@ public class Graph0014BankStatementDemo {
             Graph0014BankStatementService service = factory.createApi(Graph0014BankStatementService.class);
             List<JQuickRow> rows = service.importBankStatement("field", "value");
 
-            System.out.println("【场景14】银行流水对账单导入解析: " + rows.size() + " 行");
+            System.out.println("银行流水对账单导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    日期=" + r.get("tradeDate") + ", 摘要=" + r.get("summary")
                         + ", 借方=" + r.get("debit") + ", 贷方=" + r.get("credit") + ", 余额=" + r.get("balance"));
@@ -127,7 +111,6 @@ public class Graph0014BankStatementDemo {
         }
     }
 
-    /** 构造一条流水（e=余额由 FORMULAS 滚动计算，占位保列）。 */
     private static JQuickRow detail(String date, String summary, double debit, double credit) throws Exception {
         JQuickRow row = new JQuickRow();
         row.put("a", new SimpleDateFormat("yyyy-MM-dd").parse(date));
@@ -138,7 +121,6 @@ public class Graph0014BankStatementDemo {
         return row;
     }
 
-    /** 合计行：只写「合计」文字，其余列以空值占位（必须补齐全部映射列）。 */
     private static JQuickRow totalRow() {
         JQuickRow row = new JQuickRow();
         row.put("a", "合计");

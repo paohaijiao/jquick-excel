@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 45：采购价格对比分析表（数据对比差异类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0045_formulas_purchase-price-compare.xml} 一一对应。
- * 价差、价差率、均价行与高于基准价的标红全部由 XML 模板的 FORMULAS / STYLE 完成。
- */
 public interface Formulas0045PurchasePriceCompareService {
 
-    /** 导出：采购价格对比分析表。 */
     void exportPurchasePriceCompare(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的采购价格对比分析表。 */
     List<JQuickRow> importPurchasePriceCompare(@Param("field") String field, @Param("value") String value);
 }

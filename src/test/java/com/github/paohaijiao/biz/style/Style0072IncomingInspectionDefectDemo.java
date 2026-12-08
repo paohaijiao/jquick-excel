@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 72：来料检验不合格记录表（质检缺陷类，🟢 纯 XML）。
- *
- * <p>业务：按来料批次登记送检数量与不合格数量，逐行算「不合格率 = 不合格数量 / 送检数量」，
- * 末尾一行给出汇总数量与整体不合格率；不合格率超标的批次标红。
- *
- * <p>导出侧统计与样式全部在 {@code jquick/biz/style/0072_style_incoming-inspection-defect.xml}：
- * FORMULAS 求逐行不合格率、数量合计与整体不合格率，STYLE 给合计行高亮、给超标批次标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0072IncomingInspectionDefectDemo {
 
     private static final String XML = "jquick/biz/style/0072_style_incoming-inspection-defect.xml";
 
-    /** 导出：纯 XML 完成不合格率、数量汇总与超标标红。 */
     @Test
     public void exportIncomingInspectionDefect() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -110,12 +98,11 @@ public class Style0072IncomingInspectionDefectDemo {
             Assert.assertTrue("超标不合格率应加粗", defectStyle.getFont().getBold());
             Assert.assertEquals("超标不合格率应标红", (int) IndexedColors.RED.getIndex(), (int) defectStyle.getFont().getColor());
 
-            System.out.println("【场景72】来料检验不合格记录表导出: " + out.getAbsolutePath()
+            System.out.println("来料检验不合格记录表导出: " + out.getAbsolutePath()
                     + "，整体不合格率 " + evaluator.evaluate(sheet.getRow(7).getCell(5)).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的来料检验记录（先重算公式）。 */
     @Test
     public void importIncomingInspectionDefect() throws Exception {
         File src = BizKit.outFile("style", "0072_style_incoming-inspection-defect.xlsx");
@@ -129,7 +116,7 @@ public class Style0072IncomingInspectionDefectDemo {
             Style0072IncomingInspectionDefectService service = factory.createApi(Style0072IncomingInspectionDefectService.class);
             List<JQuickRow> rows = service.importIncomingInspectionDefect("field", "value");
 
-            System.out.println("【场景72】来料检验不合格记录表导入解析: " + rows.size() + " 行");
+            System.out.println("来料检验不合格记录表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    批次号=" + r.get("batchNo") + ", 物料=" + r.get("materialName")
                         + ", 供应商=" + r.get("supplier") + ", 送检=" + r.get("inspectionQty")
@@ -141,7 +128,6 @@ public class Style0072IncomingInspectionDefectDemo {
         }
     }
 
-    /** 构造一条来料检验（a=批次号，b=物料名称，c=供应商，d=送检数量，e=不合格数量，f=不合格率，g=处理方式）。 */
     private static JQuickRow batch(String batchNo, String materialName, String supplier,
                                    int inspectionQty, int defectQty, String disposal) {
         JQuickRow row = new JQuickRow();

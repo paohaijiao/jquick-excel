@@ -39,22 +39,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 62：直播带货销售明细（其他拓展类，🟢 纯 XML）。
- *
- * <p>业务：按直播场次登记带货商品，逐行算「销售额 = 销售数量 × 单价」与「佣金 = 销售额 × 佣金比例」，
- * 末尾一行汇总销售额与佣金。
- *
- * <p>导出侧逐行乘法与合计全部在 {@code jquick/biz/formulas/0062_formulas_live-stream-sales.xml}：
- * FORMULAS 用 D*E 求销售额、F*G 求佣金、SUM 求合计，STYLE 给合计行高亮；Java 只构造明细数据。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0062LiveStreamSalesDemo {
 
     private static final String XML = "jquick/biz/formulas/0062_formulas_live-stream-sales.xml";
 
-    /** 导出：纯 XML 完成逐行销售额 / 佣金与合计行高亮。 */
     @Test
     public void exportLiveStreamSales() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -107,13 +95,12 @@ public class Formulas0062LiveStreamSalesDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景62】直播带货销售明细导出: " + out.getAbsolutePath()
+            System.out.println("直播带货销售明细导出: " + out.getAbsolutePath()
                     + "，销售额合计 " + evaluator.evaluate(f7).getNumberValue()
                     + "，佣金合计 " + evaluator.evaluate(h7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的直播带货销售明细（先重算公式）。 */
     @Test
     public void importLiveStreamSales() throws Exception {
         File src = BizKit.outFile("formulas", "0062_formulas_live-stream-sales.xlsx");
@@ -127,7 +114,7 @@ public class Formulas0062LiveStreamSalesDemo {
             Formulas0062LiveStreamSalesService service = factory.createApi(Formulas0062LiveStreamSalesService.class);
             List<JQuickRow> rows = service.importLiveStreamSales("field", "value");
 
-            System.out.println("【场景62】直播带货销售明细导入解析: " + rows.size() + " 行");
+            System.out.println("直播带货销售明细导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    场次=" + r.get("session") + ", 主播=" + r.get("anchor")
                         + ", 商品=" + r.get("productName") + ", 数量=" + r.get("quantity")
@@ -139,7 +126,6 @@ public class Formulas0062LiveStreamSalesDemo {
         }
     }
 
-    /** 构造一条带货明细（a=场次，b=主播，c=商品，d=数量，e=单价，f=销售额，g=佣金比例，h=佣金）。 */
     private static JQuickRow line(String session, String anchor, String productName,
                                   int quantity, double unitPrice, double commissionRate) {
         JQuickRow row = new JQuickRow();

@@ -38,24 +38,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 105：产品季度销量对比（🟢 纯 XML 无代码 + GRAPH 柱形图）。
- *
- * <p>业务：四个产品的一至四季度销量，行末计算全年合计，末行按季度汇总；附柱形图对比各产品分季走势。
- * 统计与图表全部写在 {@code jquick/biz/graph/0105_graph_product-quarterly-sales.xml}：
- * <ul>
- *   <li>FORMULAS：行末全年合计 {@code SUM(B2:E2)}、末行分季度汇总；</li>
- *   <li>STYLE：合计行加粗高亮；</li>
- *   <li>GRAPH：柱形图（COLUMN），图表数据写入独立的「产品季度销量图」sheet。</li>
- * </ul>
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Graph0105ProductQuarterlySalesDemo {
 
     private static final String XML = "jquick/biz/graph/0105_graph_product-quarterly-sales.xml";
 
-    /** 导出：4 个产品 + 1 行合计 + 柱形图，回读校验全年合计、末行汇总与图表 sheet。 */
     @Test
     public void exportProductQuarterlySales() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -90,12 +76,11 @@ public class Graph0105ProductQuarterlySalesDemo {
             // 柱形图数据落在独立的「产品季度销量图」sheet
             Assert.assertNotNull("应生成「产品季度销量图」图表 sheet", wb.getSheet("产品季度销量图"));
 
-            System.out.println("【场景105】产品季度销量对比导出: " + out.getAbsolutePath()
+            System.out.println("产品季度销量对比导出: " + out.getAbsolutePath()
                     + "，sheet 列表=" + wb.getNumberOfSheets() + " 个");
         }
     }
 
-    /** 导入解析：读取导出的产品季度销量对比（先重算公式），打印每行字段。 */
     @Test
     public void importProductQuarterlySales() throws Exception {
         File src = BizKit.outFile("graph", "0105_graph_product-quarterly-sales.xlsx");
@@ -109,7 +94,7 @@ public class Graph0105ProductQuarterlySalesDemo {
             Graph0105ProductQuarterlySalesService service = factory.createApi(Graph0105ProductQuarterlySalesService.class);
             List<JQuickRow> rows = service.importProductQuarterlySales("field", "value");
 
-            System.out.println("【场景105】产品季度销量对比导入解析: " + rows.size() + " 行");
+            System.out.println("产品季度销量对比导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    产品=" + r.get("product") + ", 一季度=" + r.get("q1") + ", 全年=" + r.get("total"));
             }
@@ -117,7 +102,6 @@ public class Graph0105ProductQuarterlySalesDemo {
         }
     }
 
-    /** 构造一条产品明细（f=全年由 FORMULAS 计算，占位保列）。 */
     private static JQuickRow detail(String product, double q1, double q2, double q3, double q4) {
         JQuickRow row = new JQuickRow();
         row.put("a", product);
@@ -129,7 +113,6 @@ public class Graph0105ProductQuarterlySalesDemo {
         return row;
     }
 
-    /** 合计行：只写「合计」文字，其余列以空值占位（必须补齐全部映射列）。 */
     private static JQuickRow totalRow() {
         JQuickRow row = new JQuickRow();
         row.put("a", "合计");

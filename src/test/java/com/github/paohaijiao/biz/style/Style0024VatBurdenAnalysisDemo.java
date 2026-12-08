@@ -40,22 +40,10 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 场景 24：增值税税负分析表（费用票据类，🟢 纯 XML）。
- *
- * <p>业务：按季度分析增值税税负，逐行算「应纳增值税 = 销项税额 - 进项税额」与「税负率 = 应纳增值税 / 销售收入」，
- * 末尾一行汇总；税负最高的季度税负率单元格标红，提示重点关注。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/style/0024_style_vat-burden-analysis.xml}：
- * FORMULAS 做逐行减法与除法、合计行汇总，STYLE 给合计行高亮并给高税负单元格标红。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Style0024VatBurdenAnalysisDemo {
 
     private static final String XML = "jquick/biz/style/0024_style_vat-burden-analysis.xml";
 
-    /** 导出：纯 XML 完成应纳增值税、税负率、合计行汇总与高税负标红。 */
     @Test
     public void exportVatBurden() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -109,12 +97,11 @@ public class Style0024VatBurdenAnalysisDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(5).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景24】增值税税负分析表导出: " + out.getAbsolutePath()
+            System.out.println("增值税税负分析表导出: " + out.getAbsolutePath()
                     + "，合计应纳增值税 " + evaluator.evaluate(e6).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的增值税税负分析表（先重算公式）。 */
     @Test
     public void importVatBurden() throws Exception {
         File src = BizKit.outFile("style", "0024_style_vat-burden-analysis.xlsx");
@@ -128,7 +115,7 @@ public class Style0024VatBurdenAnalysisDemo {
             Style0024VatBurdenAnalysisService service = factory.createApi(Style0024VatBurdenAnalysisService.class);
             List<JQuickRow> rows = service.importVatBurden("field", "value");
 
-            System.out.println("【场景24】增值税税负分析表导入解析: " + rows.size() + " 行");
+            System.out.println("增值税税负分析表导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    期间=" + r.get("period") + ", 销售收入=" + r.get("salesRevenue")
                         + ", 应纳增值税=" + r.get("payableTax") + ", 税负率=" + r.get("taxBurdenRate"));
@@ -138,7 +125,6 @@ public class Style0024VatBurdenAnalysisDemo {
         }
     }
 
-    /** 构造一条季度税负明细（a=期间，b=销售收入，c=销项税额，d=进项税额）。 */
     private static JQuickRow quarter(String period, double revenue, double outputTax, double inputTax) {
         JQuickRow row = new JQuickRow();
         row.put("a", period);

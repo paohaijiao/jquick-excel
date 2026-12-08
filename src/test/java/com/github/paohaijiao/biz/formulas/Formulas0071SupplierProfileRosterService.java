@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 71：供应商档案名册（档案名册类，🟢 纯 XML）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/formulas/0071_formulas_supplier-profile-roster.xml} 一一对应。
- * 年供货额合计与合计行高亮由 XML 模板完成，Java 只构造供应商档案数据。
- */
 public interface Formulas0071SupplierProfileRosterService {
 
-    /** 导出：供应商档案名册。 */
     void exportSupplierProfileRoster(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取导出的供应商档案名册。 */
     List<JQuickRow> importSupplierProfileRoster(@Param("field") String field, @Param("value") String value);
 }

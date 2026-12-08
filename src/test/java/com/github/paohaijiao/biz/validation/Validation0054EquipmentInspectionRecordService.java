@@ -20,17 +20,9 @@ import com.github.paohaijiao.xml.param.Param;
 
 import java.util.List;
 
-/**
- * 场景 83：设备点检记录填报表（数据校验填报类，🟢 纯 XML + 导入校验）。
- *
- * <p>服务契约，方法名与 {@code jquick/biz/validation/0054_validation_equipment-inspection-record.xml} 一一对应。
- * 运行时长合计由 XML 模板完成，导入侧的字段校验由 {@code VALIDATION} 完成，Java 只构造数据。
- */
 public interface Validation0054EquipmentInspectionRecordService {
 
-    /** 导出：设备点检记录填报表。 */
     void exportEquipmentInspectionRecord(@Param("field") String field, @Param("value") String value);
 
-    /** 导入解析：读取并校验设备点检记录填报表。 */
     List<JQuickRow> importEquipmentInspectionRecord(@Param("field") String field, @Param("value") String value);
 }

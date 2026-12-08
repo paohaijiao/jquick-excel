@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 37：项目工时统计表（计划排期类，🟡 少量 Java 预处理） ====================
-  业务：按项目归集成员的投入工时，逐行算「工时费 = 工时 × 费率」，每个项目后跟一行工时费小计，
-        末尾一行给出全部项目的工时费合计；项目名称列纵向合并成一个区块。
-
-  🟡 标记含义：Java 只负责「按项目分组、插入小计 / 合计占位行、确定合并范围」，
-        逐行乘法与小计 / 合计由 FORMULAS 计算，样式与 MERGE 合并范围由模板声明。
-
-  Java 侧给出的行布局：
-      第1行   表头
-      第2..4行 ERP 系统升级（3 人）
-      第5行   ERP 系统升级 小计
-      第6..7行 移动端改版（2 人）
-      第8行   移动端改版 小计
-      第9行   合计
--->
 <excels namespace="com.github.paohaijiao.biz.merge.Merge0037ProjectTimesheetService">
 
     <!-- 导出：项目工时统计表 -->

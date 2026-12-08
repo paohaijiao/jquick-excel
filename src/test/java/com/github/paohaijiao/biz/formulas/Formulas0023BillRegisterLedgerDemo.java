@@ -41,21 +41,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-/**
- * 场景 23：票据登记台账（费用票据类，🟢 纯 XML）。
- *
- * <p>业务：企业持有的应收 / 应付票据登记，逐行算「票据期限 = 到期日期 - 出票日期」天，末尾一行汇总票面金额。
- *
- * <p>🟢 统计与样式全部在 {@code jquick/biz/formulas/0023_formulas_bill-register-ledger.xml}：
- * FORMULAS 用两个日期单元格直接相减求天数，并 SUM 汇总票面金额；STYLE 给合计行高亮。
- *
- * <p>产物目录：{@code D:\test\excel\biz}。
- */
 public class Formulas0023BillRegisterLedgerDemo {
 
     private static final String XML = "jquick/biz/formulas/0023_formulas_bill-register-ledger.xml";
 
-    /** 导出：纯 XML 完成票据期限计算与票面金额合计。 */
     @Test
     public void exportBillRegister() throws Exception {
         List<JQuickRow> rows = new ArrayList<>();
@@ -97,12 +86,11 @@ public class Formulas0023BillRegisterLedgerDemo {
             // 合计行加粗高亮
             Assert.assertTrue("合计行应加粗", ((XSSFCellStyle) sheet.getRow(6).getCell(0).getCellStyle()).getFont().getBold());
 
-            System.out.println("【场景23】票据登记台账导出: " + out.getAbsolutePath()
+            System.out.println("票据登记台账导出: " + out.getAbsolutePath()
                     + "，票面合计 " + evaluator.evaluate(d7).getNumberValue());
         }
     }
 
-    /** 导入解析：读取导出的票据登记台账（先重算公式）。 */
     @Test
     public void importBillRegister() throws Exception {
         File src = BizKit.outFile("formulas", "0023_formulas_bill-register-ledger.xlsx");
@@ -116,7 +104,7 @@ public class Formulas0023BillRegisterLedgerDemo {
             Formulas0023BillRegisterLedgerService service = factory.createApi(Formulas0023BillRegisterLedgerService.class);
             List<JQuickRow> rows = service.importBillRegister("field", "value");
 
-            System.out.println("【场景23】票据登记台账导入解析: " + rows.size() + " 行");
+            System.out.println("票据登记台账导入解析: " + rows.size() + " 行");
             for (JQuickRow r : rows) {
                 System.out.println("    票据号=" + r.get("billNo") + ", 类型=" + r.get("billType")
                         + ", 票面=" + r.get("faceValue") + ", 期限=" + r.get("termDays") + " 天");
@@ -126,7 +114,6 @@ public class Formulas0023BillRegisterLedgerDemo {
         }
     }
 
-    /** 构造一条票据明细（a=票据号，b=出票日期，c=到期日期，d=票面金额，f=票据类型）。 */
     private static JQuickRow bill(String no, Date issueDate, Date dueDate, double faceValue, String type) {
         JQuickRow row = new JQuickRow();
         row.put("a", no);
@@ -138,7 +125,6 @@ public class Formulas0023BillRegisterLedgerDemo {
         return row;
     }
 
-    /** 构造一个「年-月-日」日期（月份从 1 开始）。 */
     private static Date date(int year, int month, int day) {
         Calendar c = Calendar.getInstance();
         c.clear();

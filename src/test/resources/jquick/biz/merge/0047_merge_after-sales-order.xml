@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
         "classpath:paohaijiao/dtd/Jquick-excel.dtd">
-<!--
-  ==================== 场景 47：售后服务工单台账（其他拓展类，🟡 少量 Java 预处理） ====================
-  业务：按服务工程师归集售后工单，逐行算「服务费 = 服务时长 × 上门费单价」，
-        每位工程师后跟一行服务费小计，末尾一行给出全部工单合计；工程师列纵向合并成一个区块。
-
-  🟡 标记含义：Java 只负责「按服务工程师分组、插入小计 / 合计占位行、确定合并范围」，
-        逐行乘法与小计 / 合计由 FORMULAS 计算，样式与 MERGE 合并范围由模板声明。
-
-  Java 侧给出的分组布局：
-      第1行   表头
-      第2..3行 刘工（2 单）
-      第4行   刘工 小计
-      第5..7行 陈工（3 单）
-      第8行   陈工 小计
-      第9行   合计
--->
 <excels namespace="com.github.paohaijiao.biz.merge.Merge0047AfterSalesOrderService">
 
     <!-- 导出：售后服务工单台账 -->
