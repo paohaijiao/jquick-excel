@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
+        "classpath:paohaijiao/dtd/Jquick-excel.dtd">
+<excels namespace="com.github.paohaijiao.biz.accounting.JQuickQuantityAmount003Service">
+
+    <excel name="exportJQuickQuantityAmount003Service" returnClass="void">
+        <![CDATA[
+            EXPORT WITH SHEET="原材料明细账", HEADER=false,
+                MAPPING={"c0":"月","c1":"日","c2":"凭证号","c3":"摘要","c4":"数量","c5":"单价","c6":"金额","c7":"数量","c8":"单价","c9":"金额","c10":"数量","c11":"单价","c12":"金额"},
+                FORMAT={"c0":"0","c1":"0","c2":"@","c3":"@","c4":"0","c5":"0.00","c6":"#,##0.00","c7":"0","c8":"0.00","c9":"#,##0.00","c10":"0","c11":"0.00","c12":"#,##0.00"},
+                STYLE={
+                    RANGE A1:M1:{bold:true,color:red,alignment:center,verticalAlignment:center,fontHeightInPoints:16},
+                    RANGE A2:M2:{bold:false,alignment:left,verticalAlignment:center,borderLeft:none,borderRight:none,borderTop:none,borderBottom:thin,bottomBorderColor:green},
+                    RANGE A3:M3:{bold:false,alignment:left,verticalAlignment:center,borderLeft:none,borderRight:none,borderTop:none,borderBottom:thin,bottomBorderColor:green},
+                    RANGE A4:M4:{bold:true,color:darkGreen,fillPattern:solid_foreground,fillForegroundColor:white,alignment:center,verticalAlignment:center,wrapText:true,borderLeft:thin,leftBorderColor:green,borderRight:thin,rightBorderColor:green,borderTop:thin,topBorderColor:green,borderBottom:thin,bottomBorderColor:green},
+                    RANGE A5:M5:{bold:true,color:darkGreen,fillPattern:solid_foreground,fillForegroundColor:white,alignment:center,verticalAlignment:center,wrapText:true,borderLeft:thin,leftBorderColor:green,borderRight:thin,rightBorderColor:green,borderTop:thin,topBorderColor:green,borderBottom:thin,bottomBorderColor:green},
+                    RANGE A6:M35:{bold:false,color:black,fillPattern:solid_foreground,fillForegroundColor:white,alignment:center,verticalAlignment:center,borderLeft:thin,leftBorderColor:green,borderRight:thin,rightBorderColor:green,borderTop:thin,topBorderColor:green,borderBottom:thin,bottomBorderColor:green},
+                    RANGE C5:C35:{alignment:left},
+                    RANGE D5:D35:{alignment:left},
+                    COL 1:{width:5},
+                    COL 2:{width:5},
+                    COL 3:{width:11},
+                    COL 4:{width:22},
+                    COL 5:{width:9},
+                    COL 6:{width:10},
+                    COL 7:{width:13},
+                    COL 8:{width:9},
+                    COL 9:{width:10},
+                    COL 10:{width:13},
+                    COL 11:{width:9},
+                    COL 12:{width:10},
+                    COL 13:{width:13},
+                    ROW 1:{heightInPoints:30},
+                    ROW 2:{heightInPoints:22},
+                    ROW 3:{heightInPoints:22},
+                    ROW 4:{heightInPoints:26},
+                    ROW 5:{heightInPoints:26},
+                    ROW 6..35:{heightInPoints:20}
+                },
+                MERGE:{
+                    RANGE A1:M1 WITH MERGE_WITH_FIRST,
+                    RANGE E2:H2 WITH MERGE_WITH_FIRST,
+                    RANGE C3:M3 WITH MERGE_WITH_FIRST,
+                    RANGE E4:G4 WITH MERGE_WITH_FIRST,
+                    RANGE H4:J4 WITH MERGE_WITH_FIRST,
+                    RANGE K4:M4 WITH MERGE_WITH_FIRST,
+                    RANGE A5:D5 WITH MERGE_WITH_FIRST
+                }
+        ]]>
+    </excel>
+
+</excels>

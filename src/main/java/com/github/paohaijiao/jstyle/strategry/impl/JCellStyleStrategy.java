@@ -36,10 +36,10 @@ public class JCellStyleStrategy extends JFontBuilder implements IStyleStrategy {
             cell = row.createCell(colNum);
         }
         JCellStyle jCellStyle = transferToJCellStyle(style);
-        CellStyle cellStyle = JStyleHelper.applyCellStyle(cell.getCellStyle(), jCellStyle);
+        CellStyle cellStyle = JStyleHelper.applyCellStyle(workbook, cell.getCellStyle(), jCellStyle);
         XSSFCellStyle xssfCellStyle = (XSSFCellStyle) cellStyle;
         XSSFFont font = xssfCellStyle.getFont();
-        buildFont(cellStyle, font, jCellStyle);
+        buildFont(workbook, cellStyle, font, jCellStyle);
         cell.setCellStyle(cellStyle);
     }
 }

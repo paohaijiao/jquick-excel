@@ -38,11 +38,10 @@ public class JRowStyleStrategy extends JFontBuilder implements IStyleStrategy {
 
         for (int i = 0; i < row.getLastCellNum(); i++) {
             Cell cell = row.getCell(i);
-            CellStyle cellStyle = cell.getCellStyle();
-            JStyleHelper.applyCellStyle(cellStyle, jRowStyle.getRowStyle());
+            CellStyle cellStyle = JStyleHelper.applyCellStyle(workbook, cell.getCellStyle(), jRowStyle.getRowStyle());
             XSSFCellStyle xssfCellStyle = (XSSFCellStyle) cellStyle;
             XSSFFont font = xssfCellStyle.getFont();
-            buildFont(cellStyle, font, jRowStyle);
+            buildFont(workbook, cellStyle, font, jRowStyle);
             cell.setCellStyle(cellStyle);
         }
 

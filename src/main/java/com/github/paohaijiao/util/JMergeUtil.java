@@ -116,21 +116,23 @@ public class JMergeUtil {
     public void setMergedRegionValue(int firstRow, int lastRow, int firstCol, int lastCol, JMergeValueType mergeType) {
         JAssert.notNull(mergeType, "invalid mergeType ");
         CellRangeAddress mergedRegion = new CellRangeAddress(firstRow, lastRow, firstCol, lastCol);
+        // 必须先取值再合并：addMergedRegion 会把区域内除左上角以外的单元格统一置为 BLANK，
+        // 合并后再读会丢掉数据（文本变成空串，数字变成 ""），导致数字被写成字符串而丢失 0.00 格式。
+        List<List<Object>> list = getRangeValues(sheet, mergedRegion);
         sheet.addMergedRegion(mergedRegion);
         Row row = sheet.getRow(firstRow);
         if (row == null) {
             row = sheet.createRow(firstRow);
         }
-        List<List<Object>> list = getRangeValues(sheet, mergedRegion);
         Object object = buildResult(mergeType, list);
         Cell cell = row.getCell(firstCol, Row.MissingCellPolicy.CREATE_NULL_AS_BLANK);
-        if (object == null) {
-            cell.setCellValue("");
-        } else if (object instanceof String) {
-            cell.setCellValue((String) object);
-        } else if (object instanceof Double) {
-            cell.setCellValue((Double) object);
-        } else {
+        // 只对「有值」的结果写回：null 保持单元格原样（BLANK），避免把空单元格写成空字符串，
+        // 进而污染数值列的单元格类型（空串会让 0.00 之类的数字格式失去意义）。
+        if (object instanceof Number) {
+            cell.setCellValue(((Number) object).doubleValue());
+        } else if (object instanceof Boolean) {
+            cell.setCellValue((Boolean) object);
+        } else if (object != null && !(object instanceof String && ((String) object).isEmpty())) {
             cell.setCellValue(object.toString());
         }
         // 保留单元格原有样式（加粗/填充/边框等），仅叠加合并区首格所需的居中，避免合并冲掉模板里已声明的样式
@@ -146,11 +148,8 @@ public class JMergeUtil {
             Row row = sheet.getRow(rowNum);
             List<Object> rowData = new ArrayList<>();
             for (int colNum = range.getFirstColumn(); colNum <= range.getLastColumn(); colNum++) {
-                if (row != null) {
-                    Cell cell = row.getCell(colNum);
-                    Object value = getCellValue(cell);
-                    rowData.add(value);
-                }
+                Object value = row == null ? null : getCellValue(row.getCell(colNum));
+                rowData.add(value);
             }
             data.add(rowData);
         }
@@ -172,6 +171,10 @@ public class JMergeUtil {
                 return cell.getNumericCellValue();
             case STRING:
                 return cell.getStringCellValue();
+            case FORMULA:
+                return cell.getCellFormula();
+            case BOOLEAN:
+                return cell.getBooleanCellValue();
             case BLANK:
                 return "";
             default:

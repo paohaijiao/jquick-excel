@@ -3,6 +3,7 @@ package com.github.paohaijiao.util;
 import com.github.paohaijiao.color.JColorEnum;
 import com.github.paohaijiao.jstyle.model.JCellStyle;
 import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.Workbook;
 
 public class JStyleHelper {
     /**
@@ -10,6 +11,11 @@ public class JStyleHelper {
      * @param jCellStyle cellStyle
      * @return
      */
+    public static CellStyle applyCellStyle(Workbook workbook, CellStyle cellStyle, JCellStyle jCellStyle) {
+        return applyCellStyle(JCellStyleCache.cloneForOverride(workbook, cellStyle, jCellStyle.toString()),
+                jCellStyle);
+    }
+
     public static CellStyle applyCellStyle(CellStyle cellStyle, JCellStyle jCellStyle) {
         if (jCellStyle.getAlignment() != null) {
             cellStyle.setAlignment(jCellStyle.getAlignment());

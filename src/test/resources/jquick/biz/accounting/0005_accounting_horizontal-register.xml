@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
+        "classpath:paohaijiao/dtd/Jquick-excel.dtd">
+<excels namespace="com.github.paohaijiao.biz.accounting.JQuickHorizontalRegister005Service">
+
+    <excel name="exportJQuickHorizontalRegister005Service" returnClass="void">
+        <![CDATA[
+            EXPORT WITH SHEET="材料采购明细账", HEADER=false,
+                MAPPING={"c0":"采购日期","c1":"凭证号","c2":"供应单位","c3":"摘要","c4":"付款金额","c5":"入库日期","c6":"入库凭证","c7":"入库金额","c8":"备注"},
+                FORMAT={"c0":"@","c1":"@","c2":"@","c3":"@","c4":"#,##0.00","c5":"@","c6":"@","c7":"#,##0.00","c8":"@"},
+                STYLE={
+                    RANGE A1:I1:{bold:true,color:red,alignment:center,verticalAlignment:center,fontHeightInPoints:16},
+                    RANGE A2:I2:{bold:true,color:darkGreen,fillPattern:solid_foreground,fillForegroundColor:white,alignment:center,verticalAlignment:center,wrapText:true,borderLeft:thin,leftBorderColor:green,borderRight:thin,rightBorderColor:green,borderTop:thin,topBorderColor:green,borderBottom:thin,bottomBorderColor:green},
+                    RANGE A3:I3:{bold:true,color:darkGreen,fillPattern:solid_foreground,fillForegroundColor:white,alignment:center,verticalAlignment:center,wrapText:true,borderLeft:thin,leftBorderColor:green,borderRight:thin,rightBorderColor:green,borderTop:thin,topBorderColor:green,borderBottom:thin,bottomBorderColor:green},
+                    RANGE A4:I34:{bold:false,color:black,fillPattern:solid_foreground,fillForegroundColor:white,alignment:center,verticalAlignment:center,borderLeft:thin,leftBorderColor:green,borderRight:thin,rightBorderColor:green,borderTop:thin,topBorderColor:green,borderBottom:thin,bottomBorderColor:green},
+                    RANGE B3:B33:{alignment:left},
+                    RANGE C3:C33:{alignment:left},
+                    RANGE D3:D33:{alignment:left},
+                    RANGE F3:F33:{alignment:left},
+                    RANGE G3:G33:{alignment:left},
+                    RANGE I3:I33:{alignment:left},
+                    COL 1:{width:13},
+                    COL 2:{width:11},
+                    COL 3:{width:18},
+                    COL 4:{width:20},
+                    COL 5:{width:14},
+                    COL 6:{width:13},
+                    COL 7:{width:12},
+                    COL 8:{width:14},
+                    COL 9:{width:16},
+                    ROW 1:{heightInPoints:30},
+                    ROW 2:{heightInPoints:26},
+                    ROW 3:{heightInPoints:26},
+                    ROW 4..34:{heightInPoints:20}
+                },
+                MERGE:{
+                    RANGE A1:I1 WITH MERGE_WITH_FIRST,
+                    RANGE F2:H2 WITH MERGE_WITH_FIRST,
+                    RANGE A3:D3 WITH MERGE_WITH_FIRST
+                }
+        ]]>
+    </excel>
+
+</excels>

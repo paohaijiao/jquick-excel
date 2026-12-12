@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
+        "classpath:paohaijiao/dtd/Jquick-excel.dtd">
+<excels namespace="com.github.paohaijiao.biz.accounting.JQuickCashJournal006Service">
+
+    <excel name="exportJQuickCashJournal006Service" returnClass="void">
+        <![CDATA[
+            EXPORT WITH SHEET="现金日记账", HEADER=false,
+                MAPPING={"c0":"月","c1":"日","c2":"凭证号","c3":"摘要","c4":"对方科目","c5":"收入","c6":"支出","c7":"余额"},
+                FORMAT={"c0":"0","c1":"0","c2":"@","c3":"@","c4":"@","c5":"#,##0.00","c6":"#,##0.00","c7":"#,##0.00"},
+                STYLE={
+                    RANGE A1:H1:{bold:true,color:red,alignment:center,verticalAlignment:center,fontHeightInPoints:16},
+                    RANGE A2:H2:{bold:false,alignment:left,verticalAlignment:center,borderLeft:none,borderRight:none,borderTop:none,borderBottom:thin,bottomBorderColor:green},
+                    RANGE A3:H3:{bold:false,alignment:left,verticalAlignment:center,borderLeft:none,borderRight:none,borderTop:none,borderBottom:thin,bottomBorderColor:green},
+                    RANGE A4:H4:{bold:true,color:darkGreen,fillPattern:solid_foreground,fillForegroundColor:white,alignment:center,verticalAlignment:center,wrapText:true,borderLeft:thin,leftBorderColor:green,borderRight:thin,rightBorderColor:green,borderTop:thin,topBorderColor:green,borderBottom:thin,bottomBorderColor:green},
+                    RANGE A5:H34:{bold:false,color:black,fillPattern:solid_foreground,fillForegroundColor:white,alignment:center,verticalAlignment:center,borderLeft:thin,leftBorderColor:green,borderRight:thin,rightBorderColor:green,borderTop:thin,topBorderColor:green,borderBottom:thin,bottomBorderColor:green},
+                    RANGE C4:C34:{alignment:left},
+                    RANGE D4:D34:{alignment:left},
+                    RANGE E4:E34:{alignment:left},
+                    COL 1:{width:5},
+                    COL 2:{width:5},
+                    COL 3:{width:11},
+                    COL 4:{width:28},
+                    COL 5:{width:16},
+                    COL 6:{width:14},
+                    COL 7:{width:14},
+                    COL 8:{width:16},
+                    ROW 1:{heightInPoints:30},
+                    ROW 2:{heightInPoints:22},
+                    ROW 3:{heightInPoints:22},
+                    ROW 4:{heightInPoints:26},
+                    ROW 5..34:{heightInPoints:20}
+                },
+                MERGE:{
+                    RANGE A1:H1 WITH MERGE_WITH_FIRST,
+                    RANGE C2:H2 WITH MERGE_WITH_FIRST,
+                    RANGE C3:H3 WITH MERGE_WITH_FIRST
+                }
+        ]]>
+    </excel>
+
+</excels>

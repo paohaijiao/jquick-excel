@@ -76,6 +76,23 @@ public class JCellStyleCache {
         return getStyleMap(wb).computeIfAbsent(styleKey, k -> creator.create(wb));
     }
 
+    /**
+     * 为自定义样式覆盖创建隔离副本。框架默认样式按格式串缓存并被多个单元格共享，
+     * 直接修改共享对象会把对齐/边框等设置串到同格式的其他列。这里基于当前单元格
+     * 样式克隆一份并按基础样式索引 + 覆盖参数缓存，既隔离又不会撑爆样式上限。
+     */
+    public static CellStyle cloneForOverride(Workbook wb, CellStyle base, String styleKey) {
+        String key = "_OV_" + (base == null ? "N" : Integer.toHexString(System.identityHashCode(base))) + "_"
+                + (styleKey == null ? "" : styleKey);
+        return getStyleMap(wb).computeIfAbsent(key, k -> {
+            CellStyle clone = wb.createCellStyle();
+            if (base != null) {
+                clone.cloneStyleFrom(base);
+            }
+            return clone;
+        });
+    }
+
     public static Font getOrCreateFont(Workbook wb, String fontKey, FontCreator creator) {
         return getFontMap(wb).computeIfAbsent(fontKey, k -> creator.create(wb));
     }

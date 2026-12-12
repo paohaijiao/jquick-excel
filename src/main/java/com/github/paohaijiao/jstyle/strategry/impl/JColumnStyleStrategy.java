@@ -20,18 +20,42 @@ public class JColumnStyleStrategy extends JFontBuilder implements IStyleStrategy
     @Override
     public void applyStyle(Workbook workbook, Sheet sheet, Map<String, Object> style) {
 
+        applyColumnWidth(sheet, style);
         JCellStyle jCellStyle = transferToJCellStyle(style);
         for (Row row : sheet) {
             Cell cell = row.getCell(colNum);
             if (cell == null) {
                 cell = row.createCell(colNum);
             }
-            CellStyle cellStyle = JStyleHelper.applyCellStyle(cell.getCellStyle(), jCellStyle);
+            CellStyle cellStyle = JStyleHelper.applyCellStyle(workbook, cell.getCellStyle(), jCellStyle);
             XSSFCellStyle xssfCellStyle = (XSSFCellStyle) cellStyle;
             XSSFFont font = xssfCellStyle.getFont();
-            buildFont(cellStyle, font, jCellStyle);
+            buildFont(workbook, cellStyle, font, jCellStyle);
             cell.setCellStyle(cellStyle);
         }
+    }
+
+    private void applyColumnWidth(Sheet sheet, Map<String, Object> style) {
+        Object value = style.get("width");
+        if (value == null) {
+            value = style.get("columnWidth");
+        }
+        if (value == null) {
+            return;
+        }
+        int width;
+        if (value instanceof Number) {
+            width = ((Number) value).intValue();
+        } else {
+            width = Integer.parseInt(value.toString());
+        }
+        if (width <= 0) {
+            return;
+        }
+        if (width > 255) {
+            width = 255;
+        }
+        sheet.setColumnWidth(colNum, width * 256);
     }
 
 }

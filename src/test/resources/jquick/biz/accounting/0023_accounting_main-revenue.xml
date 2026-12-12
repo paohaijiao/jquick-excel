@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE excels PUBLIC "-//PAOHAIJIAO//DTD API EXCEL 1.0//EN"
+        "classpath:paohaijiao/dtd/Jquick-excel.dtd">
+<excels namespace="com.github.paohaijiao.biz.accounting.JQuickMainRevenue023Service">
+
+    <excel name="exportJQuickMainRevenue023Service" returnClass="void">
+        <![CDATA[
+            EXPORT WITH SHEET="主营业务收入明细账", HEADER=false,
+                MAPPING={"c0":"月","c1":"日","c2":"凭证号","c3":"摘要","c4":"客户","c5":"产品","c6":"数量","c7":"收入金额","c8":"累计收入"},
+                FORMAT={"c0":"0","c1":"0","c2":"@","c3":"@","c4":"@","c5":"@","c6":"0","c7":"#,##0.00","c8":"#,##0.00"},
+                STYLE={
+                    RANGE A1:I1:{bold:true,color:red,alignment:center,verticalAlignment:center,fontHeightInPoints:16},
+                    RANGE A2:I2:{bold:true,color:darkGreen,fillPattern:solid_foreground,fillForegroundColor:white,alignment:center,verticalAlignment:center,wrapText:true,borderLeft:thin,leftBorderColor:green,borderRight:thin,rightBorderColor:green,borderTop:thin,topBorderColor:green,borderBottom:thin,bottomBorderColor:green},
+                    RANGE A3:I33:{bold:false,color:black,fillPattern:solid_foreground,fillForegroundColor:white,alignment:center,verticalAlignment:center,borderLeft:thin,leftBorderColor:green,borderRight:thin,rightBorderColor:green,borderTop:thin,topBorderColor:green,borderBottom:thin,bottomBorderColor:green},
+                    RANGE C2:C32:{alignment:left},
+                    RANGE D2:D32:{alignment:left},
+                    RANGE E2:E32:{alignment:left},
+                    RANGE F2:F32:{alignment:left},
+                    COL 1:{width:5},
+                    COL 2:{width:5},
+                    COL 3:{width:11},
+                    COL 4:{width:20},
+                    COL 5:{width:16},
+                    COL 6:{width:14},
+                    COL 7:{width:9},
+                    COL 8:{width:15},
+                    COL 9:{width:16},
+                    ROW 1:{heightInPoints:30},
+                    ROW 2:{heightInPoints:26},
+                    ROW 3..33:{heightInPoints:20}
+                },
+                MERGE:{
+                    RANGE A1:I1 WITH MERGE_WITH_FIRST
+                }
+        ]]>
+    </excel>
+
+</excels>

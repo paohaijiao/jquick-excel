@@ -484,7 +484,8 @@ public class JExcelExportHandler extends JExcelCommonHandler {
                 } else {
                     int col = 0;
                     if (NumberUtil.isNumber(key)) {
-                        col = Integer.parseInt(key);
+                        // COL 1 表示第 1 列（1 基），内部换算成 0 基
+                        col = Integer.parseInt(key) - 1;
                     } else {
                         CellReference cellReference = new CellReference(colStyle.getKey());
                         col = cellReference.getCol();
